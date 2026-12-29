@@ -4,33 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#5B1238">
-<link rel="icon" href="icon.png">
-<title>عيادة د. ريم</title>
+<title>د/ ريم محمد فتحي</title>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--plum:#5B1238;--mag:#A61E5C;--pink:#E993B8;--bg:#FAF1F5;--card:#fff;--ink:#2B1420;--mute:#8A6B78;--line:#EBD3DE;--green:#1F7A46}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-body{font-family:Cairo,sans-serif;background:var(--bg);color:var(--ink);line-height:1.7;padding-bottom:90px;-webkit-user-select:none;user-select:none}
-input,textarea,dd{-webkit-user-select:text;user-select:text}
-header{position:sticky;top:0;z-index:5;background:linear-gradient(180deg,var(--plum),var(--mag));color:#fff;padding:8px 14px 16px;border-radius:0 0 26px 26px;display:flex;gap:10px;align-items:center}
-header .logo{width:46px;height:46px;border-radius:50%;border:2px solid #fff;flex:none}
-header h1{font-size:16px;line-height:1.5}header small{display:block;opacity:.85;font-size:11px}header .g{flex:1;min-width:0}
-.chip{border:1px solid #ffffff66;background:#ffffff1f;color:#fff;border-radius:20px;padding:3px 10px;font:600 12px Cairo,sans-serif}
+body{font-family:Cairo,sans-serif;background:var(--bg);color:var(--ink);line-height:1.7;padding-bottom:160px}
+header{background:linear-gradient(135deg,var(--plum),var(--mag));color:#fff;padding:18px 16px 22px;border-radius:0 0 26px 26px;display:flex;gap:12px;align-items:center}
+header .logo{width:52px;height:52px;border-radius:50%;background:var(--green);border:3px solid #fff;display:flex;align-items:center;justify-content:center;font-size:26px;flex:none}
+header h1{font-size:19px;line-height:1.5}header small{display:block;opacity:.85;font-size:12px}header .g{flex:1;min-width:0}
+.chip{border:1px solid #ffffff66;background:#ffffff1f;color:#fff;border-radius:20px;padding:4px 12px;font:600 13px Cairo,sans-serif}
 main{padding:14px;max-width:640px;margin:auto}
 .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:12px}
 .card h3{color:var(--mag);font-size:15px;margin-bottom:8px}
-.pick{display:flex;justify-content:space-between;align-items:center;width:100%;font:600 15px Cairo,sans-serif;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:9px 12px;margin-bottom:8px}.pick i{font-style:normal;color:var(--mag)}
-#sheet{position:fixed;inset:0;z-index:8;background:#2b0a1b99;display:flex;align-items:flex-end;justify-content:center}
-#sheet .box{background:#fff;width:100%;max-width:640px;max-height:80vh;overflow:auto;border-radius:24px 24px 0 0;padding:16px}
-#sheet h3{color:var(--plum);text-align:center;margin-bottom:10px}
-.opt{display:block;width:100%;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px;margin-bottom:8px;font:700 15px Cairo,sans-serif;color:var(--ink)}
-.opt.on,.cal button.on{background:var(--mag);border-color:var(--mag);color:#fff}
-.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}.cal small{color:var(--mute);font-size:11px}
-.cal button{border:0;background:var(--bg);border-radius:10px;padding:8px 0;font:700 14px Cairo,sans-serif;color:var(--ink)}
-.nav{display:flex;gap:6px;margin-bottom:10px}.nav .opt{margin:0}
-input:not([type=hidden]),.pick{height:48px}
-.pick{gap:6px;white-space:nowrap}.pick span{overflow:hidden;text-overflow:ellipsis;min-width:0}.pick svg{flex:none}
-.two>div{display:flex;flex-direction:column;justify-content:flex-end;min-width:0}
 input,select,textarea{width:100%;font:600 15px Cairo,sans-serif;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:9px 12px;margin-bottom:8px}
 textarea{min-height:90px}input:focus,textarea:focus,select:focus{outline:none;border-color:var(--mag)}
 label{display:block;font-size:12px;color:var(--mute);font-weight:700}
@@ -41,13 +27,14 @@ label{display:block;font-size:12px;color:var(--mute);font-weight:700}
 .pt{cursor:pointer}.pt b{display:block}.pt small,.mute{color:var(--mute);font-size:12px}
 .tag{background:#FCE4EE;color:var(--plum);border-radius:10px;padding:2px 9px;font-size:12px;font-weight:700;white-space:nowrap}
 .warn{background:#FFF0E0;color:#8A4300;border-radius:12px;padding:8px 12px;margin-bottom:12px;font-weight:700;font-size:13px}
-.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
-.tabs button{border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:10px 2px;font:700 13px Cairo,sans-serif;color:var(--mute);min-width:0}
-.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.tabs{display:flex;gap:6px;overflow-x:auto;margin-bottom:12px}
+.tabs button{flex:none;border:1.5px solid var(--line);background:#fff;border-radius:20px;padding:6px 14px;font:700 13px Cairo,sans-serif;color:var(--mute)}
 .tabs button.on{background:var(--plum);border-color:var(--plum);color:#fff}
 dl{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;font-size:14px}dt{color:var(--mute)}dd{font-weight:700;white-space:pre-wrap;overflow-wrap:anywhere}
-.fab{position:fixed;bottom:18px;left:14px;right:14px;width:auto;max-width:612px;margin:0 auto}
-.btn.fab{width:calc(100% - 28px)}
+.fab{position:fixed;bottom:calc(76px + env(safe-area-inset-bottom));inset-inline:14px;max-width:612px;margin:auto;width:auto}
+nav{position:fixed;bottom:0;left:0;right:0;z-index:5;display:flex;background:#fff;border-top:1px solid var(--line);padding:6px 0 calc(6px + env(safe-area-inset-bottom))}
+nav button{flex:1;border:0;background:none;color:var(--mute);font:700 12px Cairo,sans-serif}nav button span{display:block;font-size:20px}nav button.on{color:var(--mag)}
+.stat{text-align:center}.stat b{display:block;font-size:34px;color:var(--plum)}
 #update{position:fixed;inset:0;z-index:9;background:#2b0a1be6;display:flex;align-items:center;justify-content:center;padding:24px}
 #update>div{background:#fff;border-radius:22px;padding:24px;text-align:center;max-width:340px;width:100%}
 </style>
@@ -58,19 +45,19 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;font-size:14px}dt{co
 <script src="https://www.gstatic.com/firebasejs/13.5.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore-compat.js"></script>
 <script>
-var VERSION = 7; // زوّده مع كل تحديث
+var VERSION = 2; // زوّده مع كل تحديث
 // ضع هنا بيانات مشروع Firebase الخاص بالعيادة. طول ما هي فاضية التطبيق شغال "تجربة" على الموبايل ده بس
 var FB_CONFIG = {apiKey:"AIzaSyBAFfA6f6-CQfPLgT8Gd59ACTg3UxGAUOY", authDomain:"reem-clinic.firebaseapp.com", projectId:"reem-clinic", appId:"1:598290791626:web:8ba24b563b7d8a1c35c833"};
 
 var T = {
-ar:{app:"عيادة د. ريم محمد فتحي",sub:"أخصائية النساء والتوليد والعقم",lang:"EN",search:"بحث بالاسم أو التليفون",add:"+ مريضة جديدة",empty:"مفيش مريضات لسه",save:"حفظ",back:"رجوع",edit:"تعديل البيانات",login:"دخول",email:"الإيميل",pass:"كلمة السر",out:"خروج",demo:"وضع التجربة: البيانات على الموبايل ده بس ومفيش مزامنة",doctor:"الدكتورة",sec:"السكرتيرة",saved:"تم الحفظ",noRole:"الحساب ده ملوش صلاحية",bad:"تعذر الدخول. راجع الإيميل وكلمة السر والنت",err:"لم يتم الحفظ",need:"اكتب الاسم",badTel:"رقم التليفون لازم 11 رقم ويبدأ بـ 01",
+ar:{app:"د/ ريم محمد فتحي",sub:"أخصائي النساء والتوليد",sub2:"وعلاج العقم",lang:"English",home:"الرئيسية",patients:"المرضى",settings:"الإعدادات",count:"عدد المرضى",recent:"آخر المرضى",language:"اللغة",account:"الحساب",search:"بحث بالاسم أو التليفون",add:"+ مريضة جديدة",empty:"مفيش مريضات لسه",save:"حفظ",back:"رجوع",edit:"تعديل البيانات",login:"دخول",email:"الإيميل",pass:"كلمة السر",out:"خروج",demo:"وضع التجربة: البيانات على الموبايل ده بس ومفيش مزامنة",doctor:"الدكتورة",sec:"السكرتيرة",saved:"تم الحفظ",noRole:"الحساب ده ملوش صلاحية",bad:"تعذر الدخول. راجع الإيميل وكلمة السر والنت",err:"لم يتم الحفظ",need:"اكتب الاسم",
 tInfo:"البيانات",tExam:"الكشف",tFollow:"المتابعة",tLab:"التحاليل",tUs:"السونار",tRx:"العلاج",new:"+ إضافة",week:"أسبوع",day:"يوم",allergy:"حساسية دواء",
 personal:"البيانات الشخصية",past:"التاريخ المرضي",family:"التاريخ العائلي",obs:"تاريخ الحمل",mens:"الدورة الشهرية",preg:"الحمل الحالي",
 name:"الاسم",age:"السن",tel:"التليفون",marriage:"تاريخ الزواج",children:"عدد الأطفال",dm:"سكر",htn:"ضغط",ops:"عمليات",drug:"حساسية دواء",fdm:"سكر",fhtn:"ضغط",twins:"توأم",fother:"أخرى",abortion:"إجهاض",deliveries:"ولادات",living:"أطفال أحياء",oother:"أخرى",regular:"انتظام الدورة",pain:"ألم",mother:"أخرى",lmp:"آخر دورة",edd:"موعد الولادة المتوقع",
 weight:"الوزن",height:"الطول",breast:"الثدي",heart:"القلب",lower:"الأطراف السفلية",limbs:"الأطراف",pelvis:"الحوض",pv:"الفحص المهبلي P.V",
 date:"التاريخ",maturity:"عمر الحمل",hb:"الهيموجلوبين %",bp:"الضغط",oedema:"تورم",sugar:"سكر البول",albumin:"زلال البول",presentation:"وضع الجنين",fhr:"نبض الجنين",
 test:"التحليل",finding:"النتيجة",other:"أخرى",rx:"الروشتة / العلاج",notes:"ملاحظات"},
-en:{app:"Dr. Reem Mohamed Fathi Clinic",sub:"Obstetrician and Infertility Specialist",lang:"ع",search:"Search name or phone",add:"+ New patient",empty:"No patients yet",save:"Save",back:"Back",edit:"Edit details",login:"Sign in",email:"Email",pass:"Password",out:"Sign out",demo:"Demo mode: data stays on this phone, no sync",doctor:"Doctor",sec:"Secretary",saved:"Saved",noRole:"This account has no access",bad:"Sign-in failed. Check email, password and internet",err:"Not saved",need:"Enter the name",badTel:"Phone must be 11 digits starting with 01",
+en:{app:"Dr. Reem Mohamed Fathi",sub:"Obstetrics & Gynecology Specialist",sub2:"and Infertility Treatment",lang:"العربية",home:"Home",patients:"Patients",settings:"Settings",count:"Patients",recent:"Recent patients",language:"Language",account:"Account",search:"Search name or phone",add:"+ New patient",empty:"No patients yet",save:"Save",back:"Back",edit:"Edit details",login:"Sign in",email:"Email",pass:"Password",out:"Sign out",demo:"Demo mode: data stays on this phone, no sync",doctor:"Doctor",sec:"Secretary",saved:"Saved",noRole:"This account has no access",bad:"Sign-in failed. Check email, password and internet",err:"Not saved",need:"Enter the name",
 tInfo:"Info",tExam:"Examination",tFollow:"Follow-up",tLab:"Investigations",tUs:"Ultrasound",tRx:"Treatment",new:"+ Add",week:"w",day:"d",allergy:"Drug allergy",
 personal:"Personal",past:"Past history",family:"Family history",obs:"Obstetric history",mens:"Menstrual history",preg:"Current pregnancy",
 name:"Name",age:"Age",tel:"Tel",marriage:"Date of marriage",children:"No. of children",dm:"Diabetes",htn:"Hypertension",ops:"Operations",drug:"Drug allergy",fdm:"Diabetes",fhtn:"Hypertension",twins:"Twins",fother:"Others",abortion:"Abortion",deliveries:"Deliveries",living:"Living children",oother:"Others",regular:"Regularity",pain:"Pain",mother:"Others",lmp:"Last menstrual period",edd:"Expected delivery date",
@@ -86,7 +73,7 @@ var TYPE = {age:"number",children:"number",abortion:"number",deliveries:"number"
 
 var lang = localStorage.getItem("reem_lang") || "ar";
 var demo = !FB_CONFIG.apiKey, fs = null, role = demo ? "doctor" : null, user = null;
-var patients = [], items = [], view = "home", cur = null, tab = "info", q = "", unsub = null, unsubItems = [];
+var patients = [], items = [], view = "home", from = "home", cur = null, tab = "info", q = "", unsub = null, unsubItems = [];
 function t(k){ return T[lang][k] || k; }
 function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){ return "&#" + c.charCodeAt(0) + ";"; }); }
 function today(){ var d = new Date(); return new Date(d - d.getTimezoneOffset()*60000).toISOString().slice(0,10); }
@@ -117,7 +104,7 @@ function load(){
   if (demo){ var d = local(); patients = Object.keys(d.p).map(function(k){ return Object.assign({id:k}, d.p[k]); }); return; }
   unsub = fs.collection("patients").onSnapshot(function(s){
     patients = s.docs.map(function(x){ return Object.assign({id:x.id}, x.data()); });
-    if (view === "home") drawList(); else if (view === "patient" && !busy()) render();
+    if (view === "patients") drawList(); else if ((view === "home" || view === "patient") && !typing()) render();
   }, fail);
 }
 function loadItems(){
@@ -128,94 +115,55 @@ function loadItems(){
     return fs.collection("patients").doc(cur).collection(c).onSnapshot(function(s){
       parts[c] = s.docs.map(function(x){ return x.data(); });
       items = (parts.records || []).concat(parts.rx || []);
-      if (view === "patient" && !busy()) render();
+      if (view === "patient" && !typing()) render();
     }, fail);
   });
 }
 function typing(){ return /INPUT|TEXTAREA|SELECT/.test((document.activeElement||{}).tagName); }
 
-// ===== التاريخ والقوايم بتنسيق التطبيق =====
-var dirty = false;
-var CALICON = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>';
-var MONTHS = {ar:["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"], en:["January","February","March","April","May","June","July","August","September","October","November","December"]};
-var DAYS = {ar:["أحد","اثنين","ثلاثاء","أربعاء","خميس","جمعة","سبت"], en:["Sun","Mon","Tue","Wed","Thu","Fri","Sat"]};
-function fmt(v){ var m = /^(\d{4})-(\d\d)-(\d\d)$/.exec(v || ""); return m ? +m[3] + " " + MONTHS[lang][m[2]-1] + " " + m[1] : v || ""; }
-function short(v){ var m = /^(\d{4})-(\d\d)-(\d\d)$/.exec(v || ""); return m ? m[3] + "/" + m[2] + "/" + m[1] : v || ""; }
-function digits(v){ return v.replace(/[٠-٩]/g, function(d){ return d.charCodeAt(0) - 1632; }).replace(/\D/g, "").slice(0,11); }
-function sheet(html){
-  if (document.activeElement) document.activeElement.blur();
-  var d = document.getElementById("sheet");
-  if (!d){ history.pushState({view:view, cur:cur, sheet:1}, "", "#pick"); d = document.createElement("div"); d.id = "sheet"; d.onclick = function(e){ if (e.target === d) closeSheet(); }; document.body.appendChild(d); }
-  d.innerHTML = '<div class="box">' + html + "</div>";
-}
-function dropSheet(){ var d = document.getElementById("sheet"); if (d) d.remove(); return !!d; }
-function closeSheet(){ if (dropSheet()) history.back(); }
-function setPick(k, v, label){ document.getElementById("f_" + k).value = v; document.querySelector("#b_" + k + " span").textContent = label; dirty = true; closeSheet(); }
-function pickTest(){
-  var list = TESTS.concat([t("other")]), now = document.getElementById("f_test").value;
-  sheet("<h3>" + t("test") + "</h3>" + list.map(function(x, i){ return '<button class="opt' + (x === now ? " on" : "") + '" onclick="chooseTest(' + i + ')">' + esc(x) + "</button>"; }).join(""));
-}
-function chooseTest(i){ var x = TESTS.concat([t("other")])[i]; setPick("test", x, x); }
-var cal = {};
-function pickDate(k){
-  var p = (document.getElementById("f_" + k).value || today()).split("-");
-  cal = {k:k, y:+p[0], m:p[1]-1}; drawCal();
-}
-function drawCal(){
-  var sel = document.getElementById("f_" + cal.k).value, first = new Date(cal.y, cal.m, 1).getDay(), n = new Date(cal.y, cal.m+1, 0).getDate();
-  var h = "<h3>" + t(cal.k) + '</h3><div class="nav"><button class="opt" onclick="moveCal(-1)">' + (lang === "ar" ? "›" : "‹") + '</button><button class="opt" onclick="pickMonth()">' + MONTHS[lang][cal.m] + '</button><button class="opt" onclick="pickYear()">' + cal.y + '</button><button class="opt" onclick="moveCal(1)">' + (lang === "ar" ? "‹" : "›") + '</button></div><div class="cal">' + DAYS[lang].map(function(d){ return "<small>" + d + "</small>"; }).join("");
-  for (var i = 0; i < first; i++) h += "<span></span>";
-  for (var d = 1; d <= n; d++){ var v = iso(d); h += '<button class="' + (v === sel ? "on" : "") + '" onclick="setPick(cal.k,\'' + v + "\',short('" + v + "'))\">" + d + "</button>"; }
-  sheet(h + '</div><button class="btn alt" onclick="closeSheet()">' + t("back") + "</button>");
-}
-function iso(d){ return cal.y + "-" + ("0" + (cal.m+1)).slice(-2) + "-" + ("0" + d).slice(-2); }
-function moveCal(s){ var d = new Date(cal.y, cal.m + s, 1); cal.y = d.getFullYear(); cal.m = d.getMonth(); drawCal(); }
-function pickMonth(){ sheet(MONTHS[lang].map(function(x, i){ return '<button class="opt' + (i === cal.m ? " on" : "") + '" onclick="cal.m=' + i + ';drawCal()">' + x + "</button>"; }).join("")); }
-function pickYear(){
-  var h = "", now = new Date().getFullYear();
-  for (var y = now + 1; y >= now - 50; y--) h += '<button class="opt' + (y === cal.y ? " on" : "") + '" onclick="cal.y=' + y + ';drawCal()">' + y + "</button>";
-  sheet(h);
-}
-document.addEventListener("input", function(e){ if (/^f_/.test(e.target.id)) dirty = true; });
-function busy(){ return dirty || typing() || !!document.getElementById("sheet"); }
-
 // ===== الشاشات =====
 function field(k, v){
   var a = ' id="f_' + k + '"';
-  var el;
-  if (k === "rx" || k === "notes") el = "<textarea" + a + ">" + esc(v) + "</textarea>";
-  else if (k === "test" || TYPE[k] === "date"){
-    if (k === "test" && !v) v = TESTS[0];
-    el = '<input type="hidden"' + a + ' value="' + esc(v) + '"><button type="button" class="pick" id="b_' + k + '" onclick="' + (k === "test" ? "pickTest()" : "pickDate(\'" + k + "\')") + '"><span>' + esc(k === "test" ? v : short(v) || "—") + "</span><i>" + (k === "test" ? "▼" : CALICON) + "</i></button>";
-  } else if (k === "tel") el = "<input" + a + ' type="tel" inputmode="numeric" maxlength="11" placeholder="01XXXXXXXXX" dir="ltr" oninput="this.value=digits(this.value)" value="' + esc(v) + '">';
-  else el = "<input" + a + ' type="' + (TYPE[k] || "text") + '" value="' + esc(v) + '">';
+  var el = k === "rx" || k === "notes" ? "<textarea" + a + ">" + esc(v) + "</textarea>" :
+    k === "test" ? "<select" + a + ">" + TESTS.concat([t("other")]).map(function(x){ return "<option>" + esc(x) + "</option>"; }).join("") + "</select>" :
+    "<input" + a + ' type="' + (TYPE[k] || "text") + '" value="' + esc(v) + '">';
   return "<div><label>" + t(k) + "</label>" + el + "</div>";
 }
 function read(keys){ var o = {}; keys.forEach(function(k){ o[k] = document.getElementById("f_"+k).value.trim(); }); return o; }
 function dl(o, keys){
-  var h = keys.filter(function(k){ return o[k]; }).map(function(k){ return "<dt>" + t(k) + "</dt><dd>" + esc(TYPE[k] === "date" ? fmt(o[k]) : o[k]) + "</dd>"; }).join("");
+  var h = keys.filter(function(k){ return o[k]; }).map(function(k){ return "<dt>" + t(k) + "</dt><dd>" + esc(o[k]) + "</dd>"; }).join("");
   return "<dl>" + (h || "<dt>—</dt>") + "</dl>";
 }
 function head(){
-  return '<header><img class="logo" src="icon.png" alt=""><div class="g"><h1>' + t("app") + "</h1><small>" + t("sub") + (role && !demo ? " · " + t(role) : "") + '</small></div><button class="chip" onclick="toggleLang()">' + t("lang") + "</button>" +
-    (user ? '<button class="chip" onclick="signOut()">' + t("out") + "</button>" : "") + "</header>";
+  return '<header><div class="logo">🤰</div><div class="g"><h1>' + t("app") + "</h1><small>" + t("sub") + "<br>" + t("sub2") + "</small></div></header>";
+}
+function nav(){
+  var on = view === "patient" ? from : view;
+  return "<nav>" + [["home","🏠"],["patients","👩"],["settings","⚙️"]].map(function(n){ return '<button class="' + (on===n[0]?"on":"") + '" onclick="go(\'' + n[0] + '\')"><span>' + n[1] + "</span>" + t(n[0]) + "</button>"; }).join("") + "</nav>";
+}
+function langCard(){
+  return '<div class="card"><h3>' + t("language") + '</h3><button class="btn alt" onclick="toggleLang()">' + t("lang") + "</button></div>";
 }
 function render(){
-  dirty = false; dropSheet();
   document.documentElement.lang = lang; document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
   var h = head() + "<main>" + (demo ? '<div class="warn">' + t("demo") + "</div>" : "");
   var p = patients.filter(function(x){ return x.id === cur; })[0] || {};
   if (!role){
-    h += '<div class="card"><label>' + t("email") + '</label><input id="em" type="email" dir="ltr"><label>' + t("pass") + '</label><input id="pw" type="password" dir="ltr"><button class="btn" onclick="signIn()">' + t("login") + "</button></div>";
+    h += '<div class="card"><label>' + t("email") + '</label><input id="em" type="email" dir="ltr"><label>' + t("pass") + '</label><input id="pw" type="password" dir="ltr"><button class="btn" onclick="signIn()">' + t("login") + "</button></div>" + langCard();
   } else if (view === "home"){
+    h += '<div class="card stat"><b>' + patients.length + "</b>" + t("count") + '</div><button class="btn" onclick="openForm(null)">' + t("add") + '</button><h3 style="margin:16px 4px 8px;color:var(--mag);font-size:15px">' + t("recent") + "</h3>" + '<div id="list"></div>';
+  } else if (view === "settings"){
+    h += langCard();
+    if (user) h += '<div class="card"><h3>' + t("account") + '</h3><b dir="ltr">' + esc(user.email) + '</b><div class="mute">' + t(role) + '</div><button class="btn" onclick="signOut()">' + t("out") + "</button></div>";
+  } else if (view === "patients"){
     h += '<input placeholder="' + t("search") + '" value="' + esc(q) + '" oninput="q=this.value;drawList()"><div id="list"></div><button class="btn fab" onclick="openForm(null)">' + t("add") + "</button>";
   } else if (view === "form"){
     h += INFO.map(function(g){ return '<div class="card"><h3>' + t(g[0]) + '</h3><div class="two">' + g[1].map(function(k){ return field(k, p[k]); }).join("") + "</div></div>"; }).join("") +
-      '<button class="btn" onclick="submitForm()">' + t("save") + '</button><button class="btn alt" onclick="goBack()">' + t("back") + "</button>";
+      '<button class="btn" onclick="submitForm()">' + t("save") + '</button><button class="btn alt" onclick="go(cur&&patients.some(function(x){return x.id===cur})?\'patient\':from)">' + t("back") + "</button>";
   } else {
     var pr = preg(p);
-    h += '<div class="card"><div class="row"><div><b>' + esc(p.name) + '</b><div class="mute">' + esc(p.age) + " · " + esc(p.tel) + '</div></div><button class="chip" style="color:var(--mag);border-color:var(--mag)" onclick="goBack()">' + t("back") + "</button></div>" +
-      (pr ? '<div class="tags"><span class="tag">' + t("edd") + ": " + fmt(pr.edd) + "</span> " + (pr.age ? '<span class="tag">' + pr.age + "</span>" : "") + "</div>" : "") + "</div>";
+    h += '<div class="card"><div class="row"><div><b>' + esc(p.name) + '</b><div class="mute">' + esc(p.age) + " · " + esc(p.tel) + '</div></div><button class="chip" style="color:var(--mag);border-color:var(--mag)" onclick="go(from)">' + t("back") + "</button></div>" +
+      (pr ? '<div><span class="tag">' + t("edd") + ": " + pr.edd + "</span> " + (pr.age ? '<span class="tag">' + pr.age + "</span>" : "") + "</div>" : "") + "</div>";
     if (p.drug) h += '<div class="warn">⚠️ ' + t("allergy") + ": " + esc(p.drug) + "</div>";
     h += '<div class="tabs">' + ["info","exam","follow","lab","us","rx"].map(function(k){ return '<button class="' + (tab===k?"on":"") + '" onclick="tab=\'' + k + '\';render()">' + t("t" + k.charAt(0).toUpperCase() + k.slice(1)) + "</button>"; }).join("") + "</div>";
     if (tab === "info") h += INFO.map(function(g){ return '<div class="card"><h3>' + t(g[0]) + "</h3>" + dl(p, g[1]) + "</div>"; }).join("") + '<button class="btn alt" onclick="openForm(cur)">' + t("edit") + "</button>";
@@ -230,37 +178,26 @@ function render(){
         .map(function(x){ return '<div class="card">' + dl(x, keys) + "</div>"; }).join("");
     }
   }
-  document.getElementById("app").innerHTML = h + "</main>";
-  if (role && view === "home") drawList();
+  document.getElementById("app").innerHTML = h + "</main>" + (role && view !== "form" ? nav() : "");
+  if (role) drawList();
 }
 function drawList(){
   var el = document.getElementById("list"); if (!el) return;
-  var s = q.trim().toLowerCase();
+  var s = view === "home" ? "" : q.trim().toLowerCase();
   el.innerHTML = patients.filter(function(p){ return !s || (p.name + " " + p.tel).toLowerCase().indexOf(s) >= 0; })
     .sort(function(a,b){ return (b.updated||0) - (a.updated||0); })
+    .slice(0, view === "home" ? 5 : undefined)
     .map(function(p){ var pr = preg(p); return '<div class="card pt row" onclick="openPatient(\'' + esc(p.id) + '\')"><div><b>' + esc(p.name) + "</b><small>" + esc(p.tel) + "</small></div>" + (pr && pr.age ? '<span class="tag">' + pr.age + "</span>" : "") + "</div>"; }).join("") || '<p class="mute" style="text-align:center">' + t("empty") + "</p>";
 }
-// كل شاشة ليها خطوة في التاريخ، عشان زرار الرجوع في الموبايل يرجع شاشة مش يقفل
-function show(v){ view = v; render(); scrollTo(0,0); }
-function go(v, replace){ history[replace ? "replaceState" : "pushState"]({view:v, cur:cur}, "", "#" + v); show(v); }
-function goBack(){ history.back(); }
-history.replaceState({view:"home", cur:null}, "", "#home");
-window.addEventListener("popstate", function(e){
-  if (dropSheet()) return;
-  var st = e.state || {view:"home", cur:null};
-  if (st.sheet || (st.view === view && st.cur === cur)) return;
-  if (st.cur !== cur){ cur = st.cur; if (cur && role) loadItems(); }
-  show(st.view);
-});
-function openPatient(id){ cur = id; tab = "info"; loadItems(); go("patient"); }
-function openForm(id){ cur = id; go("form"); }
+function go(v){ view = v; render(); scrollTo(0,0); }
+function openPatient(id){ if (view === "home" || view === "patients") from = view; cur = id; tab = "info"; loadItems(); go("patient"); }
+function openForm(id){ if (view === "home" || view === "patients") from = view; cur = id; go("form"); }
 function submitForm(){
   var o = read(INFO.reduce(function(a,g){ return a.concat(g[1]); }, []));
   if (!o.name) return alert(t("need"));
-  if (o.tel && !/^01\d{9}$/.test(o.tel)) return alert(t("badTel"));
   var isNew = !cur; if (isNew) cur = uid();
   o.updated = Date.now(); savePatient(cur, o);
-  if (isNew){ tab = "info"; loadItems(); go("patient", true); } else goBack();
+  if (isNew) openPatient(cur); else go("patient");
 }
 function saveExam(){ var e = read(EXAM); document.activeElement.blur(); savePatient(cur, {exam:e, updated:Date.now()}); render(); alert(t("saved")); }
 function addItem(){
