@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#5B1238">
+<title>عيادة د. ريم</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--plum:#5B1238;--mag:#A61E5C;--pink:#E993B8;--bg:#FAF1F5;--card:#fff;--ink:#2B1420;--mute:#8A6B78;--line:#EBD3DE;--green:#1F7A46}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:Cairo,sans-serif;background:var(--bg);color:var(--ink);line-height:1.7;padding-bottom:90px}
+header{background:linear-gradient(135deg,var(--plum),var(--mag));color:#fff;padding:18px 16px 22px;border-radius:0 0 26px 26px;display:flex;gap:12px;align-items:center}
+header .logo{width:52px;height:52px;border-radius:50%;background:var(--green);border:3px solid #fff;display:flex;align-items:center;justify-content:center;font-size:26px;flex:none}
+header h1{font-size:19px;line-height:1.5}header small{display:block;opacity:.85;font-size:12px}header .g{flex:1;min-width:0}
+.chip{border:1px solid #ffffff66;background:#ffffff1f;color:#fff;border-radius:20px;padding:4px 12px;font:600 13px Cairo,sans-serif}
+main{padding:14px;max-width:640px;margin:auto}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:12px}
+.card h3{color:var(--mag);font-size:15px;margin-bottom:8px}
+input,select,textarea{width:100%;font:600 15px Cairo,sans-serif;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:9px 12px;margin-bottom:8px}
+textarea{min-height:90px}input:focus,textarea:focus,select:focus{outline:none;border-color:var(--mag)}
+label{display:block;font-size:12px;color:var(--mute);font-weight:700}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
+.btn{display:block;width:100%;background:var(--mag);color:#fff;border:0;border-radius:14px;padding:12px;font:800 15px Cairo,sans-serif;margin-top:6px}
+.btn.alt{background:#fff;color:var(--mag);border:1.5px solid var(--mag)}
+.row{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.pt{cursor:pointer}.pt b{display:block}.pt small,.mute{color:var(--mute);font-size:12px}
+.tag{background:#FCE4EE;color:var(--plum);border-radius:10px;padding:2px 9px;font-size:12px;font-weight:700;white-space:nowrap}
+.warn{background:#FFF0E0;color:#8A4300;border-radius:12px;padding:8px 12px;margin-bottom:12px;font-weight:700;font-size:13px}
+.tabs{display:flex;gap:6px;overflow-x:auto;margin-bottom:12px}
+.tabs button{flex:none;border:1.5px solid var(--line);background:#fff;border-radius:20px;padding:6px 14px;font:700 13px Cairo,sans-serif;color:var(--mute)}
+.tabs button.on{background:var(--plum);border-color:var(--plum);color:#fff}
+dl{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;font-size:14px}dt{color:var(--mute)}dd{font-weight:700;white-space:pre-wrap;overflow-wrap:anywhere}
+.fab{position:fixed;bottom:18px;inset-inline:14px;max-width:612px;margin:auto}
+#update{position:fixed;inset:0;z-index:9;background:#2b0a1be6;display:flex;align-items:center;justify-content:center;padding:24px}
+#update>div{background:#fff;border-radius:22px;padding:24px;text-align:center;max-width:340px;width:100%}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script src="https://www.gstatic.com/firebasejs/13.5.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/13.5.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore-compat.js"></script>
+<script>
+var VERSION = 1; // زوّده مع كل تحديث
+// ضع هنا بيانات مشروع Firebase الخاص بالعيادة. طول ما هي فاضية التطبيق شغال "تجربة" على الموبايل ده بس
+var FB_CONFIG = {apiKey:"AIzaSyBAFfA6f6-CQfPLgT8Gd59ACTg3UxGAUOY", authDomain:"reem-clinic.firebaseapp.com", projectId:"reem-clinic", appId:"1:598290791626:web:8ba24b563b7d8a1c35c833"};
+
+var T = {
+ar:{app:"عيادة د. ريم محمد فتحي",sub:"أخصائية النساء والتوليد والعقم",lang:"EN",search:"بحث بالاسم أو التليفون",add:"+ مريضة جديدة",empty:"مفيش مريضات لسه",save:"حفظ",back:"رجوع",edit:"تعديل البيانات",login:"دخول",email:"الإيميل",pass:"كلمة السر",out:"خروج",demo:"وضع التجربة: البيانات على الموبايل ده بس ومفيش مزامنة",doctor:"الدكتورة",sec:"السكرتيرة",saved:"تم الحفظ",noRole:"الحساب ده ملوش صلاحية",bad:"تعذر الدخول. راجع الإيميل وكلمة السر والنت",err:"لم يتم الحفظ",need:"اكتب الاسم",
+tInfo:"البيانات",tExam:"الكشف",tFollow:"المتابعة",tLab:"التحاليل",tUs:"السونار",tRx:"العلاج",new:"+ إضافة",week:"أسبوع",day:"يوم",allergy:"حساسية دواء",
+personal:"البيانات الشخصية",past:"التاريخ المرضي",family:"التاريخ العائلي",obs:"تاريخ الحمل",mens:"الدورة الشهرية",preg:"الحمل الحالي",
+name:"الاسم",age:"السن",tel:"التليفون",marriage:"تاريخ الزواج",children:"عدد الأطفال",dm:"سكر",htn:"ضغط",ops:"عمليات",drug:"حساسية دواء",fdm:"سكر",fhtn:"ضغط",twins:"توأم",fother:"أخرى",abortion:"إجهاض",deliveries:"ولادات",living:"أطفال أحياء",oother:"أخرى",regular:"انتظام الدورة",pain:"ألم",mother:"أخرى",lmp:"آخر دورة",edd:"موعد الولادة المتوقع",
+weight:"الوزن",height:"الطول",breast:"الثدي",heart:"القلب",lower:"الأطراف السفلية",limbs:"الأطراف",pelvis:"الحوض",pv:"الفحص المهبلي P.V",
+date:"التاريخ",maturity:"عمر الحمل",hb:"الهيموجلوبين %",bp:"الضغط",oedema:"تورم",sugar:"سكر البول",albumin:"زلال البول",presentation:"وضع الجنين",fhr:"نبض الجنين",
+test:"التحليل",finding:"النتيجة",other:"أخرى",rx:"الروشتة / العلاج",notes:"ملاحظات"},
+en:{app:"Dr. Reem Mohamed Fathi Clinic",sub:"Obstetrician and Infertility Specialist",lang:"ع",search:"Search name or phone",add:"+ New patient",empty:"No patients yet",save:"Save",back:"Back",edit:"Edit details",login:"Sign in",email:"Email",pass:"Password",out:"Sign out",demo:"Demo mode: data stays on this phone, no sync",doctor:"Doctor",sec:"Secretary",saved:"Saved",noRole:"This account has no access",bad:"Sign-in failed. Check email, password and internet",err:"Not saved",need:"Enter the name",
+tInfo:"Info",tExam:"Examination",tFollow:"Follow-up",tLab:"Investigations",tUs:"Ultrasound",tRx:"Treatment",new:"+ Add",week:"w",day:"d",allergy:"Drug allergy",
+personal:"Personal",past:"Past history",family:"Family history",obs:"Obstetric history",mens:"Menstrual history",preg:"Current pregnancy",
+name:"Name",age:"Age",tel:"Tel",marriage:"Date of marriage",children:"No. of children",dm:"Diabetes",htn:"Hypertension",ops:"Operations",drug:"Drug allergy",fdm:"Diabetes",fhtn:"Hypertension",twins:"Twins",fother:"Others",abortion:"Abortion",deliveries:"Deliveries",living:"Living children",oother:"Others",regular:"Regularity",pain:"Pain",mother:"Others",lmp:"Last menstrual period",edd:"Expected delivery date",
+weight:"Weight",height:"Height",breast:"Breast",heart:"Heart",lower:"Lower",limbs:"Limbs",pelvis:"Pelvis",pv:"P.V",
+date:"Date",maturity:"Maturity",hb:"Hb%",bp:"BP",oedema:"Oedema",sugar:"Urine sugar",albumin:"Urine albumin",presentation:"Presentation & position",fhr:"Fetal H.R.",
+test:"Investigation",finding:"Finding",other:"Others",rx:"Prescription / treatment",notes:"Notes"}};
+
+var INFO = [["personal",["name","age","tel","marriage"]],["past",["children","dm","htn","ops","drug"]],["family",["fdm","fhtn","twins","fother"]],["obs",["abortion","deliveries","living","oother"]],["mens",["regular","pain","mother"]],["preg",["lmp"]]];
+var EXAM = ["weight","height","breast","heart","lower","limbs","pelvis","pv"];
+var LISTS = {follow:["date","maturity","hb","weight","bp","oedema","sugar","albumin","presentation","fhr"], lab:["date","test","finding"], us:["date","finding"], rx:["date","rx","notes"]};
+var TESTS = ["A.B.O Blood group","R.H","CBC","Hb%","Toxoplasma","Ab","Rubella"];
+var TYPE = {age:"number",children:"number",abortion:"number",deliveries:"number",living:"number",tel:"tel",marriage:"date",lmp:"date",date:"date"};
+
+var lang = localStorage.getItem("reem_lang") || "ar";
+var demo = !FB_CONFIG.apiKey, fs = null, role = demo ? "doctor" : null, user = null;
+var patients = [], items = [], view = "home", cur = null, tab = "info", q = "", unsub = null, unsubItems = [];
+function t(k){ return T[lang][k] || k; }
+function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){ return "&#" + c.charCodeAt(0) + ";"; }); }
+function today(){ var d = new Date(); return new Date(d - d.getTimezoneOffset()*60000).toISOString().slice(0,10); }
+function uid(){ return Date.now().toString(36) + Math.random().toString(36).slice(2,8); }
+
+// ===== حساب الحمل: LMP + 280 يوم =====
+function preg(p, at){
+  if (!p || !p.lmp) return null;
+  var l = Date.parse(p.lmp), days = Math.floor((Date.parse(at || today()) - l) / 864e5);
+  var age = days >= 0 && days <= 310 ? Math.floor(days/7) + " " + t("week") + " + " + days%7 + " " + t("day") : "";
+  return {edd:new Date(l + 280*864e5).toISOString().slice(0,10), age:age};
+}
+
+// ===== التخزين: Firebase أو الموبايل (تجربة) =====
+function local(){ try { return JSON.parse(localStorage.getItem("reem_demo")) || {p:{},i:{}}; } catch(e){ return {p:{},i:{}}; } }
+function fail(){ alert(t("err")); }
+function savePatient(id, data){
+  if (demo){ var d = local(); d.p[id] = Object.assign(d.p[id] || {}, data); localStorage.setItem("reem_demo", JSON.stringify(d)); load(); }
+  else fs.collection("patients").doc(id).set(data, {merge:true})["catch"](fail);
+}
+// العلاج في مكان لوحده عشان قواعد الحماية تمنع أي حد غير الدكتورة من كتابته
+function saveItem(pid, kind, data){
+  var col = kind === "rx" ? "rx" : "records"; data.kind = kind; data.at = Date.now();
+  if (demo){ var d = local(); (d.i[pid] = d.i[pid] || []).push(data); localStorage.setItem("reem_demo", JSON.stringify(d)); loadItems(); }
+  else fs.collection("patients").doc(pid).collection(col).doc(uid()).set(data)["catch"](fail);
+}
+function load(){
+  if (demo){ var d = local(); patients = Object.keys(d.p).map(function(k){ return Object.assign({id:k}, d.p[k]); }); return; }
+  unsub = fs.collection("patients").onSnapshot(function(s){
+    patients = s.docs.map(function(x){ return Object.assign({id:x.id}, x.data()); });
+    if (view === "home") drawList(); else if (view === "patient" && !typing()) render();
+  }, fail);
+}
+function loadItems(){
+  if (demo){ items = local().i[cur] || []; return; }
+  unsubItems.forEach(function(u){ u(); }); items = [];
+  var parts = {};
+  unsubItems = ["records","rx"].map(function(c){
+    return fs.collection("patients").doc(cur).collection(c).onSnapshot(function(s){
+      parts[c] = s.docs.map(function(x){ return x.data(); });
+      items = (parts.records || []).concat(parts.rx || []);
+      if (view === "patient" && !typing()) render();
+    }, fail);
+  });
+}
+function typing(){ return /INPUT|TEXTAREA|SELECT/.test((document.activeElement||{}).tagName); }
+
+// ===== الشاشات =====
+function field(k, v){
+  var a = ' id="f_' + k + '"';
+  var el = k === "rx" || k === "notes" ? "<textarea" + a + ">" + esc(v) + "</textarea>" :
+    k === "test" ? "<select" + a + ">" + TESTS.concat([t("other")]).map(function(x){ return "<option>" + esc(x) + "</option>"; }).join("") + "</select>" :
+    "<input" + a + ' type="' + (TYPE[k] || "text") + '" value="' + esc(v) + '">';
+  return "<div><label>" + t(k) + "</label>" + el + "</div>";
+}
+function read(keys){ var o = {}; keys.forEach(function(k){ o[k] = document.getElementById("f_"+k).value.trim(); }); return o; }
+function dl(o, keys){
+  var h = keys.filter(function(k){ return o[k]; }).map(function(k){ return "<dt>" + t(k) + "</dt><dd>" + esc(o[k]) + "</dd>"; }).join("");
+  return "<dl>" + (h || "<dt>—</dt>") + "</dl>";
+}
+function head(){
+  return '<header><div class="logo">🤰</div><div class="g"><h1>' + t("app") + "</h1><small>" + t("sub") + (role && !demo ? " · " + t(role) : "") + '</small></div><button class="chip" onclick="toggleLang()">' + t("lang") + "</button>" +
+    (user ? '<button class="chip" onclick="signOut()">' + t("out") + "</button>" : "") + "</header>";
+}
+function render(){
+  document.documentElement.lang = lang; document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+  var h = head() + "<main>" + (demo ? '<div class="warn">' + t("demo") + "</div>" : "");
+  var p = patients.filter(function(x){ return x.id === cur; })[0] || {};
+  if (!role){
+    h += '<div class="card"><label>' + t("email") + '</label><input id="em" type="email" dir="ltr"><label>' + t("pass") + '</label><input id="pw" type="password" dir="ltr"><button class="btn" onclick="signIn()">' + t("login") + "</button></div>";
+  } else if (view === "home"){
+    h += '<input placeholder="' + t("search") + '" value="' + esc(q) + '" oninput="q=this.value;drawList()"><div id="list"></div><button class="btn fab" onclick="openForm(null)">' + t("add") + "</button>";
+  } else if (view === "form"){
+    h += INFO.map(function(g){ return '<div class="card"><h3>' + t(g[0]) + '</h3><div class="two">' + g[1].map(function(k){ return field(k, p[k]); }).join("") + "</div></div>"; }).join("") +
+      '<button class="btn" onclick="submitForm()">' + t("save") + '</button><button class="btn alt" onclick="go(cur&&patients.some(function(x){return x.id===cur})?\'patient\':\'home\')">' + t("back") + "</button>";
+  } else {
+    var pr = preg(p);
+    h += '<div class="card"><div class="row"><div><b>' + esc(p.name) + '</b><div class="mute">' + esc(p.age) + " · " + esc(p.tel) + '</div></div><button class="chip" style="color:var(--mag);border-color:var(--mag)" onclick="go(\'home\')">' + t("back") + "</button></div>" +
+      (pr ? '<div><span class="tag">' + t("edd") + ": " + pr.edd + "</span> " + (pr.age ? '<span class="tag">' + pr.age + "</span>" : "") + "</div>" : "") + "</div>";
+    if (p.drug) h += '<div class="warn">⚠️ ' + t("allergy") + ": " + esc(p.drug) + "</div>";
+    h += '<div class="tabs">' + ["info","exam","follow","lab","us","rx"].map(function(k){ return '<button class="' + (tab===k?"on":"") + '" onclick="tab=\'' + k + '\';render()">' + t("t" + k.charAt(0).toUpperCase() + k.slice(1)) + "</button>"; }).join("") + "</div>";
+    if (tab === "info") h += INFO.map(function(g){ return '<div class="card"><h3>' + t(g[0]) + "</h3>" + dl(p, g[1]) + "</div>"; }).join("") + '<button class="btn alt" onclick="openForm(cur)">' + t("edit") + "</button>";
+    else if (tab === "exam") h += '<div class="card"><div class="two">' + EXAM.map(function(k){ return field(k, (p.exam||{})[k]); }).join("") + '</div><button class="btn" onclick="saveExam()">' + t("save") + "</button></div>";
+    else {
+      var keys = LISTS[tab];
+      if (tab !== "rx" || role === "doctor"){
+        var init = {date:today()}; if (tab === "follow" && pr) init.maturity = pr.age;
+        h += '<div class="card"><div class="' + (tab === "rx" ? "" : "two") + '">' + keys.map(function(k){ return field(k, init[k]); }).join("") + '</div><button class="btn" onclick="addItem()">' + t("new") + "</button></div>";
+      }
+      h += items.filter(function(x){ return x.kind === tab; }).sort(function(a,b){ return String(b.date).localeCompare(a.date) || b.at - a.at; })
+        .map(function(x){ return '<div class="card">' + dl(x, keys) + "</div>"; }).join("");
+    }
+  }
+  document.getElementById("app").innerHTML = h + "</main>";
+  if (role && view === "home") drawList();
+}
+function drawList(){
+  var el = document.getElementById("list"); if (!el) return;
+  var s = q.trim().toLowerCase();
+  el.innerHTML = patients.filter(function(p){ return !s || (p.name + " " + p.tel).toLowerCase().indexOf(s) >= 0; })
+    .sort(function(a,b){ return (b.updated||0) - (a.updated||0); })
+    .map(function(p){ var pr = preg(p); return '<div class="card pt row" onclick="openPatient(\'' + esc(p.id) + '\')"><div><b>' + esc(p.name) + "</b><small>" + esc(p.tel) + "</small></div>" + (pr && pr.age ? '<span class="tag">' + pr.age + "</span>" : "") + "</div>"; }).join("") || '<p class="mute" style="text-align:center">' + t("empty") + "</p>";
+}
+function go(v){ view = v; render(); scrollTo(0,0); }
+function openPatient(id){ cur = id; tab = "info"; loadItems(); go("patient"); }
+function openForm(id){ cur = id; go("form"); }
+function submitForm(){
+  var o = read(INFO.reduce(function(a,g){ return a.concat(g[1]); }, []));
+  if (!o.name) return alert(t("need"));
+  var isNew = !cur; if (isNew) cur = uid();
+  o.updated = Date.now(); savePatient(cur, o);
+  if (isNew) openPatient(cur); else go("patient");
+}
+function saveExam(){ var e = read(EXAM); document.activeElement.blur(); savePatient(cur, {exam:e, updated:Date.now()}); render(); alert(t("saved")); }
+function addItem(){
+  var o = read(LISTS[tab]);
+  if (!LISTS[tab].some(function(k){ return k !== "date" && k !== "test" && k !== "maturity" && o[k]; })) return;
+  document.activeElement.blur(); saveItem(cur, tab, o); savePatient(cur, {updated:Date.now()}); render();
+}
+function toggleLang(){ lang = lang === "ar" ? "en" : "ar"; localStorage.setItem("reem_lang", lang); render(); }
+function signIn(){ firebase.auth().signInWithEmailAndPassword(document.getElementById("em").value.trim(), document.getElementById("pw").value)["catch"](function(){ alert(t("bad")); }); }
+function signOut(){ firebase.auth().signOut(); }
+
+if (demo){ load(); render(); }
+else if (window.firebase){
+  firebase.initializeApp(FB_CONFIG); fs = firebase.firestore();
+  fs.enablePersistence({synchronizeTabs:true})["catch"](function(){});
+  firebase.auth().onAuthStateChanged(function(u){
+    if (unsub){ unsub(); unsub = null; } unsubItems.forEach(function(x){ x(); }); unsubItems = [];
+    user = u; role = null; patients = []; items = []; view = "home"; cur = null; render();
+    if (u) fs.collection("users").doc(u.uid).get().then(function(d){
+      var r = d.exists && d.data().role;
+      if (r !== "doctor" && r !== "sec"){ alert(t("noRole")); return signOut(); }
+      role = r; load(); render();
+    })["catch"](function(){ alert(t("bad")); signOut(); });
+  });
+  render();
+} else document.getElementById("app").innerHTML = '<p style="padding:30px;text-align:center">افتح النت وأعد المحاولة · Connect to the internet and retry</p>';
+
+// ===== التحديث الإجباري (زي إشراف): لو على GitHub رقم نسخة أكبر =====
+if (location.protocol === "https:" && navigator.serviceWorker) navigator.serviceWorker.register("sw.js")["catch"](function(){});
+function checkUpdate(){
+  if (location.protocol !== "https:" || document.hidden || document.getElementById("update")) return;
+  fetch(location.pathname + "?check=1", {cache:"no-store"}).then(function(r){
+    return r.text().then(function(text){
+      var m = text.match(/var VERSION = (\d+);/);
+      if (!r.ok || !m || +m[1] <= VERSION || text.indexOf("</html>") < 0) return;
+      var keep = window.caches ? caches.open("reem-v1").then(function(c){ return c.put("index.html", new Response(text, {headers:r.headers})); })["catch"](function(){}) : Promise.resolve();
+      return keep.then(function(){
+        var d = document.createElement("div"); d.id = "update";
+        d.innerHTML = '<div><h2>🔄 فيه تحديث جديد<br>New update</h2><p>لازم تحدّث عشان تكمل. بياناتك محفوظة.</p><button class="btn" onclick="location.reload()">حدّث دلوقتي · Update</button></div>';
+        document.body.appendChild(d);
+      });
+    });
+  })["catch"](function(){});
+}
+document.addEventListener("visibilitychange", checkUpdate);
+setInterval(checkUpdate, 15*60000);
+setTimeout(checkUpdate, 5000);
+</script>
+</body>
+</html>
