@@ -10,9 +10,8 @@
 <style>
 :root{--plum:#5B1238;--mag:#A61E5C;--pink:#E993B8;--bg:#FAF1F5;--card:#fff;--ink:#2B1420;--mute:#8A6B78;--line:#EBD3DE;--green:#1F7A46}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-body{font-family:Cairo,sans-serif;background:var(--bg);color:var(--ink);line-height:1.7;padding-bottom:90px;overflow-x:hidden;overscroll-behavior:none;-webkit-user-select:none;user-select:none}
+body{font-family:Cairo,sans-serif;background:var(--bg);color:var(--ink);line-height:1.7;padding-bottom:90px;-webkit-user-select:none;user-select:none}
 input,textarea,dd{-webkit-user-select:text;user-select:text}
-html{overflow-x:hidden;overscroll-behavior:none}
 header{position:sticky;top:0;z-index:5;background:linear-gradient(180deg,var(--plum),var(--mag));color:#fff;padding:8px 14px 16px;border-radius:0 0 26px 26px;display:flex;gap:10px;align-items:center}
 header .logo{width:46px;height:46px;border-radius:50%;border:2px solid #fff;flex:none}
 header h1{font-size:16px;line-height:1.5}header small{display:block;opacity:.85;font-size:11px}header .g{flex:1;min-width:0}
@@ -55,7 +54,7 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;font-size:14px}dt{co
 <script src="https://www.gstatic.com/firebasejs/13.5.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore-compat.js"></script>
 <script>
-var VERSION = 4; // زوّده مع كل تحديث
+var VERSION = 5; // زوّده مع كل تحديث
 // ضع هنا بيانات مشروع Firebase الخاص بالعيادة. طول ما هي فاضية التطبيق شغال "تجربة" على الموبايل ده بس
 var FB_CONFIG = {apiKey:"AIzaSyBAFfA6f6-CQfPLgT8Gd59ACTg3UxGAUOY", authDomain:"reem-clinic.firebaseapp.com", projectId:"reem-clinic", appId:"1:598290791626:web:8ba24b563b7d8a1c35c833"};
 
