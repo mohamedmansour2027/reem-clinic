@@ -101,6 +101,9 @@ html[dir=ltr] .pmenu{left:auto;right:0}
 .dark .gbtn,.dark .pmenu{background:#2A2D31;color:var(--ink)}
 .dark .pmenu button.sel{background:#45303B;color:#FFD6E7}
 .dark #toast{background:#F1EDE2;color:#1C1E21}
+.chip.undo{color:var(--mag);border-color:var(--mag);background:none}
+.tabs.duo{grid-template-columns:1fr 1fr}.btn.add{margin:0 0 10px}
+.dark .chip.undo{color:var(--pink);border-color:var(--pink)}
 </style>
 </head>
 <body>
@@ -110,19 +113,19 @@ html[dir=ltr] .pmenu{left:auto;right:0}
 <script src="https://www.gstatic.com/firebasejs/13.5.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore-compat.js"></script>
 <script>
-var VERSION = 9; // زوّده مع كل تحديث
+var VERSION = 10; // زوّده مع كل تحديث
 // ضع هنا بيانات مشروع Firebase الخاص بالعيادة. طول ما هي فاضية التطبيق شغال "تجربة" على الموبايل ده بس
 var FB_CONFIG = {apiKey:"AIzaSyBAFfA6f6-CQfPLgT8Gd59ACTg3UxGAUOY", authDomain:"reem-clinic.firebaseapp.com", projectId:"reem-clinic", appId:"1:598290791626:web:8ba24b563b7d8a1c35c833"};
 
 var T = {
-ar:{app:"د/ ريم محمد فتحي",sub:"أخصائي النساء والتوليد",sub2:"وعلاج العقم",lang:"English",home:"الرئيسية",patients:"المرضى",settings:"الإعدادات",count:"عدد المرضى",pregnant:"حوامل دلوقتي",soonCount:"ولادة خلال 30 يوم",seen:"ملفات النهارده",soon:"ولادات قريبة",late:"عدّوا ميعاد الولادة",inDays:"بعد # يوم",lateDays:"متأخرة # يوم",todayDue:"النهارده",none:"مفيش",recent:"آخر المرضى",language:"اللغة",build:"نسخة",dark:"الوضع الليلي",release:"الإصدار",choose:"اختار التاريخ",clear:"مسح",cancel:"إلغاء",account:"الحساب",search:"بحث بالاسم أو التليفون",add:"+ مريضة جديدة",empty:"مفيش مريضات لسه",save:"حفظ",back:"رجوع",edit:"تعديل البيانات",login:"دخول",email:"الإيميل",pass:"كلمة السر",out:"خروج",demo:"وضع التجربة: البيانات على الموبايل ده بس ومفيش مزامنة",doctor:"الدكتورة",sec:"السكرتيرة",saved:"تم الحفظ",noRole:"الحساب ده ملوش صلاحية",bad:"تعذر الدخول. راجع الإيميل وكلمة السر والنت",err:"لم يتم الحفظ",need:"اكتب الاسم",
+ar:{app:"د/ ريم محمد فتحي",sub:"أخصائي النساء والتوليد",sub2:"وعلاج العقم",lang:"English",home:"الرئيسية",patients:"المرضى",settings:"الإعدادات",count:"عدد المرضى",pregnant:"حوامل دلوقتي",soonCount:"ولادة خلال 30 يوم",seen:"ملفات النهارده",soon:"ولادات قريبة",late:"عدّوا ميعاد الولادة",inDays:"بعد # يوم",lateDays:"متأخرة # يوم",todayDue:"النهارده",none:"مفيش",birth:"✓ تمت الولادة",birthDate:"تاريخ الولادة",born:"ولدت بتاريخ",undo:"تراجع",all:"عرض الكل",empty2:"اكتب البيانات الأول",recent:"آخر المرضى",language:"اللغة",build:"نسخة",dark:"الوضع الليلي",release:"الإصدار",choose:"اختار التاريخ",clear:"مسح",cancel:"إلغاء",account:"الحساب",search:"بحث بالاسم أو التليفون",add:"+ مريضة جديدة",empty:"مفيش مريضات لسه",save:"حفظ",back:"رجوع",edit:"تعديل البيانات",login:"دخول",email:"الإيميل",pass:"كلمة السر",out:"خروج",demo:"وضع التجربة: البيانات على الموبايل ده بس ومفيش مزامنة",doctor:"الدكتورة",sec:"السكرتيرة",saved:"تم الحفظ",noRole:"الحساب ده ملوش صلاحية",bad:"تعذر الدخول. راجع الإيميل وكلمة السر والنت",err:"لم يتم الحفظ",need:"اكتب الاسم",
 tInfo:"البيانات",tExam:"الكشف",tFollow:"المتابعة",tLab:"التحاليل",tUs:"السونار",tRx:"العلاج",new:"+ إضافة",week:"أسبوع",day:"يوم",allergy:"حساسية دواء",
 personal:"البيانات الشخصية",past:"التاريخ المرضي",family:"التاريخ العائلي",obs:"تاريخ الحمل",mens:"الدورة الشهرية",preg:"الحمل الحالي",
 name:"الاسم",age:"السن",tel:"التليفون",marriage:"تاريخ الزواج",children:"عدد الأطفال",dm:"سكر",htn:"ضغط",ops:"عمليات",drug:"حساسية دواء",fdm:"سكر",fhtn:"ضغط",twins:"توأم",fother:"أخرى",abortion:"إجهاض",deliveries:"ولادات",living:"أطفال أحياء",oother:"أخرى",regular:"انتظام الدورة",pain:"ألم",mother:"أخرى",lmp:"آخر دورة",edd:"موعد الولادة المتوقع",
 weight:"الوزن",height:"الطول",breast:"الثدي",heart:"القلب",lower:"الأطراف السفلية",limbs:"الأطراف",pelvis:"الحوض",pv:"الفحص المهبلي P.V",
 date:"التاريخ",maturity:"عمر الحمل",hb:"الهيموجلوبين %",bp:"الضغط",oedema:"تورم",sugar:"سكر البول",albumin:"زلال البول",presentation:"وضع الجنين",fhr:"نبض الجنين",
 test:"التحليل",finding:"النتيجة",other:"أخرى",rx:"الروشتة / العلاج",notes:"ملاحظات"},
-en:{app:"Dr. Reem M. Fathi",sub:"Obstetrics & Gynecology Specialist",sub2:"and Infertility Treatment",lang:"العربية",home:"Home",patients:"Patients",settings:"Settings",count:"Patients",pregnant:"Pregnant now",soonCount:"Due within 30 days",seen:"Files today",soon:"Due soon",late:"Past due date",inDays:"in # days",lateDays:"# days late",todayDue:"Today",none:"None",recent:"Recent patients",language:"Language",build:"Build",dark:"Dark mode",release:"Release",choose:"Pick a date",clear:"Clear",cancel:"Cancel",account:"Account",search:"Search name or phone",add:"+ New patient",empty:"No patients yet",save:"Save",back:"Back",edit:"Edit details",login:"Sign in",email:"Email",pass:"Password",out:"Sign out",demo:"Demo mode: data stays on this phone, no sync",doctor:"Doctor",sec:"Secretary",saved:"Saved",noRole:"This account has no access",bad:"Sign-in failed. Check email, password and internet",err:"Not saved",need:"Enter the name",
+en:{app:"Dr. Reem M. Fathi",sub:"Obstetrics & Gynecology Specialist",sub2:"and Infertility Treatment",lang:"العربية",home:"Home",patients:"Patients",settings:"Settings",count:"Patients",pregnant:"Pregnant now",soonCount:"Due within 30 days",seen:"Files today",soon:"Due soon",late:"Past due date",inDays:"in # days",lateDays:"# days late",todayDue:"Today",none:"None",birth:"✓ Delivered",birthDate:"Delivery date",born:"Delivered on",undo:"Undo",all:"Show all",empty2:"Enter the data first",recent:"Recent patients",language:"Language",build:"Build",dark:"Dark mode",release:"Release",choose:"Pick a date",clear:"Clear",cancel:"Cancel",account:"Account",search:"Search name or phone",add:"+ New patient",empty:"No patients yet",save:"Save",back:"Back",edit:"Edit details",login:"Sign in",email:"Email",pass:"Password",out:"Sign out",demo:"Demo mode: data stays on this phone, no sync",doctor:"Doctor",sec:"Secretary",saved:"Saved",noRole:"This account has no access",bad:"Sign-in failed. Check email, password and internet",err:"Not saved",need:"Enter the name",
 tInfo:"Info",tExam:"Examination",tFollow:"Follow-up",tLab:"Investigations",tUs:"Ultrasound",tRx:"Treatment",new:"+ Add",week:"w",day:"d",allergy:"Drug allergy",
 personal:"Personal",past:"Past history",family:"Family history",obs:"Obstetric history",mens:"Menstrual history",preg:"Current pregnancy",
 name:"Name",age:"Age",tel:"Tel",marriage:"Date of marriage",children:"No. of children",dm:"Diabetes",htn:"Hypertension",ops:"Operations",drug:"Drug allergy",fdm:"Diabetes",fhtn:"Hypertension",twins:"Twins",fother:"Others",abortion:"Abortion",deliveries:"Deliveries",living:"Living children",oother:"Others",regular:"Regularity",pain:"Pain",mother:"Others",lmp:"Last menstrual period",edd:"Expected delivery date",
@@ -133,12 +136,13 @@ test:"Investigation",finding:"Finding",other:"Others",rx:"Prescription / treatme
 var INFO = [["personal",["name","age","tel","marriage"]],["past",["children","dm","htn","ops","drug"]],["family",["fdm","fhtn","twins","fother"]],["obs",["abortion","deliveries","living","oother"]],["mens",["regular","pain","mother"]],["preg",["lmp"]]];
 var EXAM = ["weight","height","breast","heart","lower","limbs","pelvis","pv"];
 var LISTS = {follow:["date","maturity","hb","weight","bp","oedema","sugar","albumin","presentation","fhr"], lab:["date","test","finding"], us:["date","finding"], rx:["date","rx","notes"]};
+var SEC_FOLLOW = ["date","maturity","weight","bp"];
 var TESTS = ["A.B.O Blood group","R.H","CBC","Hb%","Toxoplasma","Ab","Rubella"];
 var TYPE = {age:"number",children:"number",abortion:"number",deliveries:"number",living:"number",tel:"tel",marriage:"date",lmp:"date",date:"date"};
 
 var lang = localStorage.getItem("reem_lang") || "ar";
 var demo = !FB_CONFIG.apiKey, fs = null, role = demo ? "doctor" : null, user = null, waiting = !demo;
-var patients = [], items = [], apk = 1, view = "home", from = "home", cur = null, tab = "info", q = "", unsub = null, unsubItems = [];
+var patients = [], items = [], apk = 1, adding = false, only = "", view = "home", from = "home", cur = null, tab = "info", q = "", unsub = null, unsubItems = [];
 function t(k){ return T[lang][k] || k; }
 function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){ return "&#" + c.charCodeAt(0) + ";"; }); }
 function today(){ var d = new Date(); return new Date(d - d.getTimezoneOffset()*60000).toISOString().slice(0,10); }
@@ -146,7 +150,7 @@ function uid(){ return Date.now().toString(36) + Math.random().toString(36).slic
 
 // ===== حساب الحمل: LMP + 280 يوم =====
 function preg(p, at){
-  if (!p || !p.lmp) return null;
+  if (!p || !p.lmp || p.delivered === p.lmp) return null;
   var l = Date.parse(p.lmp), days = Math.floor((Date.parse(at || today()) - l) / 864e5);
   var age = days >= 0 && days <= 310 ? Math.floor(days/7) + " " + t("week") + " + " + days%7 + " " + t("day") : "";
   return {edd:new Date(l + 280*864e5).toISOString().slice(0,10), age:age};
@@ -181,8 +185,10 @@ function loadItems(){
   if (demo){ items = local().i[cur] || []; return; }
   unsubItems.forEach(function(u){ u(); }); items = [];
   var parts = {};
-  unsubItems = ["records","rx"].map(function(c){
-    return fs.collection("patients").doc(cur).collection(c).onSnapshot(function(s){
+  // السكرتيرة بتجيب المتابعة بس (وقواعد الحماية بتمنع الباقي)
+  unsubItems = (role === "doctor" ? ["records","rx"] : ["records"]).map(function(c){
+    var ref = fs.collection("patients").doc(cur).collection(c);
+    return (role === "doctor" ? ref : ref.where("kind", "==", "follow")).onSnapshot(function(s){
       parts[c] = s.docs.map(function(x){ return x.data(); });
       items = (parts.records || []).concat(parts.rx || []);
       if (view === "patient" && !typing()) render();
@@ -197,6 +203,7 @@ function appBack(){
   if (document.getElementById("modal")){ closeCal(); return true; }
   if (document.querySelector(".pmenu")){ closeSel(); return true; }
   if (!role) return false;
+  if (view === "patient" && adding){ openAdd(false); return true; }
   if (view === "form"){ go(cur && patients.some(function(x){ return x.id === cur; }) ? "patient" : from); return true; }
   if (view === "patient"){ go(from); return true; }
   if (view !== "home"){ go("home"); return true; }
@@ -253,6 +260,17 @@ function openCal(k){
   var v = document.getElementById("f_" + k).value, d = v ? v.split("-") : today().split("-");
   pk = {k:k, v:v, y:+d[0], m:+d[1] - 1}; drawCal();
 }
+function openBirth(){ var d = today().split("-"); pk = {birth:true, v:"", y:+d[0], m:+d[1] - 1}; drawCal(); }
+function current(){ return patients.filter(function(x){ return x.id === cur; })[0] || {}; }
+function saveBirth(date){
+  var p = current();
+  savePatient(cur, {delivered:p.lmp, deliveredAt:date, deliveries:String((+p.deliveries || 0) + 1), updated:Date.now()});
+  render(); toast(t("saved"));
+}
+function undoBirth(){
+  savePatient(cur, {delivered:"", deliveredAt:"", deliveries:String(Math.max((+current().deliveries || 0) - 1, 0)), updated:Date.now()});
+  render();
+}
 function moveCal(n){ var d = new Date(pk.y, pk.m + n, 1); pk.y = d.getFullYear(); pk.m = d.getMonth(); drawCal(); }
 function drawCal(){
   var el = document.getElementById("modal");
@@ -266,11 +284,12 @@ function drawCal(){
   }
   var b = function(n, c){ return '<button onclick="moveCal(' + n + ')">' + c + "</button>"; };
   var ar = lang === "ar";
-  el.innerHTML = '<div class="box"><div class="calhead">' + b(-12, ar ? "»" : "«") + b(-1, ar ? "›" : "‹") + "<b>" + MONTHS[lang][pk.m] + " " + pk.y + "</b>" + b(1, ar ? "‹" : "›") + b(12, ar ? "«" : "»") + '</div><div class="cal">' + cells +
-    '</div><div class="two"><button class="btn" onclick="pickDay(\'\')">' + t("clear") + '</button><button class="btn alt" onclick="closeCal()">' + t("cancel") + "</button></div></div>";
+  el.innerHTML = '<div class="box">' + (pk.birth ? '<h3 class="sec">' + t("birthDate") + "</h3>" : "") + '<div class="calhead">' + b(-12, ar ? "»" : "«") + b(-1, ar ? "›" : "‹") + "<b>" + MONTHS[lang][pk.m] + " " + pk.y + "</b>" + b(1, ar ? "‹" : "›") + b(12, ar ? "«" : "»") + '</div><div class="cal">' + cells +
+    '</div><div class="' + (pk.birth ? "" : "two") + '">' + (pk.birth ? "" : '<button class="btn" onclick="pickDay(\'\')">' + t("clear") + "</button>") + '<button class="btn alt" onclick="closeCal()">' + t("cancel") + "</button></div></div>";
 }
 function closeCal(){ var el = document.getElementById("modal"); if (el) el.remove(); }
 function pickDay(v){
+  if (pk.birth){ closeCal(); if (v) saveBirth(v); return; }
   var i = document.getElementById("f_" + pk.k);
   if (i){ i.value = v; i.setAttribute("data-dirty", "1"); document.getElementById("b_" + pk.k).textContent = dmy(v) || t("choose"); }
   closeCal();
@@ -329,6 +348,7 @@ function render(){
     h += '<div class="card ver"><i>' + ic("list") + "</i><div><b>" + t("build") + " " + VERSION + '</b><div class="mute">' + t("release") + " " + apk + "</div></div></div>";
     if (user) h += '<div class="card"><h3>' + t("account") + '</h3><b dir="ltr">' + esc(user.email) + '</b><div class="mute">' + t(role) + '</div><button class="btn" onclick="signOut()">' + t("out") + "</button></div>";
   } else if (view === "patients"){
+    if (only) h += '<div class="card row"><b>' + t(only) + '</b><button class="chip undo" onclick="openList(\'\')">' + t("all") + "</button></div>";
     h += '<input placeholder="' + t("search") + '" value="' + esc(q) + '" oninput="q=this.value;drawList()"><div id="list"></div><button class="btn fab" onclick="openForm(null)">' + t("add") + "</button>";
   } else if (view === "form"){
     h += INFO.map(function(g){ return '<div class="card"><h3>' + t(g[0]) + '</h3><div class="two">' + g[1].map(function(k){ return field(k, p[k]); }).join("") + "</div></div>"; }).join("") +
@@ -336,19 +356,24 @@ function render(){
   } else {
     var pr = preg(p);
     h += '<div class="card"><div class="row"><div><b>' + esc(p.name) + '</b><div class="mute">' + esc(p.age) + " · " + esc(p.tel) + '</div></div></div>' +
-      (pr ? '<div><span class="tag">' + t("edd") + ": " + dmy(pr.edd) + "</span> " + (pr.age ? '<span class="tag">' + pr.age + "</span>" : "") + "</div>" : "") + "</div>";
+      (pr ? '<div><span class="tag">' + t("edd") + ": " + dmy(pr.edd) + "</span> " + (pr.age ? '<span class="tag">' + pr.age + "</span>" : "") + "</div>" + (role === "doctor" ? '<button class="btn alt" onclick="openBirth()">' + t("birth") + "</button>" : "") : "") +
+      (p.lmp && p.delivered === p.lmp ? '<div class="row"><span class="tag">' + t("born") + " " + dmy(p.deliveredAt) + "</span>" + (role === "doctor" ? '<button class="chip undo" onclick="undoBirth()">' + t("undo") + "</button>" : "") + "</div>" : "") + "</div>";
     if (p.drug) h += '<div class="warn">⚠️ ' + t("allergy") + ": " + esc(p.drug) + "</div>";
-    h += '<div class="tabs">' + ["info","exam","follow","lab","us","rx"].map(function(k){ return '<button class="' + (tab===k?"on":"") + '" onclick="tab=\'' + k + '\';render()">' + t("t" + k.charAt(0).toUpperCase() + k.slice(1)) + "</button>"; }).join("") + "</div>";
+    var tabs = role === "doctor" ? ["info","exam","follow","lab","us","rx"] : ["info","follow"];
+    if (tabs.indexOf(tab) < 0) tab = "info";
+    h += '<div class="tabs' + (tabs.length === 2 ? " duo" : "") + '">' + tabs.map(function(k){ return '<button class="' + (tab===k?"on":"") + '" onclick="openTab(\'' + k + '\')">' + t("t" + k.charAt(0).toUpperCase() + k.slice(1)) + "</button>"; }).join("") + "</div>";
     if (tab === "info") h += INFO.map(function(g){ return '<div class="card"><h3>' + t(g[0]) + "</h3>" + dl(p, g[1]) + "</div>"; }).join("") + '<button class="btn alt" onclick="openForm(cur)">' + t("edit") + "</button>";
     else if (tab === "exam") h += '<div class="card"><div class="two">' + EXAM.map(function(k){ return field(k, (p.exam||{})[k]); }).join("") + '</div><button class="btn" onclick="saveExam()">' + t("save") + "</button></div>";
     else {
-      var keys = LISTS[tab];
-      if (tab !== "rx" || role === "doctor"){
+      var keys = role === "doctor" ? LISTS[tab] : SEC_FOLLOW;
+      if (adding){
         var init = {date:today()}; if (tab === "follow" && pr) init.maturity = pr.age;
-        h += '<div class="card"><div class="' + (tab === "rx" ? "" : "two") + '">' + keys.map(function(k){ return field(k, init[k]); }).join("") + '</div><button class="btn" onclick="addItem()">' + t("new") + "</button></div>";
+        h += '<div class="card"><div class="' + (tab === "rx" ? "" : "two") + '">' + keys.map(function(k){ return field(k, init[k]); }).join("") + '</div><button class="btn" onclick="addItem()">' + t("save") + '</button><button class="btn alt" onclick="openAdd(false)">' + t("cancel") + "</button></div>";
+      } else {
+        h += '<button class="btn add" onclick="openAdd(true)">' + t("new") + "</button>";
+        h += items.filter(function(x){ return x.kind === tab; }).sort(function(a,b){ return String(b.date).localeCompare(a.date) || b.at - a.at; })
+          .map(function(x){ return '<div class="card">' + dl(x, keys) + "</div>"; }).join("") || '<div class="card mute">' + t("none") + "</div>";
       }
-      h += items.filter(function(x){ return x.kind === tab; }).sort(function(a,b){ return String(b.date).localeCompare(a.date) || b.at - a.at; })
-        .map(function(x){ return '<div class="card">' + dl(x, keys) + "</div>"; }).join("");
     }
   }
   document.getElementById("app").innerHTML = h + "</main>" + (role && view !== "form" ? nav() : "");
@@ -359,35 +384,44 @@ function dashboard(){
   var now = Date.parse(today()), preggo = 0, soon = [], late = [], seen = 0;
   patients.forEach(function(p){
     if (p.updated && new Date(p.updated).toDateString() === new Date().toDateString()) seen++;
-    if (!p.lmp) return;
+    if (!p.lmp || p.delivered === p.lmp) return;
     var days = Math.floor((now - Date.parse(p.lmp)) / 864e5);
     if (!(days >= 0 && days <= 310)) return;
     preggo++;
     var left = 280 - days;
     if (left < 0) late.push({p:p, left:left}); else if (left <= 30) soon.push({p:p, left:left});
   });
-  var stat = function(n, k){ return '<div class="card stat"><b>' + n + "</b>" + t(k) + "</div>"; };
+  var stat = function(n, k, f){ return '<div class="card stat pt" onclick="openList(\'' + f + '\')"><b>' + n + "</b>" + t(k) + "</div>"; };
   var list = function(title, rows){
     return '<h3 class="sec">' + t(title) + "</h3>" + (rows.sort(function(a,b){ return a.left - b.left; }).map(function(x){
       var when = x.left === 0 ? t("todayDue") : (x.left > 0 ? t("inDays") : t("lateDays")).replace("#", Math.abs(x.left));
       return '<div class="card pt row" onclick="openPatient(\'' + esc(x.p.id) + '\')"><div><b>' + esc(x.p.name) + "</b><small>" + t("edd") + ": " + dmy(preg(x.p).edd) + (x.p.drug ? " · ⚠️ " + esc(x.p.drug) : "") + '</small></div><span class="tag">' + when + "</span></div>";
     }).join("") || '<div class="card mute">' + t("none") + "</div>");
   };
-  return '<div class="stats">' + stat(patients.length, "count") + stat(preggo, "pregnant") + stat(soon.length, "soonCount") + stat(seen, "seen") + "</div>" +
+  return '<div class="stats">' + stat(patients.length, "count", "") + stat(preggo, "pregnant", "pregnant") + stat(soon.length, "soonCount", "soonCount") + stat(seen, "seen", "seen") + "</div>" +
     list("soon", soon) + (late.length ? list("late", late) : "");
+}
+function openList(f){ q = ""; go("patients"); only = f; render(); }
+function matches(p, f){
+  if (!f) return true;
+  if (f === "seen") return !!p.updated && new Date(p.updated).toDateString() === new Date().toDateString();
+  if (!p.lmp || p.delivered === p.lmp) return false;
+  var days = Math.floor((Date.parse(today()) - Date.parse(p.lmp)) / 864e5);
+  if (!(days >= 0 && days <= 310)) return false;
+  return f === "pregnant" || (280 - days >= 0 && 280 - days <= 30);
 }
 function drawList(){
   var el = document.getElementById("list"); if (!el) return;
   var s = view === "home" ? "" : q.trim().toLowerCase();
-  el.innerHTML = patients.filter(function(p){ return !s || (p.name + " " + p.tel).toLowerCase().indexOf(s) >= 0; })
+  el.innerHTML = patients.filter(function(p){ return view === "home" || matches(p, only); }).filter(function(p){ return !s || (p.name + " " + p.tel).toLowerCase().indexOf(s) >= 0; })
     .sort(function(a,b){ return (b.updated||0) - (a.updated||0); })
     .slice(0, view === "home" ? 5 : undefined)
     .map(function(p){ var pr = preg(p); return '<div class="card pt row" onclick="openPatient(\'' + esc(p.id) + '\')"><div><b>' + esc(p.name) + "</b><small>" + esc(p.tel) + "</small></div>" + (pr && pr.age ? '<span class="tag">' + pr.age + "</span>" : "") + "</div>"; }).join("") || '<p class="mute" style="text-align:center">' + t("empty") + "</p>";
 }
 var IOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1), popping = false;
-function go(v){ if (IOS && !popping && v !== view && v !== "home") history.pushState(null, ""); view = v; render(); scrollTo(0,0); }
+function go(v){ adding = false; only = ""; if (IOS && !popping && v !== view && v !== "home") history.pushState(null, ""); view = v; render(); scrollTo(0,0); }
 window.addEventListener("popstate", function(){ if (!IOS) return; popping = true; appBack(); popping = false; });
-function openPatient(id){ if (view === "home" || view === "patients") from = view; cur = id; tab = "info"; loadItems(); go("patient"); }
+function openPatient(id){ if (view === "home" || view === "patients") from = view; cur = id; tab = "info"; adding = false; loadItems(); go("patient"); }
 function openForm(id){ if (view === "home" || view === "patients") from = view; cur = id; go("form"); }
 function submitForm(){
   var o = read(INFO.reduce(function(a,g){ return a.concat(g[1]); }, []));
@@ -397,10 +431,12 @@ function submitForm(){
   if (isNew) openPatient(cur); else go("patient");
 }
 function saveExam(){ var e = read(EXAM); document.activeElement.blur(); savePatient(cur, {exam:e, updated:Date.now()}); render(); toast(t("saved")); }
+function openTab(k){ tab = k; adding = false; render(); }
+function openAdd(on){ adding = on; render(); }
 function addItem(){
-  var o = read(LISTS[tab]);
-  if (!LISTS[tab].some(function(k){ return k !== "date" && k !== "test" && k !== "maturity" && o[k]; })) return;
-  document.activeElement.blur(); saveItem(cur, tab, o); savePatient(cur, {updated:Date.now()}); render();
+  var keys = role === "doctor" ? LISTS[tab] : SEC_FOLLOW, o = read(keys);
+  if (!keys.some(function(k){ return k !== "date" && k !== "test" && k !== "maturity" && o[k]; })) return toast(t("empty2"));
+  document.activeElement.blur(); adding = false; saveItem(cur, tab, o); savePatient(cur, {updated:Date.now()}); render(); toast(t("saved"));
 }
 function toggleLang(){
   var keep = [].map.call(document.querySelectorAll("main input[id], main select[id], main textarea[id]"), function(el){
