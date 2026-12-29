@@ -45,7 +45,7 @@ nav button{flex:1;border:0;background:none;color:var(--mute);font:700 12px Cairo
 <script src="https://www.gstatic.com/firebasejs/13.5.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore-compat.js"></script>
 <script>
-var VERSION = 2; // زوّده مع كل تحديث
+var VERSION = 3; // زوّده مع كل تحديث
 // ضع هنا بيانات مشروع Firebase الخاص بالعيادة. طول ما هي فاضية التطبيق شغال "تجربة" على الموبايل ده بس
 var FB_CONFIG = {apiKey:"AIzaSyBAFfA6f6-CQfPLgT8Gd59ACTg3UxGAUOY", authDomain:"reem-clinic.firebaseapp.com", projectId:"reem-clinic", appId:"1:598290791626:web:8ba24b563b7d8a1c35c833"};
 
@@ -72,7 +72,7 @@ var TESTS = ["A.B.O Blood group","R.H","CBC","Hb%","Toxoplasma","Ab","Rubella"];
 var TYPE = {age:"number",children:"number",abortion:"number",deliveries:"number",living:"number",tel:"tel",marriage:"date",lmp:"date",date:"date"};
 
 var lang = localStorage.getItem("reem_lang") || "ar";
-var demo = !FB_CONFIG.apiKey, fs = null, role = demo ? "doctor" : null, user = null;
+var demo = !FB_CONFIG.apiKey, fs = null, role = demo ? "doctor" : null, user = null, waiting = !demo;
 var patients = [], items = [], view = "home", from = "home", cur = null, tab = "info", q = "", unsub = null, unsubItems = [];
 function t(k){ return T[lang][k] || k; }
 function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){ return "&#" + c.charCodeAt(0) + ";"; }); }
@@ -148,7 +148,9 @@ function render(){
   document.documentElement.lang = lang; document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
   var h = head() + "<main>" + (demo ? '<div class="warn">' + t("demo") + "</div>" : "");
   var p = patients.filter(function(x){ return x.id === cur; })[0] || {};
-  if (!role){
+  if (waiting){
+    h += '<p class="mute" style="text-align:center;padding:40px">⏳</p>';
+  } else if (!role){
     h += '<div class="card"><label>' + t("email") + '</label><input id="em" type="email" dir="ltr"><label>' + t("pass") + '</label><input id="pw" type="password" dir="ltr"><button class="btn" onclick="signIn()">' + t("login") + "</button></div>" + langCard();
   } else if (view === "home"){
     h += '<div class="card stat"><b>' + patients.length + "</b>" + t("count") + '</div><button class="btn" onclick="openForm(null)">' + t("add") + '</button><h3 style="margin:16px 4px 8px;color:var(--mag);font-size:15px">' + t("recent") + "</h3>" + '<div id="list"></div>';
@@ -215,12 +217,23 @@ else if (window.firebase){
   fs.enablePersistence({synchronizeTabs:true})["catch"](function(){});
   firebase.auth().onAuthStateChanged(function(u){
     if (unsub){ unsub(); unsub = null; } unsubItems.forEach(function(x){ x(); }); unsubItems = [];
-    user = u; role = null; patients = []; items = []; view = "home"; cur = null; render();
-    if (u) fs.collection("users").doc(u.uid).get().then(function(d){
+    user = u; role = null; patients = []; items = []; view = "home"; cur = null;
+    // الصلاحية بتتحفظ على الموبايل عشان التطبيق يفتح على الرئيسية على طول
+    if (!u){ localStorage.removeItem("reem_role"); waiting = false; render(); return; }
+    var saved = (localStorage.getItem("reem_role") || "").split(":");
+    if (saved[0] === u.uid) role = saved[1];
+    waiting = !role;
+    if (role) load();
+    render();
+    fs.collection("users").doc(u.uid).get().then(function(d){
+      if (user !== u) return;
       var r = d.exists && d.data().role;
-      if (r !== "doctor" && r !== "sec"){ alert(t("noRole")); return signOut(); }
-      role = r; load(); render();
-    })["catch"](function(){ alert(t("bad")); signOut(); });
+      if (r !== "doctor" && r !== "sec"){ localStorage.removeItem("reem_role"); alert(t("noRole")); return signOut(); }
+      localStorage.setItem("reem_role", u.uid + ":" + r);
+      var first = !role, changed = role !== r; role = r; waiting = false;
+      if (first) load();
+      if (changed) render();
+    })["catch"](function(){ if (user === u && !role){ alert(t("bad")); signOut(); } });
   });
   render();
 } else document.getElementById("app").innerHTML = '<p style="padding:30px;text-align:center">افتح النت وأعد المحاولة · Connect to the internet and retry</p>';
