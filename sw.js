@@ -1,7 +1,7 @@
 // بيخلي التطبيق يفتح على طول ومن غير نت
 var CACHE = "reem-v1";
 var FB = "https://www.gstatic.com/firebasejs/13.5.1/firebase-";
-var FILES = ["./", "index.html"];
+var FILES = ["./", "index.html", "icon.png"];
 var EXTRA = [FB + "app-compat.js", FB + "auth-compat.js", FB + "firestore-compat.js"];
 
 self.addEventListener("install", function(e){

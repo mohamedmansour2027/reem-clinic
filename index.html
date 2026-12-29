@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#5B1238">
+<link rel="icon" href="icon.png">
 <title>عيادة د. ريم</title>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -13,7 +14,7 @@ body{font-family:Cairo,sans-serif;background:var(--bg);color:var(--ink);line-hei
 input,textarea,dd{-webkit-user-select:text;user-select:text}
 html{overflow-x:hidden;overscroll-behavior:none}
 header{position:sticky;top:0;z-index:5;background:linear-gradient(180deg,var(--plum),var(--mag));color:#fff;padding:8px 14px 16px;border-radius:0 0 26px 26px;display:flex;gap:10px;align-items:center}
-header .logo{width:46px;height:46px;border-radius:50%;background:var(--green);border:3px solid #fff;display:flex;align-items:center;justify-content:center;font-size:26px;flex:none}
+header .logo{width:46px;height:46px;border-radius:50%;border:2px solid #fff;flex:none}
 header h1{font-size:16px;line-height:1.5}header small{display:block;opacity:.85;font-size:11px}header .g{flex:1;min-width:0}
 .chip{border:1px solid #ffffff66;background:#ffffff1f;color:#fff;border-radius:20px;padding:3px 10px;font:600 12px Cairo,sans-serif}
 main{padding:14px;max-width:640px;margin:auto}
@@ -54,7 +55,7 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;font-size:14px}dt{co
 <script src="https://www.gstatic.com/firebasejs/13.5.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore-compat.js"></script>
 <script>
-var VERSION = 3; // زوّده مع كل تحديث
+var VERSION = 4; // زوّده مع كل تحديث
 // ضع هنا بيانات مشروع Firebase الخاص بالعيادة. طول ما هي فاضية التطبيق شغال "تجربة" على الموبايل ده بس
 var FB_CONFIG = {apiKey:"AIzaSyBAFfA6f6-CQfPLgT8Gd59ACTg3UxGAUOY", authDomain:"reem-clinic.firebaseapp.com", projectId:"reem-clinic", appId:"1:598290791626:web:8ba24b563b7d8a1c35c833"};
 
@@ -139,10 +140,11 @@ function digits(v){ return v.replace(/[٠-٩]/g, function(d){ return d.charCodeA
 function sheet(html){
   if (document.activeElement) document.activeElement.blur();
   var d = document.getElementById("sheet");
-  if (!d){ d = document.createElement("div"); d.id = "sheet"; d.onclick = function(e){ if (e.target === d) closeSheet(); }; document.body.appendChild(d); }
+  if (!d){ history.pushState({view:view, cur:cur, sheet:1}, "", "#pick"); d = document.createElement("div"); d.id = "sheet"; d.onclick = function(e){ if (e.target === d) closeSheet(); }; document.body.appendChild(d); }
   d.innerHTML = '<div class="box">' + html + "</div>";
 }
-function closeSheet(){ var d = document.getElementById("sheet"); if (d) d.remove(); }
+function dropSheet(){ var d = document.getElementById("sheet"); if (d) d.remove(); return !!d; }
+function closeSheet(){ if (dropSheet()) history.back(); }
 function setPick(k, v, label){ document.getElementById("f_" + k).value = v; document.querySelector("#b_" + k + " span").textContent = label; dirty = true; closeSheet(); }
 function pickTest(){
   var list = TESTS.concat([t("other")]), now = document.getElementById("f_test").value;
@@ -190,11 +192,11 @@ function dl(o, keys){
   return "<dl>" + (h || "<dt>—</dt>") + "</dl>";
 }
 function head(){
-  return '<header><div class="logo">🤰</div><div class="g"><h1>' + t("app") + "</h1><small>" + t("sub") + (role && !demo ? " · " + t(role) : "") + '</small></div><button class="chip" onclick="toggleLang()">' + t("lang") + "</button>" +
+  return '<header><img class="logo" src="icon.png" alt=""><div class="g"><h1>' + t("app") + "</h1><small>" + t("sub") + (role && !demo ? " · " + t(role) : "") + '</small></div><button class="chip" onclick="toggleLang()">' + t("lang") + "</button>" +
     (user ? '<button class="chip" onclick="signOut()">' + t("out") + "</button>" : "") + "</header>";
 }
 function render(){
-  dirty = false; closeSheet();
+  dirty = false; dropSheet();
   document.documentElement.lang = lang; document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
   var h = head() + "<main>" + (demo ? '<div class="warn">' + t("demo") + "</div>" : "");
   var p = patients.filter(function(x){ return x.id === cur; })[0] || {};
@@ -204,10 +206,10 @@ function render(){
     h += '<input placeholder="' + t("search") + '" value="' + esc(q) + '" oninput="q=this.value;drawList()"><div id="list"></div><button class="btn fab" onclick="openForm(null)">' + t("add") + "</button>";
   } else if (view === "form"){
     h += INFO.map(function(g){ return '<div class="card"><h3>' + t(g[0]) + '</h3><div class="two">' + g[1].map(function(k){ return field(k, p[k]); }).join("") + "</div></div>"; }).join("") +
-      '<button class="btn" onclick="submitForm()">' + t("save") + '</button><button class="btn alt" onclick="go(cur&&patients.some(function(x){return x.id===cur})?\'patient\':\'home\')">' + t("back") + "</button>";
+      '<button class="btn" onclick="submitForm()">' + t("save") + '</button><button class="btn alt" onclick="goBack()">' + t("back") + "</button>";
   } else {
     var pr = preg(p);
-    h += '<div class="card"><div class="row"><div><b>' + esc(p.name) + '</b><div class="mute">' + esc(p.age) + " · " + esc(p.tel) + '</div></div><button class="chip" style="color:var(--mag);border-color:var(--mag)" onclick="go(\'home\')">' + t("back") + "</button></div>" +
+    h += '<div class="card"><div class="row"><div><b>' + esc(p.name) + '</b><div class="mute">' + esc(p.age) + " · " + esc(p.tel) + '</div></div><button class="chip" style="color:var(--mag);border-color:var(--mag)" onclick="goBack()">' + t("back") + "</button></div>" +
       (pr ? '<div><span class="tag">' + t("edd") + ": " + fmt(pr.edd) + "</span> " + (pr.age ? '<span class="tag">' + pr.age + "</span>" : "") + "</div>" : "") + "</div>";
     if (p.drug) h += '<div class="warn">⚠️ ' + t("allergy") + ": " + esc(p.drug) + "</div>";
     h += '<div class="tabs">' + ["info","exam","follow","lab","us","rx"].map(function(k){ return '<button class="' + (tab===k?"on":"") + '" onclick="tab=\'' + k + '\';render()">' + t("t" + k.charAt(0).toUpperCase() + k.slice(1)) + "</button>"; }).join("") + "</div>";
@@ -233,7 +235,18 @@ function drawList(){
     .sort(function(a,b){ return (b.updated||0) - (a.updated||0); })
     .map(function(p){ var pr = preg(p); return '<div class="card pt row" onclick="openPatient(\'' + esc(p.id) + '\')"><div><b>' + esc(p.name) + "</b><small>" + esc(p.tel) + "</small></div>" + (pr && pr.age ? '<span class="tag">' + pr.age + "</span>" : "") + "</div>"; }).join("") || '<p class="mute" style="text-align:center">' + t("empty") + "</p>";
 }
-function go(v){ view = v; render(); scrollTo(0,0); }
+// كل شاشة ليها خطوة في التاريخ، عشان زرار الرجوع في الموبايل يرجع شاشة مش يقفل
+function show(v){ view = v; render(); scrollTo(0,0); }
+function go(v, replace){ history[replace ? "replaceState" : "pushState"]({view:v, cur:cur}, "", "#" + v); show(v); }
+function goBack(){ history.back(); }
+history.replaceState({view:"home", cur:null}, "", "#home");
+window.addEventListener("popstate", function(e){
+  if (dropSheet()) return;
+  var st = e.state || {view:"home", cur:null};
+  if (st.sheet || (st.view === view && st.cur === cur)) return;
+  if (st.cur !== cur){ cur = st.cur; if (cur && role) loadItems(); }
+  show(st.view);
+});
 function openPatient(id){ cur = id; tab = "info"; loadItems(); go("patient"); }
 function openForm(id){ cur = id; go("form"); }
 function submitForm(){
@@ -242,7 +255,7 @@ function submitForm(){
   if (o.tel && !/^01\d{9}$/.test(o.tel)) return alert(t("badTel"));
   var isNew = !cur; if (isNew) cur = uid();
   o.updated = Date.now(); savePatient(cur, o);
-  if (isNew) openPatient(cur); else go("patient");
+  if (isNew){ tab = "info"; loadItems(); go("patient", true); } else goBack();
 }
 function saveExam(){ var e = read(EXAM); document.activeElement.blur(); savePatient(cur, {exam:e, updated:Date.now()}); render(); alert(t("saved")); }
 function addItem(){
