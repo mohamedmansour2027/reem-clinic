@@ -17,6 +17,15 @@ header h1{font-size:19px;line-height:1.5}header small{display:block;opacity:.85;
 main{padding:14px;max-width:640px;margin:auto}
 .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:12px}
 .card h3{color:var(--mag);font-size:15px;margin-bottom:8px}
+.pick{display:flex;justify-content:space-between;align-items:center;width:100%;font:600 15px Cairo,sans-serif;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:9px 12px;margin-bottom:8px}.pick i{font-style:normal;color:var(--mag)}
+#sheet{position:fixed;inset:0;z-index:8;background:#2b0a1b99;display:flex;align-items:flex-end;justify-content:center}
+#sheet .box{background:#fff;width:100%;max-width:640px;max-height:80vh;overflow:auto;border-radius:24px 24px 0 0;padding:16px}
+#sheet h3{color:var(--plum);text-align:center;margin-bottom:10px}
+.opt{display:block;width:100%;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px;margin-bottom:8px;font:700 15px Cairo,sans-serif;color:var(--ink)}
+.opt.on,.cal button.on{background:var(--mag);border-color:var(--mag);color:#fff}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}.cal small{color:var(--mute);font-size:11px}
+.cal button{border:0;background:var(--bg);border-radius:10px;padding:8px 0;font:700 14px Cairo,sans-serif;color:var(--ink)}
+.nav{display:flex;gap:6px;margin-bottom:10px}.nav .opt{margin:0}
 input,select,textarea{width:100%;font:600 15px Cairo,sans-serif;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:9px 12px;margin-bottom:8px}
 textarea{min-height:90px}input:focus,textarea:focus,select:focus{outline:none;border-color:var(--mag)}
 label{display:block;font-size:12px;color:var(--mute);font-weight:700}
@@ -42,19 +51,19 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;font-size:14px}dt{co
 <script src="https://www.gstatic.com/firebasejs/13.5.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore-compat.js"></script>
 <script>
-var VERSION = 1; // زوّده مع كل تحديث
+var VERSION = 2; // زوّده مع كل تحديث
 // ضع هنا بيانات مشروع Firebase الخاص بالعيادة. طول ما هي فاضية التطبيق شغال "تجربة" على الموبايل ده بس
 var FB_CONFIG = {apiKey:"AIzaSyBAFfA6f6-CQfPLgT8Gd59ACTg3UxGAUOY", authDomain:"reem-clinic.firebaseapp.com", projectId:"reem-clinic", appId:"1:598290791626:web:8ba24b563b7d8a1c35c833"};
 
 var T = {
-ar:{app:"عيادة د. ريم محمد فتحي",sub:"أخصائية النساء والتوليد والعقم",lang:"EN",search:"بحث بالاسم أو التليفون",add:"+ مريضة جديدة",empty:"مفيش مريضات لسه",save:"حفظ",back:"رجوع",edit:"تعديل البيانات",login:"دخول",email:"الإيميل",pass:"كلمة السر",out:"خروج",demo:"وضع التجربة: البيانات على الموبايل ده بس ومفيش مزامنة",doctor:"الدكتورة",sec:"السكرتيرة",saved:"تم الحفظ",noRole:"الحساب ده ملوش صلاحية",bad:"تعذر الدخول. راجع الإيميل وكلمة السر والنت",err:"لم يتم الحفظ",need:"اكتب الاسم",
+ar:{app:"عيادة د. ريم محمد فتحي",sub:"أخصائية النساء والتوليد والعقم",lang:"EN",search:"بحث بالاسم أو التليفون",add:"+ مريضة جديدة",empty:"مفيش مريضات لسه",save:"حفظ",back:"رجوع",edit:"تعديل البيانات",login:"دخول",email:"الإيميل",pass:"كلمة السر",out:"خروج",demo:"وضع التجربة: البيانات على الموبايل ده بس ومفيش مزامنة",doctor:"الدكتورة",sec:"السكرتيرة",saved:"تم الحفظ",noRole:"الحساب ده ملوش صلاحية",bad:"تعذر الدخول. راجع الإيميل وكلمة السر والنت",err:"لم يتم الحفظ",need:"اكتب الاسم",badTel:"رقم التليفون لازم 11 رقم ويبدأ بـ 01",
 tInfo:"البيانات",tExam:"الكشف",tFollow:"المتابعة",tLab:"التحاليل",tUs:"السونار",tRx:"العلاج",new:"+ إضافة",week:"أسبوع",day:"يوم",allergy:"حساسية دواء",
 personal:"البيانات الشخصية",past:"التاريخ المرضي",family:"التاريخ العائلي",obs:"تاريخ الحمل",mens:"الدورة الشهرية",preg:"الحمل الحالي",
 name:"الاسم",age:"السن",tel:"التليفون",marriage:"تاريخ الزواج",children:"عدد الأطفال",dm:"سكر",htn:"ضغط",ops:"عمليات",drug:"حساسية دواء",fdm:"سكر",fhtn:"ضغط",twins:"توأم",fother:"أخرى",abortion:"إجهاض",deliveries:"ولادات",living:"أطفال أحياء",oother:"أخرى",regular:"انتظام الدورة",pain:"ألم",mother:"أخرى",lmp:"آخر دورة",edd:"موعد الولادة المتوقع",
 weight:"الوزن",height:"الطول",breast:"الثدي",heart:"القلب",lower:"الأطراف السفلية",limbs:"الأطراف",pelvis:"الحوض",pv:"الفحص المهبلي P.V",
 date:"التاريخ",maturity:"عمر الحمل",hb:"الهيموجلوبين %",bp:"الضغط",oedema:"تورم",sugar:"سكر البول",albumin:"زلال البول",presentation:"وضع الجنين",fhr:"نبض الجنين",
 test:"التحليل",finding:"النتيجة",other:"أخرى",rx:"الروشتة / العلاج",notes:"ملاحظات"},
-en:{app:"Dr. Reem Mohamed Fathi Clinic",sub:"Obstetrician and Infertility Specialist",lang:"ع",search:"Search name or phone",add:"+ New patient",empty:"No patients yet",save:"Save",back:"Back",edit:"Edit details",login:"Sign in",email:"Email",pass:"Password",out:"Sign out",demo:"Demo mode: data stays on this phone, no sync",doctor:"Doctor",sec:"Secretary",saved:"Saved",noRole:"This account has no access",bad:"Sign-in failed. Check email, password and internet",err:"Not saved",need:"Enter the name",
+en:{app:"Dr. Reem Mohamed Fathi Clinic",sub:"Obstetrician and Infertility Specialist",lang:"ع",search:"Search name or phone",add:"+ New patient",empty:"No patients yet",save:"Save",back:"Back",edit:"Edit details",login:"Sign in",email:"Email",pass:"Password",out:"Sign out",demo:"Demo mode: data stays on this phone, no sync",doctor:"Doctor",sec:"Secretary",saved:"Saved",noRole:"This account has no access",bad:"Sign-in failed. Check email, password and internet",err:"Not saved",need:"Enter the name",badTel:"Phone must be 11 digits starting with 01",
 tInfo:"Info",tExam:"Examination",tFollow:"Follow-up",tLab:"Investigations",tUs:"Ultrasound",tRx:"Treatment",new:"+ Add",week:"w",day:"d",allergy:"Drug allergy",
 personal:"Personal",past:"Past history",family:"Family history",obs:"Obstetric history",mens:"Menstrual history",preg:"Current pregnancy",
 name:"Name",age:"Age",tel:"Tel",marriage:"Date of marriage",children:"No. of children",dm:"Diabetes",htn:"Hypertension",ops:"Operations",drug:"Drug allergy",fdm:"Diabetes",fhtn:"Hypertension",twins:"Twins",fother:"Others",abortion:"Abortion",deliveries:"Deliveries",living:"Living children",oother:"Others",regular:"Regularity",pain:"Pain",mother:"Others",lmp:"Last menstrual period",edd:"Expected delivery date",
@@ -101,7 +110,7 @@ function load(){
   if (demo){ var d = local(); patients = Object.keys(d.p).map(function(k){ return Object.assign({id:k}, d.p[k]); }); return; }
   unsub = fs.collection("patients").onSnapshot(function(s){
     patients = s.docs.map(function(x){ return Object.assign({id:x.id}, x.data()); });
-    if (view === "home") drawList(); else if (view === "patient" && !typing()) render();
+    if (view === "home") drawList(); else if (view === "patient" && !busy()) render();
   }, fail);
 }
 function loadItems(){
@@ -112,23 +121,69 @@ function loadItems(){
     return fs.collection("patients").doc(cur).collection(c).onSnapshot(function(s){
       parts[c] = s.docs.map(function(x){ return x.data(); });
       items = (parts.records || []).concat(parts.rx || []);
-      if (view === "patient" && !typing()) render();
+      if (view === "patient" && !busy()) render();
     }, fail);
   });
 }
 function typing(){ return /INPUT|TEXTAREA|SELECT/.test((document.activeElement||{}).tagName); }
 
+// ===== التاريخ والقوايم بتنسيق التطبيق =====
+var dirty = false;
+var MONTHS = {ar:["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"], en:["January","February","March","April","May","June","July","August","September","October","November","December"]};
+var DAYS = {ar:["أحد","اثنين","ثلاثاء","أربعاء","خميس","جمعة","سبت"], en:["Sun","Mon","Tue","Wed","Thu","Fri","Sat"]};
+function fmt(v){ var m = /^(\d{4})-(\d\d)-(\d\d)$/.exec(v || ""); return m ? +m[3] + " " + MONTHS[lang][m[2]-1] + " " + m[1] : v || ""; }
+function digits(v){ return v.replace(/[٠-٩]/g, function(d){ return d.charCodeAt(0) - 1632; }).replace(/\D/g, "").slice(0,11); }
+function sheet(html){
+  if (document.activeElement) document.activeElement.blur();
+  var d = document.getElementById("sheet");
+  if (!d){ d = document.createElement("div"); d.id = "sheet"; d.onclick = function(e){ if (e.target === d) closeSheet(); }; document.body.appendChild(d); }
+  d.innerHTML = '<div class="box">' + html + "</div>";
+}
+function closeSheet(){ var d = document.getElementById("sheet"); if (d) d.remove(); }
+function setPick(k, v, label){ document.getElementById("f_" + k).value = v; document.querySelector("#b_" + k + " span").textContent = label; dirty = true; closeSheet(); }
+function pickTest(){
+  var list = TESTS.concat([t("other")]), now = document.getElementById("f_test").value;
+  sheet("<h3>" + t("test") + "</h3>" + list.map(function(x, i){ return '<button class="opt' + (x === now ? " on" : "") + '" onclick="chooseTest(' + i + ')">' + esc(x) + "</button>"; }).join(""));
+}
+function chooseTest(i){ var x = TESTS.concat([t("other")])[i]; setPick("test", x, x); }
+var cal = {};
+function pickDate(k){
+  var p = (document.getElementById("f_" + k).value || today()).split("-");
+  cal = {k:k, y:+p[0], m:p[1]-1}; drawCal();
+}
+function drawCal(){
+  var sel = document.getElementById("f_" + cal.k).value, first = new Date(cal.y, cal.m, 1).getDay(), n = new Date(cal.y, cal.m+1, 0).getDate();
+  var h = "<h3>" + t(cal.k) + '</h3><div class="nav"><button class="opt" onclick="moveCal(-1)">' + (lang === "ar" ? "›" : "‹") + '</button><button class="opt" onclick="pickMonth()">' + MONTHS[lang][cal.m] + '</button><button class="opt" onclick="pickYear()">' + cal.y + '</button><button class="opt" onclick="moveCal(1)">' + (lang === "ar" ? "‹" : "›") + '</button></div><div class="cal">' + DAYS[lang].map(function(d){ return "<small>" + d + "</small>"; }).join("");
+  for (var i = 0; i < first; i++) h += "<span></span>";
+  for (var d = 1; d <= n; d++){ var v = iso(d); h += '<button class="' + (v === sel ? "on" : "") + '" onclick="setPick(cal.k,\'' + v + "\',fmt('" + v + "'))\">" + d + "</button>"; }
+  sheet(h + '</div><button class="btn alt" onclick="closeSheet()">' + t("back") + "</button>");
+}
+function iso(d){ return cal.y + "-" + ("0" + (cal.m+1)).slice(-2) + "-" + ("0" + d).slice(-2); }
+function moveCal(s){ var d = new Date(cal.y, cal.m + s, 1); cal.y = d.getFullYear(); cal.m = d.getMonth(); drawCal(); }
+function pickMonth(){ sheet(MONTHS[lang].map(function(x, i){ return '<button class="opt' + (i === cal.m ? " on" : "") + '" onclick="cal.m=' + i + ';drawCal()">' + x + "</button>"; }).join("")); }
+function pickYear(){
+  var h = "", now = new Date().getFullYear();
+  for (var y = now + 1; y >= now - 50; y--) h += '<button class="opt' + (y === cal.y ? " on" : "") + '" onclick="cal.y=' + y + ';drawCal()">' + y + "</button>";
+  sheet(h);
+}
+document.addEventListener("input", function(e){ if (/^f_/.test(e.target.id)) dirty = true; });
+function busy(){ return dirty || typing() || !!document.getElementById("sheet"); }
+
 // ===== الشاشات =====
 function field(k, v){
   var a = ' id="f_' + k + '"';
-  var el = k === "rx" || k === "notes" ? "<textarea" + a + ">" + esc(v) + "</textarea>" :
-    k === "test" ? "<select" + a + ">" + TESTS.concat([t("other")]).map(function(x){ return "<option>" + esc(x) + "</option>"; }).join("") + "</select>" :
-    "<input" + a + ' type="' + (TYPE[k] || "text") + '" value="' + esc(v) + '">';
+  var el;
+  if (k === "rx" || k === "notes") el = "<textarea" + a + ">" + esc(v) + "</textarea>";
+  else if (k === "test" || TYPE[k] === "date"){
+    if (k === "test" && !v) v = TESTS[0];
+    el = '<input type="hidden"' + a + ' value="' + esc(v) + '"><button type="button" class="pick" id="b_' + k + '" onclick="' + (k === "test" ? "pickTest()" : "pickDate(\'" + k + "\')") + '"><span>' + esc(k === "test" ? v : fmt(v) || "—") + "</span><i>" + (k === "test" ? "▼" : "📅") + "</i></button>";
+  } else if (k === "tel") el = "<input" + a + ' type="tel" inputmode="numeric" maxlength="11" placeholder="01XXXXXXXXX" dir="ltr" oninput="this.value=digits(this.value)" value="' + esc(v) + '">';
+  else el = "<input" + a + ' type="' + (TYPE[k] || "text") + '" value="' + esc(v) + '">';
   return "<div><label>" + t(k) + "</label>" + el + "</div>";
 }
 function read(keys){ var o = {}; keys.forEach(function(k){ o[k] = document.getElementById("f_"+k).value.trim(); }); return o; }
 function dl(o, keys){
-  var h = keys.filter(function(k){ return o[k]; }).map(function(k){ return "<dt>" + t(k) + "</dt><dd>" + esc(o[k]) + "</dd>"; }).join("");
+  var h = keys.filter(function(k){ return o[k]; }).map(function(k){ return "<dt>" + t(k) + "</dt><dd>" + esc(TYPE[k] === "date" ? fmt(o[k]) : o[k]) + "</dd>"; }).join("");
   return "<dl>" + (h || "<dt>—</dt>") + "</dl>";
 }
 function head(){
@@ -136,6 +191,7 @@ function head(){
     (user ? '<button class="chip" onclick="signOut()">' + t("out") + "</button>" : "") + "</header>";
 }
 function render(){
+  dirty = false; closeSheet();
   document.documentElement.lang = lang; document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
   var h = head() + "<main>" + (demo ? '<div class="warn">' + t("demo") + "</div>" : "");
   var p = patients.filter(function(x){ return x.id === cur; })[0] || {};
@@ -149,7 +205,7 @@ function render(){
   } else {
     var pr = preg(p);
     h += '<div class="card"><div class="row"><div><b>' + esc(p.name) + '</b><div class="mute">' + esc(p.age) + " · " + esc(p.tel) + '</div></div><button class="chip" style="color:var(--mag);border-color:var(--mag)" onclick="go(\'home\')">' + t("back") + "</button></div>" +
-      (pr ? '<div><span class="tag">' + t("edd") + ": " + pr.edd + "</span> " + (pr.age ? '<span class="tag">' + pr.age + "</span>" : "") + "</div>" : "") + "</div>";
+      (pr ? '<div><span class="tag">' + t("edd") + ": " + fmt(pr.edd) + "</span> " + (pr.age ? '<span class="tag">' + pr.age + "</span>" : "") + "</div>" : "") + "</div>";
     if (p.drug) h += '<div class="warn">⚠️ ' + t("allergy") + ": " + esc(p.drug) + "</div>";
     h += '<div class="tabs">' + ["info","exam","follow","lab","us","rx"].map(function(k){ return '<button class="' + (tab===k?"on":"") + '" onclick="tab=\'' + k + '\';render()">' + t("t" + k.charAt(0).toUpperCase() + k.slice(1)) + "</button>"; }).join("") + "</div>";
     if (tab === "info") h += INFO.map(function(g){ return '<div class="card"><h3>' + t(g[0]) + "</h3>" + dl(p, g[1]) + "</div>"; }).join("") + '<button class="btn alt" onclick="openForm(cur)">' + t("edit") + "</button>";
@@ -180,6 +236,7 @@ function openForm(id){ cur = id; go("form"); }
 function submitForm(){
   var o = read(INFO.reduce(function(a,g){ return a.concat(g[1]); }, []));
   if (!o.name) return alert(t("need"));
+  if (o.tel && !/^01\d{9}$/.test(o.tel)) return alert(t("badTel"));
   var isNew = !cur; if (isNew) cur = uid();
   o.updated = Date.now(); savePatient(cur, o);
   if (isNew) openPatient(cur); else go("patient");
