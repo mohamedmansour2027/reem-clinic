@@ -11,15 +11,32 @@ service cloud.firestore {
       allow read: if request.auth != null && request.auth.uid == uid;
       allow write: if false;
     }
+    // حاجات الكشف للدكتورة بس
+    function doctorOnly() { return ['exam', 'delivered', 'deliveredAt']; }
+
     match /patients/{pid} {
-      allow read, create, update: if staff();
-      allow delete: if false;
+      allow read: if staff();
+      allow create: if role() == 'doctor'
+        || (role() == 'sec' && !request.resource.data.keys().hasAny(doctorOnly()));
+      allow update: if role() == 'doctor'
+        || (role() == 'sec' && !request.resource.data.diff(resource.data).affectedKeys().hasAny(doctorOnly()));
+      allow delete: if role() == 'doctor';
       match /records/{id} {
-        allow read, create: if staff();
+        allow read: if role() == 'doctor' || (role() == 'sec' && resource.data.kind == 'follow');
+        allow create: if role() == 'doctor'
+          || (role() == 'sec' && request.resource.data.kind == 'follow'
+              && request.resource.data.keys().hasOnly(['date', 'maturity', 'weight', 'bp', 'kind', 'at', 'by']));
+        // الدكتورة تكمّل المتابعة اللي السكرتيرة بدأتها
+        // والسكرتيرة تعدّل أو تحذف متابعتها بس قبل ما الدكتورة تكمّلها
+        allow update: if role() == 'doctor'
+          || (role() == 'sec' && resource.data.kind == 'follow' && resource.data.by == 'sec'
+              && request.resource.data.kind == 'follow'
+              && request.resource.data.keys().hasOnly(['date', 'maturity', 'weight', 'bp', 'kind', 'at', 'by']));
+        allow delete: if role() == 'doctor'
+          || (role() == 'sec' && resource.data.kind == 'follow' && resource.data.by == 'sec');
       }
       match /rx/{id} {
-        allow read: if staff();
-        allow create: if role() == 'doctor';
+        allow read, create, update, delete: if role() == 'doctor';
       }
     }
   }

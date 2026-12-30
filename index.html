@@ -105,6 +105,11 @@ html[dir=ltr] .pmenu{left:auto;right:0}
 .tabs.duo{grid-template-columns:1fr 1fr}.btn.add{margin:0 0 10px}
 .dark .chip.undo{color:var(--pink);border-color:var(--pink)}
 .bp{display:flex;align-items:center;gap:6px;direction:ltr}.bp input{text-align:center;min-width:0}.bp b{margin-bottom:8px;color:var(--mute)}
+.two.na{grid-template-columns:minmax(0,1fr) 76px}
+.acts{display:flex;gap:8px}.acts .btn{flex:1;margin-top:8px}
+.btn.alt.del,.dark .btn.alt.del{color:#D64550;border-color:#D64550}
+.btn.danger{background:#D64550}
+#modal .q{font-weight:700;text-align:center;margin-bottom:6px}
 </style>
 </head>
 <body>
@@ -114,19 +119,19 @@ html[dir=ltr] .pmenu{left:auto;right:0}
 <script src="https://www.gstatic.com/firebasejs/13.5.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore-compat.js"></script>
 <script>
-var VERSION = 11; // زوّده مع كل تحديث
+var VERSION = 12; // زوّده مع كل تحديث
 // ضع هنا بيانات مشروع Firebase الخاص بالعيادة. طول ما هي فاضية التطبيق شغال "تجربة" على الموبايل ده بس
 var FB_CONFIG = {apiKey:"AIzaSyBAFfA6f6-CQfPLgT8Gd59ACTg3UxGAUOY", authDomain:"reem-clinic.firebaseapp.com", projectId:"reem-clinic", appId:"1:598290791626:web:8ba24b563b7d8a1c35c833"};
 
 var T = {
-ar:{app:"د/ ريم محمد فتحي",sub:"أخصائي النساء والتوليد",sub2:"وعلاج العقم",lang:"English",home:"الرئيسية",patients:"المرضى",settings:"الإعدادات",count:"عدد المرضى",pregnant:"حوامل دلوقتي",soonCount:"ولادة خلال 30 يوم",seen:"ملفات النهارده",soon:"ولادات قريبة",late:"عدّوا ميعاد الولادة",inDays:"بعد # يوم",lateDays:"متأخرة # يوم",todayDue:"النهارده",none:"مفيش",waiting:"مستنية الدكتورة",finish:"كمّلي المتابعة",editItem:"تعديل",birth:"✓ تمت الولادة",birthDate:"تاريخ الولادة",born:"ولدت بتاريخ",undo:"تراجع",all:"عرض الكل",empty2:"اكتب البيانات الأول",recent:"آخر المرضى",language:"اللغة",build:"نسخة",dark:"الوضع الليلي",release:"الإصدار",choose:"اختار التاريخ",clear:"مسح",cancel:"إلغاء",account:"الحساب",search:"بحث بالاسم أو التليفون",add:"+ مريضة جديدة",empty:"مفيش مريضات لسه",save:"حفظ",back:"رجوع",edit:"تعديل البيانات",login:"دخول",email:"الإيميل",pass:"كلمة السر",out:"خروج",demo:"وضع التجربة: البيانات على الموبايل ده بس ومفيش مزامنة",doctor:"الدكتورة",sec:"السكرتيرة",saved:"تم الحفظ",noRole:"الحساب ده ملوش صلاحية",bad:"تعذر الدخول. راجع الإيميل وكلمة السر والنت",err:"لم يتم الحفظ",need:"اكتب الاسم",
+ar:{app:"د/ ريم محمد فتحي",sub:"أخصائي النساء والتوليد",sub2:"وعلاج العقم",lang:"English",home:"الرئيسية",patients:"المرضى",settings:"الإعدادات",count:"عدد المرضى",pregnant:"حوامل دلوقتي",soonCount:"ولادة خلال 30 يوم",seen:"ملفات النهارده",soon:"ولادات قريبة",late:"عدّوا ميعاد الولادة",inDays:"بعد # يوم",lateDays:"متأخرة # يوم",todayDue:"النهارده",none:"مفيش",waiting:"مستنية الدكتورة",finish:"كمّلي المتابعة",editItem:"تعديل",birth:"✓ تمت الولادة",birthDate:"تاريخ الولادة",born:"ولدت بتاريخ",undo:"تراجع",all:"عرض الكل",empty2:"اكتب البيانات الأول",recent:"آخر المرضى",language:"اللغة",build:"نسخة",dark:"الوضع الليلي",release:"الإصدار",choose:"اختار التاريخ",clear:"مسح",cancel:"إلغاء",del:"حذف",deleted:"تم الحذف",delPatient:"حذف المريضة",clearExam:"مسح الكشف",sureItem:"تحذف السجل ده؟ مش هينفع يرجع",sureExam:"تمسح بيانات الكشف؟",sureAll:"تحذف ملف # بكل المتابعة والتحاليل والعلاج؟ مش هينفع يرجع",account:"الحساب",search:"بحث بالاسم أو التليفون",add:"+ مريضة جديدة",empty:"مفيش مريضات لسه",save:"حفظ",back:"رجوع",edit:"تعديل البيانات",login:"دخول",email:"الإيميل",pass:"كلمة السر",out:"خروج",demo:"وضع التجربة: البيانات على الموبايل ده بس ومفيش مزامنة",doctor:"الدكتورة",sec:"السكرتيرة",saved:"تم الحفظ",noRole:"الحساب ده ملوش صلاحية",bad:"تعذر الدخول. راجع الإيميل وكلمة السر والنت",err:"لم يتم الحفظ",need:"اكتب الاسم",
 tInfo:"البيانات",tExam:"الكشف",tFollow:"المتابعة",tLab:"التحاليل",tUs:"السونار",tRx:"العلاج",new:"+ إضافة",week:"أسبوع",day:"يوم",allergy:"حساسية دواء",
 personal:"البيانات الشخصية",past:"التاريخ المرضي",family:"التاريخ العائلي",obs:"تاريخ الحمل",mens:"الدورة الشهرية",preg:"الحمل الحالي",
 name:"الاسم",age:"السن",tel:"التليفون",marriage:"تاريخ الزواج",children:"عدد الأطفال",dm:"سكر",htn:"ضغط",ops:"عمليات",drug:"حساسية دواء",fdm:"سكر",fhtn:"ضغط",twins:"توأم",fother:"أخرى",abortion:"إجهاض",deliveries:"ولادات",living:"أطفال أحياء",oother:"أخرى",regular:"انتظام الدورة",pain:"ألم",mother:"أخرى",lmp:"آخر دورة",edd:"موعد الولادة المتوقع",
 weight:"الوزن",height:"الطول",breast:"الثدي",heart:"القلب",lower:"الأطراف السفلية",limbs:"الأطراف",pelvis:"الحوض",pv:"الفحص المهبلي P.V",
 date:"التاريخ",maturity:"عمر الحمل",hb:"الهيموجلوبين %",bp:"الضغط",oedema:"تورم",sugar:"سكر البول",albumin:"زلال البول",presentation:"وضع الجنين",fhr:"نبض الجنين",
 test:"التحليل",finding:"النتيجة",other:"أخرى",rx:"الروشتة / العلاج",notes:"ملاحظات"},
-en:{app:"Dr. Reem M. Fathi",sub:"Obstetrics & Gynecology Specialist",sub2:"and Infertility Treatment",lang:"العربية",home:"Home",patients:"Patients",settings:"Settings",count:"Patients",pregnant:"Pregnant now",soonCount:"Due within 30 days",seen:"Files today",soon:"Due soon",late:"Past due date",inDays:"in # days",lateDays:"# days late",todayDue:"Today",none:"None",waiting:"Waiting for doctor",finish:"Complete follow-up",editItem:"Edit",birth:"✓ Delivered",birthDate:"Delivery date",born:"Delivered on",undo:"Undo",all:"Show all",empty2:"Enter the data first",recent:"Recent patients",language:"Language",build:"Build",dark:"Dark mode",release:"Release",choose:"Pick a date",clear:"Clear",cancel:"Cancel",account:"Account",search:"Search name or phone",add:"+ New patient",empty:"No patients yet",save:"Save",back:"Back",edit:"Edit details",login:"Sign in",email:"Email",pass:"Password",out:"Sign out",demo:"Demo mode: data stays on this phone, no sync",doctor:"Doctor",sec:"Secretary",saved:"Saved",noRole:"This account has no access",bad:"Sign-in failed. Check email, password and internet",err:"Not saved",need:"Enter the name",
+en:{app:"Dr. Reem M. Fathi",sub:"Obstetrics & Gynecology Specialist",sub2:"and Infertility Treatment",lang:"العربية",home:"Home",patients:"Patients",settings:"Settings",count:"Patients",pregnant:"Pregnant now",soonCount:"Due within 30 days",seen:"Files today",soon:"Due soon",late:"Past due date",inDays:"in # days",lateDays:"# days late",todayDue:"Today",none:"None",waiting:"Waiting for doctor",finish:"Complete follow-up",editItem:"Edit",birth:"✓ Delivered",birthDate:"Delivery date",born:"Delivered on",undo:"Undo",all:"Show all",empty2:"Enter the data first",recent:"Recent patients",language:"Language",build:"Build",dark:"Dark mode",release:"Release",choose:"Pick a date",clear:"Clear",cancel:"Cancel",del:"Delete",deleted:"Deleted",delPatient:"Delete patient",clearExam:"Clear examination",sureItem:"Delete this record? This cannot be undone",sureExam:"Clear the examination?",sureAll:"Delete #'s file with all follow-ups, tests and treatment? This cannot be undone",account:"Account",search:"Search name or phone",add:"+ New patient",empty:"No patients yet",save:"Save",back:"Back",edit:"Edit details",login:"Sign in",email:"Email",pass:"Password",out:"Sign out",demo:"Demo mode: data stays on this phone, no sync",doctor:"Doctor",sec:"Secretary",saved:"Saved",noRole:"This account has no access",bad:"Sign-in failed. Check email, password and internet",err:"Not saved",need:"Enter the name",
 tInfo:"Info",tExam:"Examination",tFollow:"Follow-up",tLab:"Investigations",tUs:"Ultrasound",tRx:"Treatment",new:"+ Add",week:"w",day:"d",allergy:"Drug allergy",
 personal:"Personal",past:"Past history",family:"Family history",obs:"Obstetric history",mens:"Menstrual history",preg:"Current pregnancy",
 name:"Name",age:"Age",tel:"Tel",marriage:"Date of marriage",children:"No. of children",dm:"Diabetes",htn:"Hypertension",ops:"Operations",drug:"Drug allergy",fdm:"Diabetes",fhtn:"Hypertension",twins:"Twins",fother:"Others",abortion:"Abortion",deliveries:"Deliveries",living:"Living children",oother:"Others",regular:"Regularity",pain:"Pain",mother:"Others",lmp:"Last menstrual period",edd:"Expected delivery date",
@@ -221,7 +226,7 @@ function typing(){ if (document.querySelector("#modal,.pmenu,[data-dirty]")) ret
 
 // ===== الشاشات =====
 function field(k, v){
-  if (k === "test") return '<div class="gsel"><label>' + t(k) + '</label><input type="hidden" id="f_test" value="' + esc(TESTS[0]) + '"><button type="button" class="gbtn" onclick="openSel()"><span id="b_test" dir="auto">' + esc(TESTS[0]) + '</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div>';
+  if (k === "test"){ var tv = v || TESTS[0]; return '<div class="gsel"><label>' + t(k) + '</label><input type="hidden" id="f_test" value="' + esc(tv) + '"><button type="button" class="gbtn" onclick="openSel()"><span id="b_test" dir="auto">' + esc(tv) + '</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div>'; }
   if (TYPE[k] === "date") return "<div><label>" + t(k) + '</label><input type="hidden" id="f_' + k + '" value="' + esc(v) + '"><button type="button" class="pick" onclick="openCal(\'' + k + '\')"><span id="b_' + k + '">' + (dmy(v) || t("choose")) + "</span>" + ic("cal") + "</button></div>";
   var a = ' id="f_' + k + '"';
   if (k === "bp"){
@@ -376,7 +381,8 @@ function render(){
     if (only) h += '<div class="card row"><b>' + t(only) + '</b><button class="chip undo" onclick="openList(\'\')">' + t("all") + "</button></div>";
     h += '<input placeholder="' + t("search") + '" value="' + esc(q) + '" oninput="q=this.value;drawList()"><div id="list"></div><button class="btn fab" onclick="openForm(null)">' + t("add") + "</button>";
   } else if (view === "form"){
-    h += INFO.map(function(g){ return '<div class="card"><h3>' + t(g[0]) + '</h3><div class="two">' + g[1].map(function(k){ return field(k, p[k]); }).join("") + "</div></div>"; }).join("") +
+    h += INFO.map(function(g){ var f = function(k){ return field(k, p[k]); }, first = g[0] === "personal";
+      return '<div class="card"><h3>' + t(g[0]) + "</h3>" + (first ? '<div class="two na">' + g[1].slice(0,2).map(f).join("") + "</div>" : "") + '<div class="two">' + g[1].slice(first ? 2 : 0).map(f).join("") + "</div></div>"; }).join("") +
       '<button class="btn" onclick="submitForm()">' + t("save") + '</button><button class="btn alt" onclick="go(cur&&patients.some(function(x){return x.id===cur})?\'patient\':from)">' + t("back") + "</button>";
   } else {
     var pr = preg(p);
@@ -387,8 +393,8 @@ function render(){
     var tabs = role === "doctor" ? ["info","exam","follow","lab","us","rx"] : ["info","follow"];
     if (tabs.indexOf(tab) < 0) tab = "info";
     h += '<div class="tabs' + (tabs.length === 2 ? " duo" : "") + '">' + tabs.map(function(k){ return '<button class="' + (tab===k?"on":"") + '" onclick="openTab(\'' + k + '\')">' + t("t" + k.charAt(0).toUpperCase() + k.slice(1)) + "</button>"; }).join("") + "</div>";
-    if (tab === "info") h += INFO.map(function(g){ return '<div class="card"><h3>' + t(g[0]) + "</h3>" + dl(p, g[1]) + "</div>"; }).join("") + '<button class="btn alt" onclick="openForm(cur)">' + t("edit") + "</button>";
-    else if (tab === "exam") h += '<div class="card"><div class="two">' + EXAM.map(function(k){ return field(k, (p.exam||{})[k]); }).join("") + '</div><button class="btn" onclick="saveExam()">' + t("save") + "</button></div>";
+    if (tab === "info") h += INFO.map(function(g){ return '<div class="card"><h3>' + t(g[0]) + "</h3>" + dl(p, g[1]) + "</div>"; }).join("") + '<button class="btn alt" onclick="openForm(cur)">' + t("edit") + "</button>" + (role === "doctor" ? '<button class="btn alt del" onclick="askPatient()">' + t("delPatient") + "</button>" : "");
+    else if (tab === "exam") h += '<div class="card"><div class="two">' + EXAM.map(function(k){ return field(k, (p.exam||{})[k]); }).join("") + '</div><button class="btn" onclick="saveExam()">' + t("save") + "</button>" + (EXAM.some(function(k){ return (p.exam||{})[k]; }) ? '<button class="btn alt del" onclick="askExam()">' + t("clearExam") + "</button>" : "") + "</div>";
     else {
       var keys = role === "doctor" ? LISTS[tab] : SEC_FOLLOW;
       if (adding){
@@ -399,9 +405,10 @@ function render(){
         h += '<button class="btn add" onclick="openAdd(true)">' + t("new") + "</button>";
         h += items.filter(function(x){ return x.kind === tab; }).sort(function(a,b){ return String(b.date).localeCompare(a.date) || b.at - a.at; })
           .map(function(x){
-            var more = "";
-            if (tab === "follow" && role === "doctor" && x.id) more = (x.by === "sec" ? '<div><span class="tag">' + t("waiting") + "</span></div>" : "") +
-              '<button class="btn alt" onclick="openEdit(\'' + esc(x.id) + '\')">' + t(x.by === "sec" ? "finish" : "editItem") + "</button>";
+            var more = "", id = esc(x.id);
+            if (tab === "follow" && role === "doctor" && x.by === "sec") more = '<div><span class="tag">' + t("waiting") + "</span></div>";
+            // الدكتورة تعدّل وتحذف أي حاجة، والسكرتيرة متابعتها بس قبل ما الدكتورة تكمّلها
+            if (x.id && (role === "doctor" || x.by === "sec")) more += '<div class="acts"><button class="btn alt" onclick="openEdit(\'' + id + '\')">' + t(role === "doctor" && x.by === "sec" ? "finish" : "editItem") + '</button><button class="btn alt del" onclick="askItem(\'' + id + '\')">' + t("del") + "</button></div>";
             return '<div class="card">' + dl(x, keys) + more + "</div>"; }).join("") || '<div class="card mute">' + t("none") + "</div>";
       }
     }
@@ -469,6 +476,45 @@ function addItem(){
   if (!keys.some(function(k){ return k !== "date" && k !== "test" && k !== "maturity" && o[k]; })) return toast(t("empty2"));
   document.activeElement.blur(); if (tab === "follow") o.by = role;
   var id = editId; adding = false; editId = null; saveItem(cur, tab, o, id); savePatient(cur, {updated:Date.now()}); render(); toast(t("saved"));
+}
+// ===== الحذف (بتأكيد) =====
+var yes = null;
+function ask(msg, fn){
+  closeCal(); yes = fn; if (document.activeElement) document.activeElement.blur();
+  var d = document.createElement("div"); d.id = "modal";
+  d.innerHTML = '<div class="box"><p class="q">' + esc(msg) + '</p><div class="acts"><button class="btn danger" onclick="doYes()">' + t("del") + '</button><button class="btn alt" onclick="closeCal()">' + t("cancel") + "</button></div></div>";
+  document.body.appendChild(d);
+}
+function doYes(){ var f = yes; yes = null; closeCal(); if (f) f(); }
+function askItem(id){
+  var kind = tab, pid = cur;
+  ask(t("sureItem"), function(){
+    if (demo){ var d = local(); d.i[pid] = (d.i[pid] || []).filter(function(x){ return x.id !== id; }); localStorage.setItem("reem_demo", JSON.stringify(d)); loadItems(); }
+    else fs.collection("patients").doc(pid).collection(kind === "rx" ? "rx" : "records").doc(id)["delete"]()["catch"](fail);
+    render(); toast(t("deleted"));
+  });
+}
+function askExam(){
+  ask(t("sureExam"), function(){
+    var e = {}; EXAM.forEach(function(k){ e[k] = ""; });
+    savePatient(cur, {exam:e, updated:Date.now()}); render(); toast(t("deleted"));
+  });
+}
+function askPatient(){
+  var pid = cur;
+  ask(t("sureAll").replace("#", current().name || ""), function(){
+    var done = function(){ patients = patients.filter(function(x){ return x.id !== pid; }); cur = null; go("patients"); toast(t("deleted")); };
+    if (demo){ var d = local(); delete d.p[pid]; delete d.i[pid]; localStorage.setItem("reem_demo", JSON.stringify(d)); return done(); }
+    // لازم نت: نجيب كل سجلات المريضة من السيرفر ونمسحها معاها
+    var ref = fs.collection("patients").doc(pid);
+    Promise.all(["records","rx"].map(function(c){ return ref.collection(c).get({source:"server"}); })).then(function(res){
+      var all = res.reduce(function(a, q){ return a.concat(q.docs.map(function(x){ return x.ref; })); }, []).concat(ref), jobs = [];
+      for (var i = 0; i < all.length; i += 400){
+        var batch = fs.batch(); all.slice(i, i + 400).forEach(function(r){ batch["delete"](r); }); jobs.push(batch);
+      }
+      return jobs.reduce(function(chain, b){ return chain.then(function(){ return b.commit(); }); }, Promise.resolve());
+    }).then(done)["catch"](fail);
+  });
 }
 function toggleLang(){
   var keep = [].map.call(document.querySelectorAll("main input[id], main select[id], main textarea[id]"), function(el){
