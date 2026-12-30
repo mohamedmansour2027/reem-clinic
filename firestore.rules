@@ -12,7 +12,27 @@ service cloud.firestore {
       allow write: if false;
     }
     // حاجات الكشف للدكتورة بس
-    function doctorOnly() { return ['exam', 'delivered', 'deliveredAt']; }
+    function doctorOnly() { return ['exam', 'delivered', 'deliveredAt', 'deliveryType', 'hospital']; }
+
+    // الأسعار: الدكتورة بس تعدّلها
+    match /settings/prices {
+      allow read: if staff();
+      allow write: if role() == 'doctor';
+    }
+    match /settings/words {
+      allow read, write: if staff();
+    }
+    match /settings/docwords {
+      allow read, write: if role() == 'doctor';
+    }
+    // الحسابات: السكرتيرة تسجل الكشف بس، والتعديل والحذف للدكتورة
+    match /money/{id} {
+      allow read: if role() == 'doctor' || (role() == 'sec' && resource.data.by == 'sec');
+      allow create: if role() == 'doctor'
+        || (role() == 'sec' && request.resource.data.by == 'sec'
+            && request.resource.data.type in ['visit', 'follow']);
+      allow update, delete: if role() == 'doctor';
+    }
 
     match /patients/{pid} {
       allow read: if staff();
