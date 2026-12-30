@@ -106,6 +106,7 @@ html[dir=ltr] .pmenu{left:auto;right:0}
 .dark .chip.undo{color:var(--pink);border-color:var(--pink)}
 .bp{display:flex;align-items:center;gap:6px;direction:rtl}.bp input{text-align:center;min-width:0}.bp b{margin-bottom:8px;color:var(--mute)}
 .two.na{grid-template-columns:minmax(0,1fr) 76px}
+.btn.wa{background:#1F7A46;color:#fff;border-color:#1F7A46}#printbox{display:none}@media print{body>*{display:none!important}body>#printbox{display:block!important}#printbox img{width:100%}@page{margin:0}}
 .acts{display:flex;gap:8px}.acts .btn{flex:1;margin-top:8px}
 .btn.alt.del,.dark .btn.alt.del{color:#D64550;border-color:#D64550}
 .btn.danger{background:#D64550}
@@ -279,19 +280,19 @@ body.dark.home .hello,body.dark.home .rk,.dark body.home .hello,.dark body.home 
 <script src="https://www.gstatic.com/firebasejs/13.5.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore-compat.js"></script>
 <script>
-var VERSION = 29; // زوّده مع كل تحديث
+var VERSION = 30; // زوّده مع كل تحديث
 // ضع هنا بيانات مشروع Firebase الخاص بالعيادة. طول ما هي فاضية التطبيق شغال "تجربة" على الموبايل ده بس
 var FB_CONFIG = {apiKey:"AIzaSyBAFfA6f6-CQfPLgT8Gd59ACTg3UxGAUOY", authDomain:"reem-clinic.firebaseapp.com", projectId:"reem-clinic", appId:"1:598290791626:web:8ba24b563b7d8a1c35c833"};
 
 var T = {
-ar:{notTaken:"ما اتقاسش",kg:"كجم",yes:"نعم",goX:"كشف",wqT:"مستنيين الكشف",wqDoc:"حجزتهم السكرتيرة النهارده",wqSec:"حجزتيهم النهارده",wqNone:"مفيش حد مستني الكشف",sinceM:"من # دقيقة",sinceH:"من # ساعة",bpW:"ضغط",wW:"وزن",seeAll:"عرض الكل",aOld:"مستنيين من يوم فات",riskC:"حالات خطر",examine:"🩺 كشف",fromSec:"سجلته السكرتيرة",camera:"📷 الكاميرا",gallery:"🖼️ من الصور",photos:"الصور",maxShots:"آخرها ٣ صور للنتيجة الواحدة",badShot:"الصورة دي مش نافعة، جرب غيرها",loading:"بيجهز الصورة...",close:"إغلاق",earnings:"الأرباح",costsT:"المصاريف",loss:"خسارة",badTel:"رقم التليفون لازم ١١ رقم ويبدأ بـ 01",sureOut:"تسجل خروج من الحساب؟",costs:"مصاريف العيادة",rent:"إيجار",salary:"مرتبات السكرتارية",addCost:"+ إضافة مصروف",spent:"مصاريف الشهر",net:"صافي الشهر",noCost:"مفيش مصاريف الشهر ده",visitDone:"اتسجل كشف المريضة دي في اليوم ده قبل كده",visitedBtn:"✓ اتسجل الكشف",chP:"المرضى",chM:"أرباح الشهر",upNext:"الولادات الجاية",visitsN:"كشف",incomeToday:"دخل النهارده",chPatients:"المرضى في كل عيادة",chMoney:"أرباح الشهر لكل عيادة",ofPreg:"حامل",dayW:"يوم",aWait:"مستنيين الدكتورة",aRisk:"حالات خطر",aLate:"عدّوا الميعاد",noUp:"مفيش ولادات جاية",hideMoney:"إخفاء المبالغ",fChr:"أمراض مزمنة أو حالات خطر",fUnder:"أقل من 30 سنة",fOver:"30 سنة أو أكبر",pregNow:"الحمل الحالي",daysLeft:"باقي # يوم",overdue:"عدّى الميعاد بـ # يوم",keyData:"أهم البيانات",blood:"فصيلة الدم",lastBp:"آخر ضغط",lastW:"آخر وزن",lastFhr:"نبض الجنين",chronicL:"أمراض مزمنة",latest:"آخر المسجل",personalL:"بيانات المريضة",nothing:"لسه مفيش",ageL:"السن",pItem:"اختاري البند",pBirth:"الولادة",today_:"النهارده",needYou:"محتاج متابعتك",nextDue:"أقرب ولادة",pregShort:"حوامل",allShort:"المرضى",address:"العنوان",clinic:"العيادة",cSab:"سبرباي",cAby:"إبيار",noClinic:"بدون عيادة",money:"الحسابات",visitBtn:"تسجيل كشف",vVisit:"كشف",vFollow:"إعادة",vNormal:"ولادة طبيعية",vCs:"ولادة قيصرية",vType:"النوع",amount:"المبلغ (جنيه)",hospital:"المستشفى",birthSave:"تسجيل الولادة",needAmount:"اكتب المبلغ",needClinic:"اختار العيادة",prices:"الأسعار",pNormal:"سعر الولادة الطبيعية",pCs:"سعر الولادة القيصرية",pVisit:"الكشف",pFollow:"الإعادة",dayTotal:"إجمالي اليوم",monthTotal:"إجمالي الشهر",egp:"ج",noMoney:"مفيش حاجة متسجلة في اليوم ده",sureMoney:"تحذف المبلغ ده من الحساب؟",paidToday:"اتسجل النهارده",needRules:"لازم تنشر قواعد Firebase الجديدة",words:"اقتراحات الكتابة",clearWords:"مسح الاقتراحات",sureWords:"تمسح كل الاقتراحات المحفوظة؟",byClinic:"حسب العيادة",darkMode:"الوضع الليلي",on:"شغال",off:"مقفول",app_:"التطبيق",filterT:"فلتر المرضى",sortT:"ترتيب المرضى",fAll:"الكل",fPreg:"الحوامل",fSoon:"ولادة خلال 30 يوم",fLate:"عدّوا ميعاد الولادة",fRisk:"حمل محتاج انتباه",fBorn:"ولدوا",fChronic:"سكر أو ضغط",fAllergy:"حساسية دواء",fSeen:"ملفات النهارده",fWait:"مستنية الدكتورة",fT1:"التلت الأول",fT2:"التلت التاني",fT3:"التلت التالت",sRecent:"آخر تعديل",sNew:"الأحدث إضافة",sOld:"الأقدم",sAbc:"أبجدي",sDue:"الأقرب ولادة",waitT:"متابعات مستنية الدكتورة",riskT:"حمل محتاج انتباه",triT:"الحوامل حسب شهور الحمل",bornMonth:"ولادات الشهر ده",rDm:"سكر",rHtn:"ضغط",rDrug:"حساسية",rOld:"سن 35 أو أكتر",rYoung:"أقل من 18",app:"د/ ريم محمد فتحي",sub:"أخصائي النساء والتوليد",sub2:"وعلاج العقم",lang:"English",home:"الرئيسية",patients:"المرضى",settings:"الإعدادات",count:"عدد المرضى",pregnant:"حوامل دلوقتي",soonCount:"ولادة خلال 30 يوم",seen:"ملفات النهارده",soon:"ولادات قريبة",late:"عدّوا ميعاد الولادة",inDays:"بعد # يوم",lateDays:"متأخرة # يوم",todayDue:"النهارده",none:"مفيش",waiting:"مستنية الدكتورة",finish:"كمّلي المتابعة",editItem:"تعديل",birth:"✓ تمت الولادة",birthDate:"تاريخ الولادة",born:"ولدت بتاريخ",undo:"تراجع",all:"عرض الكل",empty2:"اكتب البيانات الأول",recent:"آخر المرضى",language:"اللغة",build:"نسخة",dark:"الوضع الليلي",release:"الإصدار",choose:"اختار التاريخ",clear:"مسح",cancel:"إلغاء",del:"حذف",deleted:"تم الحذف",delPatient:"حذف المريضة",clearExam:"مسح الكشف",sureItem:"تحذف السجل ده؟ مش هينفع يرجع",sureExam:"تمسح بيانات الكشف؟",sureAll:"تحذف ملف # بكل المتابعة والتحاليل والعلاج؟ مش هينفع يرجع",account:"الحساب",search:"بحث بالاسم أو التليفون",add:"+ مريضة جديدة",empty:"مفيش مريضات لسه",save:"حفظ",back:"رجوع",edit:"تعديل البيانات",login:"دخول",email:"الإيميل",pass:"كلمة السر",out:"خروج",demo:"وضع التجربة: البيانات على الموبايل ده بس ومفيش مزامنة",doctor:"الدكتورة",sec:"السكرتيرة",saved:"تم الحفظ",noRole:"الحساب ده ملوش صلاحية",bad:"تعذر الدخول. راجع الإيميل وكلمة السر والنت",err:"لم يتم الحفظ",need:"اكتب الاسم",
+ar:{call:"📞 اتصال",waMsg:"واتساب",print:"🖨️ طباعة",sendRx:"إرسال واتساب",needApk:"محتاج تثبّت نسخة APK الجديدة",noPhone:"مفيش رقم موبايل صحيح للمريضة",failDo:"متمّتش. لو طلب صلاحية وافق عليها وحاول تاني",loadingW:"ثواني...",bkT:"النسخ الاحتياطي",bkH:"بيتحفظ لوحده مرة كل يوم لما الدكتورة تفتح التطبيق، في Download/ReemClinic",bkNow:"احفظ نسخة دلوقتي",bkLast:"آخر نسخة",bkNever:"لسه مفيش",bkDone:"النسخة اتحفظت",bkFail:"النسخة متحفظتش",pwT:"تغيير كلمة السر",pwOld:"كلمة السر الحالية",pwNew:"الجديدة",pwNew2:"الجديدة تاني",pwShort:"الجديدة لازم ٨ حروف أو أرقام على الأقل",pwDiff:"الكلمتين الجديدتين مش زي بعض",pwBad:"كلمة السر الحالية غلط",pwDone:"كلمة السر اتغيرت",notTaken:"ما اتقاسش",kg:"كجم",yes:"نعم",goX:"كشف",wqT:"مستنيين الكشف",wqDoc:"حجزتهم السكرتيرة النهارده",wqSec:"حجزتيهم النهارده",wqNone:"مفيش حد مستني الكشف",sinceM:"من # دقيقة",sinceH:"من # ساعة",bpW:"ضغط",wW:"وزن",seeAll:"عرض الكل",aOld:"مستنيين من يوم فات",riskC:"حالات خطر",examine:"🩺 كشف",fromSec:"سجلته السكرتيرة",camera:"📷 الكاميرا",gallery:"🖼️ من الصور",photos:"الصور",maxShots:"آخرها ٣ صور للنتيجة الواحدة",badShot:"الصورة دي مش نافعة، جرب غيرها",loading:"بيجهز الصورة...",close:"إغلاق",earnings:"الأرباح",costsT:"المصاريف",loss:"خسارة",badTel:"رقم التليفون لازم ١١ رقم ويبدأ بـ 01",sureOut:"تسجل خروج من الحساب؟",costs:"مصاريف العيادة",rent:"إيجار",salary:"مرتبات السكرتارية",addCost:"+ إضافة مصروف",spent:"مصاريف الشهر",net:"صافي الشهر",noCost:"مفيش مصاريف الشهر ده",visitDone:"اتسجل كشف المريضة دي في اليوم ده قبل كده",visitedBtn:"✓ اتسجل الكشف",chP:"المرضى",chM:"أرباح الشهر",upNext:"الولادات الجاية",visitsN:"كشف",incomeToday:"دخل النهارده",chPatients:"المرضى في كل عيادة",chMoney:"أرباح الشهر لكل عيادة",ofPreg:"حامل",dayW:"يوم",aWait:"مستنيين الدكتورة",aRisk:"حالات خطر",aLate:"عدّوا الميعاد",noUp:"مفيش ولادات جاية",hideMoney:"إخفاء المبالغ",fChr:"أمراض مزمنة أو حالات خطر",fUnder:"أقل من 30 سنة",fOver:"30 سنة أو أكبر",pregNow:"الحمل الحالي",daysLeft:"باقي # يوم",overdue:"عدّى الميعاد بـ # يوم",keyData:"أهم البيانات",blood:"فصيلة الدم",lastBp:"آخر ضغط",lastW:"آخر وزن",lastFhr:"نبض الجنين",chronicL:"أمراض مزمنة",latest:"آخر المسجل",personalL:"بيانات المريضة",nothing:"لسه مفيش",ageL:"السن",pItem:"اختاري البند",pBirth:"الولادة",today_:"النهارده",needYou:"محتاج متابعتك",nextDue:"أقرب ولادة",pregShort:"حوامل",allShort:"المرضى",address:"العنوان",clinic:"العيادة",cSab:"سبرباي",cAby:"إبيار",noClinic:"بدون عيادة",money:"الحسابات",visitBtn:"تسجيل كشف",vVisit:"كشف",vFollow:"إعادة",vNormal:"ولادة طبيعية",vCs:"ولادة قيصرية",vType:"النوع",amount:"المبلغ (جنيه)",hospital:"المستشفى",birthSave:"تسجيل الولادة",needAmount:"اكتب المبلغ",needClinic:"اختار العيادة",prices:"الأسعار",pNormal:"سعر الولادة الطبيعية",pCs:"سعر الولادة القيصرية",pVisit:"الكشف",pFollow:"الإعادة",dayTotal:"إجمالي اليوم",monthTotal:"إجمالي الشهر",egp:"ج",noMoney:"مفيش حاجة متسجلة في اليوم ده",sureMoney:"تحذف المبلغ ده من الحساب؟",paidToday:"اتسجل النهارده",needRules:"لازم تنشر قواعد Firebase الجديدة",words:"اقتراحات الكتابة",clearWords:"مسح الاقتراحات",sureWords:"تمسح كل الاقتراحات المحفوظة؟",byClinic:"حسب العيادة",darkMode:"الوضع الليلي",on:"شغال",off:"مقفول",app_:"التطبيق",filterT:"فلتر المرضى",sortT:"ترتيب المرضى",fAll:"الكل",fPreg:"الحوامل",fSoon:"ولادة خلال 30 يوم",fLate:"عدّوا ميعاد الولادة",fRisk:"حمل محتاج انتباه",fBorn:"ولدوا",fChronic:"سكر أو ضغط",fAllergy:"حساسية دواء",fSeen:"ملفات النهارده",fWait:"مستنية الدكتورة",fT1:"التلت الأول",fT2:"التلت التاني",fT3:"التلت التالت",sRecent:"آخر تعديل",sNew:"الأحدث إضافة",sOld:"الأقدم",sAbc:"أبجدي",sDue:"الأقرب ولادة",waitT:"متابعات مستنية الدكتورة",riskT:"حمل محتاج انتباه",triT:"الحوامل حسب شهور الحمل",bornMonth:"ولادات الشهر ده",rDm:"سكر",rHtn:"ضغط",rDrug:"حساسية",rOld:"سن 35 أو أكتر",rYoung:"أقل من 18",app:"د/ ريم محمد فتحي",sub:"أخصائي النساء والتوليد",sub2:"وعلاج العقم",lang:"English",home:"الرئيسية",patients:"المرضى",settings:"الإعدادات",count:"عدد المرضى",pregnant:"حوامل دلوقتي",soonCount:"ولادة خلال 30 يوم",seen:"ملفات النهارده",soon:"ولادات قريبة",late:"عدّوا ميعاد الولادة",inDays:"بعد # يوم",lateDays:"متأخرة # يوم",todayDue:"النهارده",none:"مفيش",waiting:"مستنية الدكتورة",finish:"كمّلي المتابعة",editItem:"تعديل",birth:"✓ تمت الولادة",birthDate:"تاريخ الولادة",born:"ولدت بتاريخ",undo:"تراجع",all:"عرض الكل",empty2:"اكتب البيانات الأول",recent:"آخر المرضى",language:"اللغة",build:"نسخة",dark:"الوضع الليلي",release:"الإصدار",choose:"اختار التاريخ",clear:"مسح",cancel:"إلغاء",del:"حذف",deleted:"تم الحذف",delPatient:"حذف المريضة",clearExam:"مسح الكشف",sureItem:"تحذف السجل ده؟ مش هينفع يرجع",sureExam:"تمسح بيانات الكشف؟",sureAll:"تحذف ملف # بكل المتابعة والتحاليل والعلاج؟ مش هينفع يرجع",account:"الحساب",search:"بحث بالاسم أو التليفون",add:"+ مريضة جديدة",empty:"مفيش مريضات لسه",save:"حفظ",back:"رجوع",edit:"تعديل البيانات",login:"دخول",email:"الإيميل",pass:"كلمة السر",out:"خروج",demo:"وضع التجربة: البيانات على الموبايل ده بس ومفيش مزامنة",doctor:"الدكتورة",sec:"السكرتيرة",saved:"تم الحفظ",noRole:"الحساب ده ملوش صلاحية",bad:"تعذر الدخول. راجع الإيميل وكلمة السر والنت",err:"لم يتم الحفظ",need:"اكتب الاسم",
 tInfo:"البيانات",tExam:"الكشف",tFollow:"المتابعة",tLab:"التحاليل",tUs:"السونار",tRx:"العلاج",new:"+ إضافة",week:"أسبوع",day:"يوم",allergy:"حساسية دواء",
 personal:"البيانات الشخصية",past:"التاريخ المرضي",family:"التاريخ العائلي",obs:"تاريخ الحمل",mens:"الدورة الشهرية",preg:"الحمل الحالي",
 name:"الاسم",age:"السن",tel:"التليفون",marriage:"تاريخ الزواج",children:"عدد الأطفال",dm:"سكر",htn:"ضغط",ops:"عمليات",drug:"حساسية دواء",fdm:"سكر",fhtn:"ضغط",twins:"توأم",fother:"أخرى",abortion:"إجهاض",deliveries:"ولادات",living:"أطفال أحياء",oother:"أخرى",regular:"انتظام الدورة",pain:"ألم",mother:"أخرى",lmp:"آخر دورة",edd:"موعد الولادة المتوقع",
 weight:"الوزن",height:"الطول",breast:"الثدي",heart:"القلب",lower:"الأطراف السفلية",limbs:"الأطراف",pelvis:"الحوض",pv:"الفحص المهبلي P.V",
 date:"التاريخ",maturity:"عمر الحمل",hb:"الهيموجلوبين %",bp:"الضغط",oedema:"تورم",sugar:"سكر البول",albumin:"زلال البول",presentation:"وضع الجنين",fhr:"نبض الجنين",
 test:"التحليل",finding:"النتيجة",other:"أخرى",rx:"الروشتة / العلاج",notes:"ملاحظات"},
-en:{notTaken:"Not taken",kg:"kg",yes:"Yes",goX:"Examine",wqT:"Waiting to be examined",wqDoc:"Booked by the secretary today",wqSec:"Booked by you today",wqNone:"No one is waiting",sinceM:"# min",sinceH:"# h",bpW:"BP",wW:"Wt",seeAll:"Show all",aOld:"waiting from earlier",riskC:"High risk",examine:"🩺 Examine",fromSec:"Recorded by secretary",camera:"📷 Camera",gallery:"🖼️ Photos",photos:"Photos",maxShots:"Up to 3 photos per result",badShot:"Could not use this image",loading:"Preparing photo...",close:"Close",earnings:"Earnings",costsT:"Expenses",loss:"Loss",badTel:"Phone must be 11 digits starting with 01",sureOut:"Sign out of this account?",costs:"Clinic expenses",rent:"Rent",salary:"Secretary salaries",addCost:"+ Add expense",spent:"Month expenses",net:"Month net",noCost:"No expenses this month",visitDone:"A visit is already recorded for this patient on that day",visitedBtn:"✓ Visit recorded",chP:"Patients",chM:"Month earnings",upNext:"Upcoming deliveries",visitsN:"visits",incomeToday:"Today's income",chPatients:"Patients per clinic",chMoney:"This month's earnings per clinic",ofPreg:"pregnant",dayW:"days",aWait:"waiting for doctor",aRisk:"high risk",aLate:"overdue",noUp:"No upcoming deliveries",hideMoney:"Hide amounts",fChr:"Chronic or high risk",fUnder:"Under 30",fOver:"30 or older",pregNow:"Current pregnancy",daysLeft:"# days left",overdue:"# days overdue",keyData:"Key data",blood:"Blood group",lastBp:"Last BP",lastW:"Last weight",lastFhr:"Fetal HR",chronicL:"Chronic conditions",latest:"Latest records",personalL:"Patient details",nothing:"None yet",ageL:"Age",pItem:"Choose item",pBirth:"Delivery",today_:"Today",needYou:"Needs your attention",nextDue:"Next delivery",pregShort:"Pregnant",allShort:"Patients",address:"Address",clinic:"Clinic",cSab:"Sibrbay",cAby:"Ibyar",noClinic:"No clinic",money:"Accounts",visitBtn:"Record visit",vVisit:"Visit",vFollow:"Follow-up visit",vNormal:"Normal delivery",vCs:"C-section",vType:"Type",amount:"Amount (EGP)",hospital:"Hospital",birthSave:"Save delivery",needAmount:"Enter the amount",needClinic:"Choose the clinic",prices:"Prices",pNormal:"Normal delivery price",pCs:"C-section price",pVisit:"Visit",pFollow:"Follow-up",dayTotal:"Day total",monthTotal:"Month total",egp:"EGP",noMoney:"Nothing recorded on this day",sureMoney:"Remove this amount from accounts?",paidToday:"Recorded today",needRules:"Publish the new Firebase rules",words:"Typing suggestions",clearWords:"Clear suggestions",sureWords:"Clear all saved suggestions?",byClinic:"By clinic",darkMode:"Dark mode",on:"On",off:"Off",app_:"App",filterT:"Filter patients",sortT:"Sort patients",fAll:"All",fPreg:"Pregnant",fSoon:"Due within 30 days",fLate:"Past due date",fRisk:"Pregnancies needing attention",fBorn:"Delivered",fChronic:"Diabetes or hypertension",fAllergy:"Drug allergy",fSeen:"Files today",fWait:"Waiting for doctor",fT1:"1st trimester",fT2:"2nd trimester",fT3:"3rd trimester",sRecent:"Last updated",sNew:"Newest",sOld:"Oldest",sAbc:"A to Z",sDue:"Nearest delivery",waitT:"Follow-ups waiting for doctor",riskT:"Pregnancies needing attention",triT:"Pregnancies by trimester",bornMonth:"Births this month",rDm:"Diabetes",rHtn:"Hypertension",rDrug:"Allergy",rOld:"Age 35+",rYoung:"Under 18",app:"Dr. Reem M. Fathi",sub:"Obstetrics & Gynecology Specialist",sub2:"and Infertility Treatment",lang:"العربية",home:"Home",patients:"Patients",settings:"Settings",count:"Patients",pregnant:"Pregnant now",soonCount:"Due within 30 days",seen:"Files today",soon:"Due soon",late:"Past due date",inDays:"in # days",lateDays:"# days late",todayDue:"Today",none:"None",waiting:"Waiting for doctor",finish:"Complete follow-up",editItem:"Edit",birth:"✓ Delivered",birthDate:"Delivery date",born:"Delivered on",undo:"Undo",all:"Show all",empty2:"Enter the data first",recent:"Recent patients",language:"Language",build:"Build",dark:"Dark mode",release:"Release",choose:"Pick a date",clear:"Clear",cancel:"Cancel",del:"Delete",deleted:"Deleted",delPatient:"Delete patient",clearExam:"Clear examination",sureItem:"Delete this record? This cannot be undone",sureExam:"Clear the examination?",sureAll:"Delete #'s file with all follow-ups, tests and treatment? This cannot be undone",account:"Account",search:"Search name or phone",add:"+ New patient",empty:"No patients yet",save:"Save",back:"Back",edit:"Edit details",login:"Sign in",email:"Email",pass:"Password",out:"Sign out",demo:"Demo mode: data stays on this phone, no sync",doctor:"Doctor",sec:"Secretary",saved:"Saved",noRole:"This account has no access",bad:"Sign-in failed. Check email, password and internet",err:"Not saved",need:"Enter the name",
+en:{call:"📞 Call",waMsg:"WhatsApp",print:"🖨️ Print",sendRx:"Send on WhatsApp",needApk:"Install the new APK first",noPhone:"No valid mobile number",failDo:"Failed. Allow the permission and try again",loadingW:"One moment...",bkT:"Backup",bkH:"Saved automatically once a day when the doctor opens the app, in Download/ReemClinic",bkNow:"Back up now",bkLast:"Last backup",bkNever:"None yet",bkDone:"Backup saved",bkFail:"Backup failed",pwT:"Change password",pwOld:"Current password",pwNew:"New",pwNew2:"New again",pwShort:"At least 8 characters",pwDiff:"New passwords do not match",pwBad:"Current password is wrong",pwDone:"Password changed",notTaken:"Not taken",kg:"kg",yes:"Yes",goX:"Examine",wqT:"Waiting to be examined",wqDoc:"Booked by the secretary today",wqSec:"Booked by you today",wqNone:"No one is waiting",sinceM:"# min",sinceH:"# h",bpW:"BP",wW:"Wt",seeAll:"Show all",aOld:"waiting from earlier",riskC:"High risk",examine:"🩺 Examine",fromSec:"Recorded by secretary",camera:"📷 Camera",gallery:"🖼️ Photos",photos:"Photos",maxShots:"Up to 3 photos per result",badShot:"Could not use this image",loading:"Preparing photo...",close:"Close",earnings:"Earnings",costsT:"Expenses",loss:"Loss",badTel:"Phone must be 11 digits starting with 01",sureOut:"Sign out of this account?",costs:"Clinic expenses",rent:"Rent",salary:"Secretary salaries",addCost:"+ Add expense",spent:"Month expenses",net:"Month net",noCost:"No expenses this month",visitDone:"A visit is already recorded for this patient on that day",visitedBtn:"✓ Visit recorded",chP:"Patients",chM:"Month earnings",upNext:"Upcoming deliveries",visitsN:"visits",incomeToday:"Today's income",chPatients:"Patients per clinic",chMoney:"This month's earnings per clinic",ofPreg:"pregnant",dayW:"days",aWait:"waiting for doctor",aRisk:"high risk",aLate:"overdue",noUp:"No upcoming deliveries",hideMoney:"Hide amounts",fChr:"Chronic or high risk",fUnder:"Under 30",fOver:"30 or older",pregNow:"Current pregnancy",daysLeft:"# days left",overdue:"# days overdue",keyData:"Key data",blood:"Blood group",lastBp:"Last BP",lastW:"Last weight",lastFhr:"Fetal HR",chronicL:"Chronic conditions",latest:"Latest records",personalL:"Patient details",nothing:"None yet",ageL:"Age",pItem:"Choose item",pBirth:"Delivery",today_:"Today",needYou:"Needs your attention",nextDue:"Next delivery",pregShort:"Pregnant",allShort:"Patients",address:"Address",clinic:"Clinic",cSab:"Sibrbay",cAby:"Ibyar",noClinic:"No clinic",money:"Accounts",visitBtn:"Record visit",vVisit:"Visit",vFollow:"Follow-up visit",vNormal:"Normal delivery",vCs:"C-section",vType:"Type",amount:"Amount (EGP)",hospital:"Hospital",birthSave:"Save delivery",needAmount:"Enter the amount",needClinic:"Choose the clinic",prices:"Prices",pNormal:"Normal delivery price",pCs:"C-section price",pVisit:"Visit",pFollow:"Follow-up",dayTotal:"Day total",monthTotal:"Month total",egp:"EGP",noMoney:"Nothing recorded on this day",sureMoney:"Remove this amount from accounts?",paidToday:"Recorded today",needRules:"Publish the new Firebase rules",words:"Typing suggestions",clearWords:"Clear suggestions",sureWords:"Clear all saved suggestions?",byClinic:"By clinic",darkMode:"Dark mode",on:"On",off:"Off",app_:"App",filterT:"Filter patients",sortT:"Sort patients",fAll:"All",fPreg:"Pregnant",fSoon:"Due within 30 days",fLate:"Past due date",fRisk:"Pregnancies needing attention",fBorn:"Delivered",fChronic:"Diabetes or hypertension",fAllergy:"Drug allergy",fSeen:"Files today",fWait:"Waiting for doctor",fT1:"1st trimester",fT2:"2nd trimester",fT3:"3rd trimester",sRecent:"Last updated",sNew:"Newest",sOld:"Oldest",sAbc:"A to Z",sDue:"Nearest delivery",waitT:"Follow-ups waiting for doctor",riskT:"Pregnancies needing attention",triT:"Pregnancies by trimester",bornMonth:"Births this month",rDm:"Diabetes",rHtn:"Hypertension",rDrug:"Allergy",rOld:"Age 35+",rYoung:"Under 18",app:"Dr. Reem M. Fathi",sub:"Obstetrics & Gynecology Specialist",sub2:"and Infertility Treatment",lang:"العربية",home:"Home",patients:"Patients",settings:"Settings",count:"Patients",pregnant:"Pregnant now",soonCount:"Due within 30 days",seen:"Files today",soon:"Due soon",late:"Past due date",inDays:"in # days",lateDays:"# days late",todayDue:"Today",none:"None",waiting:"Waiting for doctor",finish:"Complete follow-up",editItem:"Edit",birth:"✓ Delivered",birthDate:"Delivery date",born:"Delivered on",undo:"Undo",all:"Show all",empty2:"Enter the data first",recent:"Recent patients",language:"Language",build:"Build",dark:"Dark mode",release:"Release",choose:"Pick a date",clear:"Clear",cancel:"Cancel",del:"Delete",deleted:"Deleted",delPatient:"Delete patient",clearExam:"Clear examination",sureItem:"Delete this record? This cannot be undone",sureExam:"Clear the examination?",sureAll:"Delete #'s file with all follow-ups, tests and treatment? This cannot be undone",account:"Account",search:"Search name or phone",add:"+ New patient",empty:"No patients yet",save:"Save",back:"Back",edit:"Edit details",login:"Sign in",email:"Email",pass:"Password",out:"Sign out",demo:"Demo mode: data stays on this phone, no sync",doctor:"Doctor",sec:"Secretary",saved:"Saved",noRole:"This account has no access",bad:"Sign-in failed. Check email, password and internet",err:"Not saved",need:"Enter the name",
 tInfo:"Info",tExam:"Examination",tFollow:"Follow-up",tLab:"Investigations",tUs:"Ultrasound",tRx:"Treatment",new:"+ Add",week:"w",day:"d",allergy:"Drug allergy",
 personal:"Personal",past:"Past history",family:"Family history",obs:"Obstetric history",mens:"Menstrual history",preg:"Current pregnancy",
 name:"Name",age:"Age",tel:"Tel",marriage:"Date of marriage",children:"No. of children",dm:"Diabetes",htn:"Hypertension",ops:"Operations",drug:"Drug allergy",fdm:"Diabetes",fhtn:"Hypertension",twins:"Twins",fother:"Others",abortion:"Abortion",deliveries:"Deliveries",living:"Living children",oother:"Others",regular:"Regularity",pain:"Pain",mother:"Others",lmp:"Last menstrual period",edd:"Expected delivery date",
@@ -565,6 +566,8 @@ function render(){
     h += '<button class="card ver set" onclick="toggleDark()"><i>' + ic("moon") + '</i><div><b>' + t("darkMode") + '</b><div class="mute">' + t(dk ? "on" : "off") + '</div></div><span class="sw' + (dk ? " on" : "") + '"></span></button>';
     h += langCard();
     if (role === "doctor") h += priceCard() + '<div class="card"><h3>' + t("words") + '</h3><button class="btn alt" onclick="clearWords()">' + t("clearWords") + "</button></div>";
+    if (role === "doctor") h += backupCard();
+    if (user) h += passCard();
     h += '<div class="card ver"><i>' + ic("list") + "</i><div><b>" + t("build") + " " + VERSION + '</b><div class="mute">' + t("release") + " " + apk + "</div></div></div>";
     if (user) h += '<div class="card"><h3>' + t("account") + '</h3><b dir="ltr">' + esc(user.email) + '</b><div class="mute">' + t(role) + '</div><button class="btn" onclick="askSignOut()">' + t("out") + "</button></div>";
   } else if (view === "visit" && role === "sec"){
@@ -589,6 +592,8 @@ function render(){
       (born ? '<div class="tags"><span class="tag">' + t("born") + " " + dmy(p.deliveredAt) + (p.deliveryType ? " · " + t(p.deliveryType === "cs" ? "vCs" : "vNormal") : "") + (p.hospital ? " · " + esc(p.hospital) : "") + "</span></div>" : "") +
       (today_.length ? '<div class="tags"><span class="tag ok">✓ ' + t("paidToday") + ": " + cash(sum(today_)) + "</span></div>" : "") +
       "" +
+      
+      (intl(p.tel) ? '<div class="acts"><button class="btn alt" onclick="callP()">' + t("call") + '</button><button class="btn alt wa" onclick="waP()">' + t("waMsg") + "</button></div>" : "") +
       '<div class="acts">' + (visited(p, today()) ? '<button class="btn done" disabled>' + t("visitedBtn") + "</button>" : role === "sec" ? '<button class="btn" onclick="go(\'visit\')">' + t("visitBtn") + "</button>" : "") +
       (role === "doctor" && pr ? '<button class="btn alt" onclick="openBirth()">' + t("birth") + "</button>" : "") +
       (role === "doctor" && born ? '<button class="btn alt" onclick="undoBirth()">' + t("undo") + "</button>" : "") + "</div></div>";
@@ -614,6 +619,7 @@ function render(){
             if (tab === "follow" && role === "doctor" && x.by === "sec") more = '<div><span class="tag">' + t("waiting") + "</span></div>";
             // الدكتورة تعدّل وتحذف أي حاجة، والسكرتيرة متابعتها بس قبل ما الدكتورة تكمّلها
             if (x.id && (role === "doctor" || x.by === "sec")) more += '<div class="acts"><button class="btn alt" onclick="openEdit(\'' + id + '\')">' + t(role === "doctor" && x.by === "sec" ? "examine" : "editItem") + '</button><button class="btn alt del" onclick="askItem(\'' + id + '\')">' + t("del") + "</button></div>";
+            if (tab === "rx" && x.id) more = '<div class="acts"><button class="btn" onclick="printRx(\'' + id + '\')">' + t("print") + '</button><button class="btn wa" onclick="sendRx(\'' + id + '\')">' + t("sendRx") + "</button></div>" + more;
             return '<div class="card">' + dl(x, keys) + (PHOTO[tab] && x.img && x.img.length ? '<div class="shots">' + thumbs(x.img, id) + "</div>" : "") + more + "</div>"; }).join("") || '<div class="card mute">' + t("none") + "</div>";
       }
     }
@@ -1202,6 +1208,177 @@ function toggleLang(){
 function signIn(){ firebase.auth().signInWithEmailAndPassword(document.getElementById("em").value.trim(), document.getElementById("pw").value)["catch"](function(){ toast(t("bad")); }); }
 function signOut(){ firebase.auth().signOut(); }
 function askSignOut(){ ask(t("sureOut"), signOut, "out"); }
+
+// ===== اتصال وواتساب =====
+function intl(tel){ return /^01\d{9}$/.test(tel || "") ? "2" + tel : ""; }
+function inWebView(){ return /; wv\)/.test(navigator.userAgent); }
+function callP(){
+  var n = current().tel;
+  if (window.Android && window.Android.dial && window.Android.dial(n)) return;
+  if (inWebView()) return toast(t("needApk"));
+  location.href = "tel:" + n;
+}
+function waP(){
+  var n = intl(current().tel);
+  if (window.Android && window.Android.whatsapp && window.Android.whatsapp(n)) return;
+  if (inWebView()) return toast(t("needApk"));
+  window.open("https://wa.me/" + n, "_blank");
+}
+
+// ===== الروشتة: صورة واحدة بتتطبع وبتتبعت =====
+function rxImage(id, done){
+  var x = items.filter(function(i){ return i.id === id; })[0], p = current();
+  if (!x) return;
+  var src = document.querySelector("header .logo"), logo = new Image(), ran = false;
+  var go_ = function(){ if (ran) return; ran = true;
+    var fonts = document.fonts ? Promise.all(["500","800"].map(function(w){ return document.fonts.load(w + " 40px Cairo", "روشتة Rx"); }))["catch"](function(){}) : Promise.resolve();
+    fonts.then(function(){ done(drawRx(x, p, logo.width ? logo : null), p); });
+  };
+  if (!src) return go_();
+  logo.onload = logo.onerror = go_; logo.src = src.src;
+}
+function drawRx(x, p, logo){
+  var W = 1240, M = 90, c = document.createElement("canvas"), g = c.getContext("2d");
+  var font = function(w, s){ g.font = w + " " + s + "px Cairo, sans-serif"; };
+  var rtl = function(s){ var m = String(s).match(/[A-Za-z\u0600-\u06FF]/); return !!m && m[0] > "z"; };
+  var wrap = function(text){
+    var out = [];
+    String(text || "").split("\n").forEach(function(par){
+      var line = "";
+      par.split(/\s+/).forEach(function(word){
+        var next = line ? line + " " + word : word;
+        if (line && g.measureText(next).width > W - 2 * M){ out.push(line); next = word; }
+        while (g.measureText(next).width > W - 2 * M){
+          var n = next.length; while (n > 1 && g.measureText(next.slice(0, n)).width > W - 2 * M) n--;
+          out.push(next.slice(0, n)); next = next.slice(n);
+        }
+        line = next;
+      });
+      out.push(line);
+    });
+    return out;
+  };
+  font(500, 42); var body = wrap(x.rx);
+  font(500, 34); var notes = x.notes ? wrap(x.notes) : [];
+  var H = Math.max(1754, 640 + body.length * 74 + (notes.length ? 90 + notes.length * 60 : 0) + 230);
+  c.width = W; c.height = H;
+  var say = function(s, y, px, align){
+    var r = rtl(s); g.direction = r ? "rtl" : "ltr";
+    g.textAlign = align || (r ? "right" : "left");
+    g.fillText(s, px != null ? px : r ? W - M : M, y);
+  };
+  g.fillStyle = "#fff"; g.fillRect(0, 0, W, H);
+  g.fillStyle = "#5B1238"; g.fillRect(0, 0, W, 300);
+  g.fillStyle = "#A61E5C"; g.fillRect(0, 300, W, 14);
+  if (logo) g.drawImage(logo, 56, 80, 150, 150 * logo.height / logo.width);
+  g.fillStyle = "#fff"; font(800, 58); say("د/ ريم محمد فتحي", 105, W - M, "right");
+  font(500, 34); say("أخصائي النساء والتوليد وعلاج العقم", 170, W - M, "right");
+  font(500, 28); g.fillStyle = "#E993B8";
+  say("Dr. Reem Mohamed Fathi", 222, W - M, "right"); say("Obstetrician and Infertility Specialist", 266, W - M, "right");
+  g.fillStyle = "#2B1420"; font(800, 36); say("الاسم: " + (p.name || ""), 385, W - M, "right");
+  font(500, 32); g.fillStyle = "#8A6B78";
+  say([p.age ? "السن: " + p.age : "", "التاريخ: " + (dmy(x.date) || x.date || "")].filter(Boolean).join("     "), 445, W - M, "right");
+  g.fillStyle = "#EBD3DE"; g.fillRect(M, 490, W - 2 * M, 3);
+  g.fillStyle = "#A61E5C"; font(800, 90); say("℞", 585);
+  var y = 680;
+  g.fillStyle = "#2B1420"; font(500, 42); body.forEach(function(l){ say(l, y); y += 74; });
+  if (notes.length){
+    y += 30; g.fillStyle = "#A61E5C"; font(800, 34); say("ملاحظات", y, W - M, "right"); y += 60;
+    g.fillStyle = "#2B1420"; font(500, 34); notes.forEach(function(l){ say(l, y); y += 60; });
+  }
+  g.fillStyle = "#5B1238"; g.fillRect(0, H - 110, W, 110);
+  g.fillStyle = "#fff"; font(500, 32);
+  say(CLINICS[p.clinic] ? "عيادة " + T.ar[CLINICS[p.clinic]] : "مع تمنياتنا بالشفاء", H - 45, W / 2, "center");
+  return c.toDataURL("image/jpeg", 0.92);
+}
+function printRx(id){
+  rxImage(id, function(url){
+    if (window.Android && window.Android.printImage){ window.Android.printImage(url.split(",")[1], "roshetta-" + today()); return; }
+    if (inWebView()) return toast(t("needApk"));
+    var box = document.getElementById("printbox");
+    if (!box){ box = document.createElement("div"); box.id = "printbox"; document.body.appendChild(box); }
+    box.innerHTML = ""; var img = new Image(); img.onload = function(){ window.print(); }; img.src = url; box.appendChild(img);
+  });
+}
+function sendRx(id){
+  rxImage(id, function(url, p){
+    var name = "roshetta-" + today() + "-" + Date.now() + ".jpg", phone = intl(p.tel);
+    if (!phone) toast(t("noPhone"));
+    if (window.Android && window.Android.shareImage){ if (!window.Android.shareImage(url.split(",")[1], phone, name)) toast(t("failDo")); return; }
+    if (inWebView()) return toast(t("needApk"));
+    var bin = atob(url.split(",")[1]), a = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) a[i] = bin.charCodeAt(i);
+    var file = window.File ? new File([a], name, {type:"image/jpeg"}) : null;
+    if (file && navigator.canShare && navigator.canShare({files:[file]})) navigator.share({files:[file]})["catch"](function(){});
+    else download(name, url);
+  });
+}
+function download(name, url){
+  var a = document.createElement("a"); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
+}
+
+// ===== النسخ الاحتياطي (للدكتورة) =====
+var bkBusy = false;
+function backupCard(){
+  var at = +localStorage.getItem("reem_bk_at"), d = at ? new Date(at) : null;
+  return '<div class="card"><h3>' + t("bkT") + '</h3><div class="mute">' + t("bkH") + '</div><div class="mute">' + t("bkLast") + ": " +
+    (d ? d.toLocaleString(lang === "ar" ? "ar-EG-u-nu-latn" : "en-GB") : t("bkNever")) + '</div><button class="btn" onclick="backup(true)">' + t("bkNow") + "</button></div>";
+}
+function collectBackup(){
+  var out = {app:"reem-clinic", at:Date.now(), version:VERSION, patients:{}, money:[], settings:{}};
+  if (demo){
+    var d = local(); Object.keys(d.p).forEach(function(k){ out.patients[k] = {doc:d.p[k], items:d.i[k] || []}; });
+    out.money = lsMoney(); return Promise.resolve(out);
+  }
+  var server = {source:"server"};
+  var docs = function(q){ return q.docs.map(function(x){ return Object.assign({id:x.id}, x.data()); }); };
+  return fs.collection("patients").get(server).then(function(q){
+    return q.docs.reduce(function(chain, doc){
+      var o = out.patients[doc.id] = {doc:doc.data()};
+      return chain.then(function(){
+        return Promise.all(["records","rx"].map(function(c){ return doc.ref.collection(c).get(server).then(function(r){ o[c] = docs(r); }); }));
+      });
+    }, Promise.resolve());
+  }).then(function(){ return fs.collection("money").get(server); })
+    .then(function(q){ out.money = docs(q); return fs.collection("settings").doc("prices").get(server); })
+    .then(function(d){ out.settings.prices = d.data() || {}; return out; });
+}
+function backup(manual){
+  if (bkBusy || role !== "doctor") return;
+  var inApp = !!(window.Android && window.Android.saveBackup);
+  if (!manual && (demo || !inApp || localStorage.getItem("reem_bk") === today())) return;
+  if (manual && !inApp && inWebView()) return toast(t("needApk"));
+  bkBusy = true; if (manual) toast(t("loadingW"));
+  collectBackup().then(function(data){
+    var d = new Date(), hm = ("0" + d.getHours()).slice(-2) + ("0" + d.getMinutes()).slice(-2);
+    // الأوتوماتيك ملف لكل يوم في الأسبوع (آخر ٧ أيام)، واليدوي ملف لوحده
+    var name = manual ? "reem-backup-" + today() + "-" + hm + ".json" : "reem-auto-" + d.getDay() + ".json";
+    var text = JSON.stringify(data);
+    if (inApp){ if (!window.Android.saveBackup(name, text)) throw new Error("save"); }
+    else { var u = URL.createObjectURL(new Blob([text], {type:"application/json"})); download(name, u); setTimeout(function(){ URL.revokeObjectURL(u); }, 60000); }
+    localStorage.setItem("reem_bk", today()); localStorage.setItem("reem_bk_at", Date.now());
+    bkBusy = false; if (manual){ toast(t("bkDone")); if (view === "settings" && !typing()) render(); }
+  })["catch"](function(){ bkBusy = false; if (manual) toast(t("bkFail")); });
+}
+setTimeout(function(){ backup(false); }, 15000);
+setInterval(function(){ if (!document.hidden) backup(false); }, 30*60000);
+
+// ===== تغيير كلمة السر =====
+function passCard(){
+  return '<div class="card"><h3>' + t("pwT") + "</h3>" + ["pwOld","pwNew","pwNew2"].map(function(k){
+    return "<label>" + t(k) + '</label><input id="f_' + k + '" type="password" dir="ltr" autocomplete="off">'; }).join("") +
+    '<button class="btn" onclick="changePass()">' + t("save") + "</button></div>";
+}
+function changePass(){
+  var o = read(["pwOld","pwNew","pwNew2"]);
+  if (o.pwNew.length < 8) return toast(t("pwShort"));
+  if (o.pwNew !== o.pwNew2) return toast(t("pwDiff"));
+  var u = firebase.auth().currentUser;
+  u.reauthenticateWithCredential(firebase.auth.EmailAuthProvider.credential(u.email, o.pwOld))
+    .then(function(){ return u.updatePassword(o.pwNew); })
+    .then(function(){ document.activeElement.blur(); render(); toast(t("pwDone")); })
+    ["catch"](function(e){ toast(t(e && /wrong-password|invalid-credential|invalid-login/.test(e.code) ? "pwBad" : "err")); });
+}
 
 if (demo){ load(); loadExtra(); render(); }
 else if (window.firebase){
