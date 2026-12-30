@@ -107,6 +107,7 @@ html[dir=ltr] .pmenu{left:auto;right:0}
 .bp{display:flex;align-items:center;gap:6px;direction:rtl}.bp input{text-align:center;min-width:0}.bp b{margin-bottom:8px;color:var(--mute)}
 .two.na{grid-template-columns:minmax(0,1fr) 76px}
 .btn.wa{background:#1F7A46;color:#fff;border-color:#1F7A46}#printbox{display:none}@media print{body>*{display:none!important}body>#printbox{display:block!important}#printbox img{width:100%}@page{margin:0}}
+.fold .fh{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:40px;padding:0;margin:0;background:none;border:0;font:800 16px Cairo,sans-serif;color:var(--mag);text-align:start}.fold .fh svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.5;transition:transform .2s}.fold:not(.closed) .fh{margin-bottom:8px}.fold:not(.closed) .fh svg{transform:rotate(180deg)}.card.fold.closed>:not(.fh){display:none}.dark .fold .fh{color:var(--pink)}
 .acts{display:flex;gap:8px}.acts .btn{flex:1;margin-top:8px}
 .btn.alt.del,.dark .btn.alt.del{color:#D64550;border-color:#D64550}
 .btn.danger{background:#D64550}
@@ -280,7 +281,7 @@ body.dark.home .hello,body.dark.home .rk,.dark body.home .hello,.dark body.home 
 <script src="https://www.gstatic.com/firebasejs/13.5.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore-compat.js"></script>
 <script>
-var VERSION = 30; // زوّده مع كل تحديث
+var VERSION = 31; // زوّده مع كل تحديث
 // ضع هنا بيانات مشروع Firebase الخاص بالعيادة. طول ما هي فاضية التطبيق شغال "تجربة" على الموبايل ده بس
 var FB_CONFIG = {apiKey:"AIzaSyBAFfA6f6-CQfPLgT8Gd59ACTg3UxGAUOY", authDomain:"reem-clinic.firebaseapp.com", projectId:"reem-clinic", appId:"1:598290791626:web:8ba24b563b7d8a1c35c833"};
 
@@ -548,6 +549,18 @@ function nav(){
   var on = view === "patient" ? from : view;
   return "<nav>" + [["home","home"],["patients","users"]].concat(role === "doctor" ? [["money","wallet"]] : [], [["settings","gear"]]).map(function(n){ return '<button class="' + (on===n[0]?"on":"") + '" onclick="go(\'' + n[0] + '\')">' + ic(n[1]) + t(n[0]) + "</button>"; }).join("") + "</nav>";
 }
+// كروت الإعدادات مقفولة لحد ما المستخدم يفتحها (واحد بس مفتوح)
+var openSet = "";
+function fold(key, html){
+  return html.replace(/^<div class="card"><h3>(.*?)<\/h3>/, function(all, title){
+    return '<div class="card fold' + (openSet === key ? "" : " closed") + '" data-k="' + key + '"><button type="button" class="fh" onclick="toggleSet(\'' + key + '\')"><b>' + title + '</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>';
+  });
+}
+function toggleSet(key){
+  openSet = openSet === key ? "" : key;
+  if (document.activeElement) document.activeElement.blur();
+  [].forEach.call(document.querySelectorAll(".card.fold"), function(c){ c.classList.toggle("closed", c.getAttribute("data-k") !== openSet); });
+}
 function langCard(){
   return '<div class="card"><h3>' + t("language") + '</h3><button class="btn alt" onclick="toggleLang()">' + t("lang") + "</button></div>";
 }
@@ -565,9 +578,9 @@ function render(){
     var dk = document.documentElement.classList.contains("dark");
     h += '<button class="card ver set" onclick="toggleDark()"><i>' + ic("moon") + '</i><div><b>' + t("darkMode") + '</b><div class="mute">' + t(dk ? "on" : "off") + '</div></div><span class="sw' + (dk ? " on" : "") + '"></span></button>';
     h += langCard();
-    if (role === "doctor") h += priceCard() + '<div class="card"><h3>' + t("words") + '</h3><button class="btn alt" onclick="clearWords()">' + t("clearWords") + "</button></div>";
-    if (role === "doctor") h += backupCard();
-    if (user) h += passCard();
+    if (role === "doctor") h += fold("prices", priceCard()) + fold("words", '<div class="card"><h3>' + t("words") + '</h3><button class="btn alt" onclick="clearWords()">' + t("clearWords") + "</button></div>");
+    if (role === "doctor") h += fold("backup", backupCard());
+    if (user) h += fold("pass", passCard());
     h += '<div class="card ver"><i>' + ic("list") + "</i><div><b>" + t("build") + " " + VERSION + '</b><div class="mute">' + t("release") + " " + apk + "</div></div></div>";
     if (user) h += '<div class="card"><h3>' + t("account") + '</h3><b dir="ltr">' + esc(user.email) + '</b><div class="mute">' + t(role) + '</div><button class="btn" onclick="askSignOut()">' + t("out") + "</button></div>";
   } else if (view === "visit" && role === "sec"){
@@ -786,7 +799,7 @@ function drawList(){
     .map(function(p){ var pr = preg(p); return '<div class="card pt row" onclick="openPatient(\'' + esc(p.id) + '\')"><div><b>' + esc(p.name) + "</b><small>" + esc(p.tel) + (CLINICS[p.clinic] ? " · " + clinicName(p.clinic) : "") + "</small></div>" + (pr && pr.age ? '<span class="tag">' + pr.age + "</span>" : "") + "</div>"; }).join("") || '<p class="mute" style="text-align:center">' + t("empty") + "</p>";
 }
 var IOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1), popping = false;
-function go(v){ costOpen = false; examFor = null; if (v !== "money" && accDay !== today()){ accDay = today(); if (role) loadMoney(); } editId = null; adding = false; if (IOS && !popping && v !== view && v !== "home") history.pushState(null, ""); view = v; render(); scrollTo(0,0); }
+function go(v){ if (v !== "settings") openSet = ""; costOpen = false; examFor = null; if (v !== "money" && accDay !== today()){ accDay = today(); if (role) loadMoney(); } editId = null; adding = false; if (IOS && !popping && v !== view && v !== "home") history.pushState(null, ""); view = v; render(); scrollTo(0,0); }
 window.addEventListener("popstate", function(){ if (!IOS) return; popping = true; appBack(); popping = false; });
 function openPatient(id){ if (view === "home" || view === "patients") from = view; cur = id; tab = role === "doctor" && current().waiting ? "follow" : "info"; adding = false; editId = null; loadItems(); go("patient"); }
 function openForm(id){ if (view === "home" || view === "patients") from = view; cur = id; go("form"); }
