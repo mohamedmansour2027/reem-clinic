@@ -140,6 +140,16 @@ nav{grid-template-columns:none!important;grid-auto-flow:column;grid-auto-columns
 .mini .tabs{gap:5px;margin-bottom:8px}.mini .tabs button{padding:5px 2px;min-height:34px;border-radius:10px}
 .info h4{color:var(--mag);font-size:13px;margin:8px 0 2px;border-bottom:1px solid var(--line)}.info h4:first-child{margin-top:0}
 .cells{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px}.cells small{display:block;color:var(--mute);font-size:11px;line-height:1.4}.cells b{display:block;font-size:14px;overflow-wrap:anywhere}
+body.home{padding-bottom:58px}.home main{padding-bottom:4px}
+.hero4{display:grid;grid-template-columns:repeat(4,1fr);background:linear-gradient(135deg,var(--plum),var(--mag));color:#fff;border-radius:16px;padding:10px 4px;margin-bottom:8px;text-align:center}
+.hero4 b{display:block;font-size:24px;line-height:1.3}.hero4 small{display:block;font-size:11px;color:#fff;opacity:.9;line-height:1.4}
+.next{display:flex;justify-content:space-between;align-items:center;gap:8px}.next small{display:block;color:var(--mute);font-size:11px;line-height:1.3}
+.home .card.flat{padding:6px 12px}.flat h4{color:var(--mag);font-size:13px}
+.flat>div{display:flex;justify-content:space-between;align-items:center;min-height:36px;border-top:1px solid var(--line);font-size:14px;font-weight:700}
+.flat>div b{min-width:30px;text-align:center;border-radius:10px;background:var(--bg);color:var(--mute)}.flat>div.hot b{background:var(--mag);color:#fff}
+.flat table{width:100%;border-collapse:collapse;text-align:center;font-weight:700;font-size:14px}.flat th{color:var(--mute);font-size:11px}.flat td{border-top:1px solid var(--line);height:34px}.flat td:first-child,.flat th:first-child{text-align:start;color:var(--mag)}
+.tri{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.tri>div{background:#fff;border:1px solid var(--line);border-radius:12px;text-align:center;padding:4px}.tri b{display:block;font-size:18px;color:var(--mag);line-height:1.3}.tri small{font-size:11px;color:var(--mute);font-weight:700}
+.dark .tri>div{background:#2A2D31}.dark .flat>div b{background:#45303B;color:#FFD6E7}.dark .flat>div.hot b{background:var(--mag);color:#fff}
 </style>
 </head>
 <body>
@@ -149,19 +159,19 @@ nav{grid-template-columns:none!important;grid-auto-flow:column;grid-auto-columns
 <script src="https://www.gstatic.com/firebasejs/13.5.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore-compat.js"></script>
 <script>
-var VERSION = 14; // زوّده مع كل تحديث
+var VERSION = 15; // زوّده مع كل تحديث
 // ضع هنا بيانات مشروع Firebase الخاص بالعيادة. طول ما هي فاضية التطبيق شغال "تجربة" على الموبايل ده بس
 var FB_CONFIG = {apiKey:"AIzaSyBAFfA6f6-CQfPLgT8Gd59ACTg3UxGAUOY", authDomain:"reem-clinic.firebaseapp.com", projectId:"reem-clinic", appId:"1:598290791626:web:8ba24b563b7d8a1c35c833"};
 
 var T = {
-ar:{address:"العنوان",clinic:"العيادة",cSab:"سبرباي",cAby:"أبيار",noClinic:"بدون عيادة",money:"الحسابات",visitBtn:"تسجيل كشف",vVisit:"كشف",vFollow:"إعادة",vNormal:"ولادة طبيعية",vCs:"ولادة قيصرية",vType:"النوع",amount:"المبلغ (جنيه)",hospital:"المستشفى",birthSave:"تسجيل الولادة",needAmount:"اكتب المبلغ",needClinic:"اختار العيادة",prices:"الأسعار",pNormal:"سعر الولادة الطبيعية",pCs:"سعر الولادة القيصرية",pVisit:"الكشف",pFollow:"الإعادة",dayTotal:"إجمالي اليوم",monthTotal:"إجمالي الشهر",egp:"ج",noMoney:"مفيش حاجة متسجلة في اليوم ده",sureMoney:"تحذف المبلغ ده من الحساب؟",paidToday:"اتسجل النهارده",needRules:"لازم تنشر قواعد Firebase الجديدة",words:"اقتراحات الكتابة",clearWords:"مسح الاقتراحات",sureWords:"تمسح كل الاقتراحات المحفوظة؟",byClinic:"حسب العيادة",darkMode:"الوضع الليلي",on:"شغال",off:"مقفول",app_:"التطبيق",filterT:"فلتر المرضى",sortT:"ترتيب المرضى",fAll:"الكل",fPreg:"الحوامل",fSoon:"ولادة خلال 30 يوم",fLate:"عدّوا ميعاد الولادة",fRisk:"حمل محتاج انتباه",fBorn:"ولدوا",fChronic:"سكر أو ضغط",fAllergy:"حساسية دواء",fSeen:"ملفات النهارده",fWait:"مستنية الدكتورة",fT1:"التلت الأول",fT2:"التلت التاني",fT3:"التلت التالت",sRecent:"آخر تعديل",sNew:"الأحدث إضافة",sOld:"الأقدم",sAbc:"أبجدي",sDue:"الأقرب ولادة",waitT:"متابعات مستنية الدكتورة",riskT:"حمل محتاج انتباه",triT:"الحوامل حسب شهور الحمل",bornMonth:"ولادات الشهر ده",rDm:"سكر",rHtn:"ضغط",rDrug:"حساسية",rOld:"سن 35 أو أكتر",rYoung:"أقل من 18",app:"د/ ريم محمد فتحي",sub:"أخصائي النساء والتوليد",sub2:"وعلاج العقم",lang:"English",home:"الرئيسية",patients:"المرضى",settings:"الإعدادات",count:"عدد المرضى",pregnant:"حوامل دلوقتي",soonCount:"ولادة خلال 30 يوم",seen:"ملفات النهارده",soon:"ولادات قريبة",late:"عدّوا ميعاد الولادة",inDays:"بعد # يوم",lateDays:"متأخرة # يوم",todayDue:"النهارده",none:"مفيش",waiting:"مستنية الدكتورة",finish:"كمّلي المتابعة",editItem:"تعديل",birth:"✓ تمت الولادة",birthDate:"تاريخ الولادة",born:"ولدت بتاريخ",undo:"تراجع",all:"عرض الكل",empty2:"اكتب البيانات الأول",recent:"آخر المرضى",language:"اللغة",build:"نسخة",dark:"الوضع الليلي",release:"الإصدار",choose:"اختار التاريخ",clear:"مسح",cancel:"إلغاء",del:"حذف",deleted:"تم الحذف",delPatient:"حذف المريضة",clearExam:"مسح الكشف",sureItem:"تحذف السجل ده؟ مش هينفع يرجع",sureExam:"تمسح بيانات الكشف؟",sureAll:"تحذف ملف # بكل المتابعة والتحاليل والعلاج؟ مش هينفع يرجع",account:"الحساب",search:"بحث بالاسم أو التليفون",add:"+ مريضة جديدة",empty:"مفيش مريضات لسه",save:"حفظ",back:"رجوع",edit:"تعديل البيانات",login:"دخول",email:"الإيميل",pass:"كلمة السر",out:"خروج",demo:"وضع التجربة: البيانات على الموبايل ده بس ومفيش مزامنة",doctor:"الدكتورة",sec:"السكرتيرة",saved:"تم الحفظ",noRole:"الحساب ده ملوش صلاحية",bad:"تعذر الدخول. راجع الإيميل وكلمة السر والنت",err:"لم يتم الحفظ",need:"اكتب الاسم",
+ar:{pItem:"اختاري البند",pBirth:"الولادة",today_:"النهارده",needYou:"محتاج متابعتك",nextDue:"أقرب ولادة",pregShort:"حوامل",allShort:"المرضى",address:"العنوان",clinic:"العيادة",cSab:"سبرباي",cAby:"إبيار",noClinic:"بدون عيادة",money:"الحسابات",visitBtn:"تسجيل كشف",vVisit:"كشف",vFollow:"إعادة",vNormal:"ولادة طبيعية",vCs:"ولادة قيصرية",vType:"النوع",amount:"المبلغ (جنيه)",hospital:"المستشفى",birthSave:"تسجيل الولادة",needAmount:"اكتب المبلغ",needClinic:"اختار العيادة",prices:"الأسعار",pNormal:"سعر الولادة الطبيعية",pCs:"سعر الولادة القيصرية",pVisit:"الكشف",pFollow:"الإعادة",dayTotal:"إجمالي اليوم",monthTotal:"إجمالي الشهر",egp:"ج",noMoney:"مفيش حاجة متسجلة في اليوم ده",sureMoney:"تحذف المبلغ ده من الحساب؟",paidToday:"اتسجل النهارده",needRules:"لازم تنشر قواعد Firebase الجديدة",words:"اقتراحات الكتابة",clearWords:"مسح الاقتراحات",sureWords:"تمسح كل الاقتراحات المحفوظة؟",byClinic:"حسب العيادة",darkMode:"الوضع الليلي",on:"شغال",off:"مقفول",app_:"التطبيق",filterT:"فلتر المرضى",sortT:"ترتيب المرضى",fAll:"الكل",fPreg:"الحوامل",fSoon:"ولادة خلال 30 يوم",fLate:"عدّوا ميعاد الولادة",fRisk:"حمل محتاج انتباه",fBorn:"ولدوا",fChronic:"سكر أو ضغط",fAllergy:"حساسية دواء",fSeen:"ملفات النهارده",fWait:"مستنية الدكتورة",fT1:"التلت الأول",fT2:"التلت التاني",fT3:"التلت التالت",sRecent:"آخر تعديل",sNew:"الأحدث إضافة",sOld:"الأقدم",sAbc:"أبجدي",sDue:"الأقرب ولادة",waitT:"متابعات مستنية الدكتورة",riskT:"حمل محتاج انتباه",triT:"الحوامل حسب شهور الحمل",bornMonth:"ولادات الشهر ده",rDm:"سكر",rHtn:"ضغط",rDrug:"حساسية",rOld:"سن 35 أو أكتر",rYoung:"أقل من 18",app:"د/ ريم محمد فتحي",sub:"أخصائي النساء والتوليد",sub2:"وعلاج العقم",lang:"English",home:"الرئيسية",patients:"المرضى",settings:"الإعدادات",count:"عدد المرضى",pregnant:"حوامل دلوقتي",soonCount:"ولادة خلال 30 يوم",seen:"ملفات النهارده",soon:"ولادات قريبة",late:"عدّوا ميعاد الولادة",inDays:"بعد # يوم",lateDays:"متأخرة # يوم",todayDue:"النهارده",none:"مفيش",waiting:"مستنية الدكتورة",finish:"كمّلي المتابعة",editItem:"تعديل",birth:"✓ تمت الولادة",birthDate:"تاريخ الولادة",born:"ولدت بتاريخ",undo:"تراجع",all:"عرض الكل",empty2:"اكتب البيانات الأول",recent:"آخر المرضى",language:"اللغة",build:"نسخة",dark:"الوضع الليلي",release:"الإصدار",choose:"اختار التاريخ",clear:"مسح",cancel:"إلغاء",del:"حذف",deleted:"تم الحذف",delPatient:"حذف المريضة",clearExam:"مسح الكشف",sureItem:"تحذف السجل ده؟ مش هينفع يرجع",sureExam:"تمسح بيانات الكشف؟",sureAll:"تحذف ملف # بكل المتابعة والتحاليل والعلاج؟ مش هينفع يرجع",account:"الحساب",search:"بحث بالاسم أو التليفون",add:"+ مريضة جديدة",empty:"مفيش مريضات لسه",save:"حفظ",back:"رجوع",edit:"تعديل البيانات",login:"دخول",email:"الإيميل",pass:"كلمة السر",out:"خروج",demo:"وضع التجربة: البيانات على الموبايل ده بس ومفيش مزامنة",doctor:"الدكتورة",sec:"السكرتيرة",saved:"تم الحفظ",noRole:"الحساب ده ملوش صلاحية",bad:"تعذر الدخول. راجع الإيميل وكلمة السر والنت",err:"لم يتم الحفظ",need:"اكتب الاسم",
 tInfo:"البيانات",tExam:"الكشف",tFollow:"المتابعة",tLab:"التحاليل",tUs:"السونار",tRx:"العلاج",new:"+ إضافة",week:"أسبوع",day:"يوم",allergy:"حساسية دواء",
 personal:"البيانات الشخصية",past:"التاريخ المرضي",family:"التاريخ العائلي",obs:"تاريخ الحمل",mens:"الدورة الشهرية",preg:"الحمل الحالي",
 name:"الاسم",age:"السن",tel:"التليفون",marriage:"تاريخ الزواج",children:"عدد الأطفال",dm:"سكر",htn:"ضغط",ops:"عمليات",drug:"حساسية دواء",fdm:"سكر",fhtn:"ضغط",twins:"توأم",fother:"أخرى",abortion:"إجهاض",deliveries:"ولادات",living:"أطفال أحياء",oother:"أخرى",regular:"انتظام الدورة",pain:"ألم",mother:"أخرى",lmp:"آخر دورة",edd:"موعد الولادة المتوقع",
 weight:"الوزن",height:"الطول",breast:"الثدي",heart:"القلب",lower:"الأطراف السفلية",limbs:"الأطراف",pelvis:"الحوض",pv:"الفحص المهبلي P.V",
 date:"التاريخ",maturity:"عمر الحمل",hb:"الهيموجلوبين %",bp:"الضغط",oedema:"تورم",sugar:"سكر البول",albumin:"زلال البول",presentation:"وضع الجنين",fhr:"نبض الجنين",
 test:"التحليل",finding:"النتيجة",other:"أخرى",rx:"الروشتة / العلاج",notes:"ملاحظات"},
-en:{address:"Address",clinic:"Clinic",cSab:"Sibrbay",cAby:"Abyar",noClinic:"No clinic",money:"Accounts",visitBtn:"Record visit",vVisit:"Visit",vFollow:"Follow-up visit",vNormal:"Normal delivery",vCs:"C-section",vType:"Type",amount:"Amount (EGP)",hospital:"Hospital",birthSave:"Save delivery",needAmount:"Enter the amount",needClinic:"Choose the clinic",prices:"Prices",pNormal:"Normal delivery price",pCs:"C-section price",pVisit:"Visit",pFollow:"Follow-up",dayTotal:"Day total",monthTotal:"Month total",egp:"EGP",noMoney:"Nothing recorded on this day",sureMoney:"Remove this amount from accounts?",paidToday:"Recorded today",needRules:"Publish the new Firebase rules",words:"Typing suggestions",clearWords:"Clear suggestions",sureWords:"Clear all saved suggestions?",byClinic:"By clinic",darkMode:"Dark mode",on:"On",off:"Off",app_:"App",filterT:"Filter patients",sortT:"Sort patients",fAll:"All",fPreg:"Pregnant",fSoon:"Due within 30 days",fLate:"Past due date",fRisk:"Pregnancies needing attention",fBorn:"Delivered",fChronic:"Diabetes or hypertension",fAllergy:"Drug allergy",fSeen:"Files today",fWait:"Waiting for doctor",fT1:"1st trimester",fT2:"2nd trimester",fT3:"3rd trimester",sRecent:"Last updated",sNew:"Newest",sOld:"Oldest",sAbc:"A to Z",sDue:"Nearest delivery",waitT:"Follow-ups waiting for doctor",riskT:"Pregnancies needing attention",triT:"Pregnancies by trimester",bornMonth:"Births this month",rDm:"Diabetes",rHtn:"Hypertension",rDrug:"Allergy",rOld:"Age 35+",rYoung:"Under 18",app:"Dr. Reem M. Fathi",sub:"Obstetrics & Gynecology Specialist",sub2:"and Infertility Treatment",lang:"العربية",home:"Home",patients:"Patients",settings:"Settings",count:"Patients",pregnant:"Pregnant now",soonCount:"Due within 30 days",seen:"Files today",soon:"Due soon",late:"Past due date",inDays:"in # days",lateDays:"# days late",todayDue:"Today",none:"None",waiting:"Waiting for doctor",finish:"Complete follow-up",editItem:"Edit",birth:"✓ Delivered",birthDate:"Delivery date",born:"Delivered on",undo:"Undo",all:"Show all",empty2:"Enter the data first",recent:"Recent patients",language:"Language",build:"Build",dark:"Dark mode",release:"Release",choose:"Pick a date",clear:"Clear",cancel:"Cancel",del:"Delete",deleted:"Deleted",delPatient:"Delete patient",clearExam:"Clear examination",sureItem:"Delete this record? This cannot be undone",sureExam:"Clear the examination?",sureAll:"Delete #'s file with all follow-ups, tests and treatment? This cannot be undone",account:"Account",search:"Search name or phone",add:"+ New patient",empty:"No patients yet",save:"Save",back:"Back",edit:"Edit details",login:"Sign in",email:"Email",pass:"Password",out:"Sign out",demo:"Demo mode: data stays on this phone, no sync",doctor:"Doctor",sec:"Secretary",saved:"Saved",noRole:"This account has no access",bad:"Sign-in failed. Check email, password and internet",err:"Not saved",need:"Enter the name",
+en:{pItem:"Choose item",pBirth:"Delivery",today_:"Today",needYou:"Needs your attention",nextDue:"Next delivery",pregShort:"Pregnant",allShort:"Patients",address:"Address",clinic:"Clinic",cSab:"Sibrbay",cAby:"Ibyar",noClinic:"No clinic",money:"Accounts",visitBtn:"Record visit",vVisit:"Visit",vFollow:"Follow-up visit",vNormal:"Normal delivery",vCs:"C-section",vType:"Type",amount:"Amount (EGP)",hospital:"Hospital",birthSave:"Save delivery",needAmount:"Enter the amount",needClinic:"Choose the clinic",prices:"Prices",pNormal:"Normal delivery price",pCs:"C-section price",pVisit:"Visit",pFollow:"Follow-up",dayTotal:"Day total",monthTotal:"Month total",egp:"EGP",noMoney:"Nothing recorded on this day",sureMoney:"Remove this amount from accounts?",paidToday:"Recorded today",needRules:"Publish the new Firebase rules",words:"Typing suggestions",clearWords:"Clear suggestions",sureWords:"Clear all saved suggestions?",byClinic:"By clinic",darkMode:"Dark mode",on:"On",off:"Off",app_:"App",filterT:"Filter patients",sortT:"Sort patients",fAll:"All",fPreg:"Pregnant",fSoon:"Due within 30 days",fLate:"Past due date",fRisk:"Pregnancies needing attention",fBorn:"Delivered",fChronic:"Diabetes or hypertension",fAllergy:"Drug allergy",fSeen:"Files today",fWait:"Waiting for doctor",fT1:"1st trimester",fT2:"2nd trimester",fT3:"3rd trimester",sRecent:"Last updated",sNew:"Newest",sOld:"Oldest",sAbc:"A to Z",sDue:"Nearest delivery",waitT:"Follow-ups waiting for doctor",riskT:"Pregnancies needing attention",triT:"Pregnancies by trimester",bornMonth:"Births this month",rDm:"Diabetes",rHtn:"Hypertension",rDrug:"Allergy",rOld:"Age 35+",rYoung:"Under 18",app:"Dr. Reem M. Fathi",sub:"Obstetrics & Gynecology Specialist",sub2:"and Infertility Treatment",lang:"العربية",home:"Home",patients:"Patients",settings:"Settings",count:"Patients",pregnant:"Pregnant now",soonCount:"Due within 30 days",seen:"Files today",soon:"Due soon",late:"Past due date",inDays:"in # days",lateDays:"# days late",todayDue:"Today",none:"None",waiting:"Waiting for doctor",finish:"Complete follow-up",editItem:"Edit",birth:"✓ Delivered",birthDate:"Delivery date",born:"Delivered on",undo:"Undo",all:"Show all",empty2:"Enter the data first",recent:"Recent patients",language:"Language",build:"Build",dark:"Dark mode",release:"Release",choose:"Pick a date",clear:"Clear",cancel:"Cancel",del:"Delete",deleted:"Deleted",delPatient:"Delete patient",clearExam:"Clear examination",sureItem:"Delete this record? This cannot be undone",sureExam:"Clear the examination?",sureAll:"Delete #'s file with all follow-ups, tests and treatment? This cannot be undone",account:"Account",search:"Search name or phone",add:"+ New patient",empty:"No patients yet",save:"Save",back:"Back",edit:"Edit details",login:"Sign in",email:"Email",pass:"Password",out:"Sign out",demo:"Demo mode: data stays on this phone, no sync",doctor:"Doctor",sec:"Secretary",saved:"Saved",noRole:"This account has no access",bad:"Sign-in failed. Check email, password and internet",err:"Not saved",need:"Enter the name",
 tInfo:"Info",tExam:"Examination",tFollow:"Follow-up",tLab:"Investigations",tUs:"Ultrasound",tRx:"Treatment",new:"+ Add",week:"w",day:"d",allergy:"Drug allergy",
 personal:"Personal",past:"Past history",family:"Family history",obs:"Obstetric history",mens:"Menstrual history",preg:"Current pregnancy",
 name:"Name",age:"Age",tel:"Tel",marriage:"Date of marriage",children:"No. of children",dm:"Diabetes",htn:"Hypertension",ops:"Operations",drug:"Drug allergy",fdm:"Diabetes",fhtn:"Hypertension",twins:"Twins",fother:"Others",abortion:"Abortion",deliveries:"Deliveries",living:"Living children",oother:"Others",regular:"Regularity",pain:"Pain",mother:"Others",lmp:"Last menstrual period",edd:"Expected delivery date",
@@ -404,7 +414,7 @@ function render(){
   } else if (!role){
     h += '<div class="card"><label>' + t("email") + '</label><input id="em" type="email" dir="ltr"><label>' + t("pass") + '</label><input id="pw" type="password" dir="ltr"><button class="btn" onclick="signIn()">' + t("login") + "</button></div>" + langCard();
   } else if (view === "home"){
-    h += dashboard() + '<h3 class="sec">' + t("recent") + "</h3>" + '<div id="list"></div>';
+    h += dashboard();
   } else if (view === "settings"){
     var dk = document.documentElement.classList.contains("dark");
     h += '<button class="card ver set" onclick="toggleDark()"><i>' + ic("moon") + '</i><div><b>' + t("darkMode") + '</b><div class="mute">' + t(dk ? "on" : "off") + '</div></div><span class="sw' + (dk ? " on" : "") + '"></span></button>';
@@ -461,7 +471,8 @@ function render(){
     }
   }
   document.getElementById("app").innerHTML = h + "</main>" + (role && !/^(form|visit|birth)$/.test(view) ? nav() : "");
-  document.body.classList.toggle("mini", /^(patient|form|visit|birth)$/.test(view));
+  document.body.classList.toggle("mini", /^(home|patient|form|visit|birth)$/.test(view));
+  document.body.classList.toggle("home", view === "home");
   if (role) drawList();
 }
 // ===== الحسابات =====
@@ -533,26 +544,18 @@ function openPk(kind){
 // ===== معلومات الرئيسية =====
 function dashboard(){
   var count = function(k){ return patients.filter(FILTERS[k][1]).length; };
-  var stat = function(n, k, f){ return '<div class="card stat pt" onclick="openList(\'' + f + '\')"><b>' + n + "</b>" + t(k) + "</div>"; };
-  var list = function(title, f, info){
-    var rows = patients.filter(FILTERS[f][1]).sort(SORTS.sDue);
-    if (!rows.length) return "";
-    return '<h3 class="sec">' + t(title) + " (" + rows.length + ")</h3>" + rows.slice(0,5).map(function(p){
-      var pr = preg(p);
-      return '<div class="card pt row" onclick="openPatient(\'' + esc(p.id) + '\')"><div><b>' + esc(p.name) + "</b><small>" + (pr ? t("edd") + ": " + dmy(pr.edd) : esc(p.tel)) + (has(p.drug) ? " · ⚠️ " + esc(p.drug) : "") + '</small></div><span class="tag">' + info(p) + "</span></div>";
-    }).join("") + (rows.length > 5 ? '<button class="btn alt more" onclick="openList(\'' + f + '\')">' + t("all") + "</button>" : "");
-  };
-  var when = function(p){ var left = 280 - gdays(p); return left === 0 ? t("todayDue") : (left > 0 ? t("inDays") : t("lateDays")).replace("#", Math.abs(left)); };
-  var week = function(p){ var pr = preg(p); return pr ? pr.age : ""; };
-  return '<div class="stats">' + stat(patients.length, "count", "") + stat(count("pregnant"), "pregnant", "pregnant") + stat(count("soonCount"), "soonCount", "soonCount") + stat(count("seen"), "seen", "seen") + "</div>" +
-     '<h3 class="sec">' + t("byClinic") + '</h3><div class="stats">' + Object.keys(CLINICS).map(function(c){
+  var tap = function(f){ return ' onclick="openList(\'' + f + '\')"'; };
+  var num4 = function(n, k, f){ return '<div class="pt"' + tap(f) + "><b>" + n + "</b><small>" + t(k) + "</small></div>"; };
+  var line = function(k, f){ var n = count(f); return '<div class="pt' + (n ? " hot" : "") + '"' + tap(f) + "><span>" + t(k) + "</span><b>" + n + "</b></div>"; };
+  var next = patients.filter(function(p){ var d = gdays(p); return d >= 0 && d <= 280; }).sort(SORTS.sDue)[0];
+  return '<div class="hero4">' + num4(patients.length, "allShort", "") + num4(count("pregnant"), "pregShort", "pregnant") + num4(count("seen"), "today_", "seen") + num4(count("bornMonth"), "bornMonth", "bornMonth") + "</div>" +
+    (next ? '<div class="card next pt" onclick="openPatient(\'' + esc(next.id) + '\')"><div><small>' + t("nextDue") + "</small><b>" + esc(next.name) + '</b></div><span class="tag">' + dmy(preg(next).edd) + "</span></div>" : "") +
+    '<div class="card flat"><h4>' + t("needYou") + "</h4>" + line("fWait", "wait") + line("soonCount", "soonCount") + line("late", "late") + line("fRisk", "risk") + "</div>" +
+    '<div class="card flat"><table><tr><th>' + t("clinic") + "</th><th>" + t("allShort") + "</th><th>" + t("pregShort") + "</th></tr>" + Object.keys(CLINICS).map(function(c){
       var all = patients.filter(FILTERS[c][1]);
-      return '<div class="card stat pt" onclick="openList(\'' + c + '\')"><b>' + all.length + "</b>" + clinicName(c) + "<small>" + t("pregnant") + ": " + all.filter(FILTERS.pregnant[1]).length + "</small></div>";
-    }).join("") + "</div>" +
-    list("waitT", "wait", week) + list("soon", "soonCount", when) + list("late", "late", when) +
-    list("riskT", "risk", function(p){ return esc(risks(p).join("، ")); }) +
-    '<h3 class="sec">' + t("triT") + '</h3><div class="stats three">' + stat(count("t1"), "fT1", "t1") + stat(count("t2"), "fT2", "t2") + stat(count("t3"), "fT3", "t3") + "</div>" +
-    '<div class="card row pt" onclick="openList(\'bornMonth\')"><b>' + t("bornMonth") + '</b><span class="tag">' + count("bornMonth") + "</span></div>";
+      return '<tr class="pt"' + tap(c) + "><td>" + clinicName(c) + "</td><td>" + all.length + "</td><td>" + all.filter(FILTERS.pregnant[1]).length + "</td></tr>";
+    }).join("") + "</table></div>" +
+    '<div class="tri">' + ["t1","t2","t3"].map(function(k){ return '<div class="pt"' + tap(k) + "><b>" + count(k) + "</b><small>" + t(FILTERS[k][0]) + "</small></div>"; }).join("") + "</div>";
 }
 function openList(f){ q = ""; only = f; go("patients"); }
 function drawList(){
@@ -683,14 +686,31 @@ function moneyPage(){
     (day.map(function(x){ return '<div class="card row mrow"><div><b>' + esc(x.name) + "</b><small>" + t(names[x.type]) + " · " + clinicName(x.clinic) + (x.hospital ? " · " + esc(x.hospital) : "") + '</small></div><span class="tag">' + cash(x.amount) + '</span><button class="chip undo del" onclick="askMoney(\'' + esc(x.id) + '\')">✕</button></div>'; }).join("") || '<div class="card mute">' + t("noMoney") + "</div>");
 }
 function askMoney(id){ ask(t("sureMoney"), function(){ dropMoney(id); render(); toast(t("deleted")); }); }
+var priceGroup = "sab";
+function groupName(g){ return g === "birth" ? t("pBirth") : clinicName(g); }
+function groupKeys(g){ return g === "birth" ? [["normal", t("pNormal")], ["cs", t("pCs")]] : [[g + "_visit", t("pVisit")], [g + "_follow", t("pFollow")]]; }
 function priceCard(){
-  var f = function(k, label){ return "<div><label>" + label + '</label><input id="f_p_' + k + '" inputmode="decimal" value="' + esc(prices[k]) + '"></div>'; };
-  return '<div class="card"><h3>' + t("prices") + '</h3><div class="two">' + Object.keys(CLINICS).map(function(c){ return f(c + "_visit", t("pVisit") + " · " + clinicName(c)) + f(c + "_follow", t("pFollow") + " · " + clinicName(c)); }).join("") +
-    f("normal", t("pNormal")) + f("cs", t("pCs")) + '</div><button class="btn" onclick="savePrices()">' + t("save") + "</button></div>";
+  return '<div class="card"><h3>' + t("prices") + '</h3><div class="gsel"><label>' + t("pItem") + '</label><button type="button" class="gbtn" onclick="openGroups()"><span>' + groupName(priceGroup) + '</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div><div class="two">' +
+    groupKeys(priceGroup).map(function(k){ return "<div><label>" + k[1] + '</label><input id="f_p_' + k[0] + '" inputmode="decimal" value="' + esc(prices[k[0]]) + '"></div>'; }).join("") +
+    '</div><button class="btn" onclick="savePrices()">' + t("save") + "</button></div>";
+}
+function openGroups(){
+  var box = document.querySelector(".gsel");
+  if (box.querySelector(".pmenu")) return closeSel();
+  if (document.activeElement) document.activeElement.blur();
+  var shade = document.createElement("div"); shade.className = "pshade"; shade.onclick = closeSel;
+  var menu = document.createElement("div"); menu.className = "pmenu";
+  Object.keys(CLINICS).concat("birth").forEach(function(g){
+    var b = document.createElement("button"); b.type = "button"; if (g === priceGroup) b.className = "sel";
+    b.innerHTML = "<span>" + groupName(g) + "</span><i>✓</i>";
+    b.onclick = function(){ priceGroup = g; closeSel(); render(); };
+    menu.appendChild(b);
+  });
+  box.appendChild(shade); box.appendChild(menu);
 }
 function savePrices(){
-  var o = {};
-  Object.keys(CLINICS).map(function(c){ return [c + "_visit", c + "_follow"]; }).reduce(function(a,b){ return a.concat(b); }, ["normal","cs"]).forEach(function(k){ o[k] = document.getElementById("f_p_" + k).value.trim(); });
+  var o = Object.assign({}, prices);
+  groupKeys(priceGroup).forEach(function(k){ o[k[0]] = document.getElementById("f_p_" + k[0]).value.trim(); });
   prices = o; if (document.activeElement) document.activeElement.blur();
   if (demo) localStorage.setItem("reem_prices", JSON.stringify(o)); else fs.collection("settings").doc("prices").set(o)["catch"](rulesErr);
   render(); toast(t("saved"));
