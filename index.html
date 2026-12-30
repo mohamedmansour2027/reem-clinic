@@ -104,7 +104,7 @@ html[dir=ltr] .pmenu{left:auto;right:0}
 .chip.undo{color:var(--mag);border-color:var(--mag);background:none}
 .tabs.duo{grid-template-columns:1fr 1fr}.btn.add{margin:0 0 10px}
 .dark .chip.undo{color:var(--pink);border-color:var(--pink)}
-.bp{display:flex;align-items:center;gap:6px;direction:ltr}.bp input{text-align:center;min-width:0}.bp b{margin-bottom:8px;color:var(--mute)}
+.bp{display:flex;align-items:center;gap:6px;direction:rtl}.bp input{text-align:center;min-width:0}.bp b{margin-bottom:8px;color:var(--mute)}
 .two.na{grid-template-columns:minmax(0,1fr) 76px}
 .acts{display:flex;gap:8px}.acts .btn{flex:1;margin-top:8px}
 .btn.alt.del,.dark .btn.alt.del{color:#D64550;border-color:#D64550}
@@ -261,6 +261,15 @@ body.dark.home .hello,body.dark.home .rk,.dark body.home .hello,.dark body.home 
 .secv .box{display:flex;align-items:center;justify-content:center;min-height:58px;background:#fff;border:1.5px solid var(--mag);border-radius:12px;color:var(--plum);font-size:26px;font-weight:800;text-align:center}
 .secv .box.none{font-size:14px;font-weight:700;color:var(--mute);border-style:dashed}
 .dark .secv{background:#3D2A34;border-color:var(--pink)}.dark .secv h4,.dark .secv label{color:var(--pink)}.dark .secv .box{background:#2A2D31;border-color:var(--pink);color:var(--ink)}.dark .secv .box.none{color:var(--mute)}
+/* v29: كارت المستنيين أصغر */
+.home .wq{margin-bottom:12px}
+.home .wq .hd{padding:8px 12px 6px;gap:10px}
+.home .wq .hd>b{font-size:18px;min-width:32px;height:32px;border-radius:10px}
+.home .wq .hd div{font-size:14px;line-height:1.5}.home .wq .hd small{font-size:11px}
+.home .wq .it{padding:6px 12px;gap:8px}
+.home .wq .no{width:24px;height:24px;font-size:12px}
+.home .wq .nm b{font-size:14px}.home .wq .nm span{font-size:11px;line-height:1.5}
+.home .wq .it .gob{padding:4px 14px;font-size:12px;border-radius:10px}
 </style>
 </head>
 <body>
@@ -270,7 +279,7 @@ body.dark.home .hello,body.dark.home .rk,.dark body.home .hello,.dark body.home 
 <script src="https://www.gstatic.com/firebasejs/13.5.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore-compat.js"></script>
 <script>
-var VERSION = 28; // زوّده مع كل تحديث
+var VERSION = 29; // زوّده مع كل تحديث
 // ضع هنا بيانات مشروع Firebase الخاص بالعيادة. طول ما هي فاضية التطبيق شغال "تجربة" على الموبايل ده بس
 var FB_CONFIG = {apiKey:"AIzaSyBAFfA6f6-CQfPLgT8Gd59ACTg3UxGAUOY", authDomain:"reem-clinic.firebaseapp.com", projectId:"reem-clinic", appId:"1:598290791626:web:8ba24b563b7d8a1c35c833"};
 
@@ -298,7 +307,8 @@ var TESTS = ["A.B.O Blood group","R.H","CBC","Hb%","Toxoplasma","Ab","Rubella"];
 // حقول نعم / لا
 var CHECK = {dm:1, htn:1, fdm:1, fhtn:1, twins:1, regular:1, pain:1};
 function ticked(v){ return has(v) && !/^(غير|مش|not |irregular)/i.test(String(v).trim()); }
-function shown(k, v){ return CHECK[k] && v === "نعم" ? t("yes") : v; }
+function bpShow(v){ var x = String(v || "").split("/"); return x.length === 2 && x[1] ? x[1] + "/" + x[0] : v || ""; }
+function shown(k, v){ if (k === "bp") return bpShow(v); return CHECK[k] && v === "نعم" ? t("yes") : v; }
 function setCheck(el){
   var h = document.getElementById("f_" + el.dataset.k), old = h.dataset.old;
   h.value = el.checked ? (ticked(old) ? old : "نعم") : ""; h.setAttribute("data-dirty", "1");
@@ -697,7 +707,7 @@ function waitCard(){
   if (!list.length) return '<div class="wq none"><div class="hd"><b>0</b><div>' + t("wqNone") + "</div></div></div>";
   return '<div class="wq"><div class="hd"><b>' + list.length + "</b><div>" + t("wqT") + "<small>" + t(doc ? "wqDoc" : "wqSec") + "</small></div></div>" + list.map(function(p, i){
     var v = p.vitals || {}, pr = preg(p), id = esc(p.id);
-    var info = [v.type === "follow" ? t("vFollow") : "", gdays(p) >= 0 ? Math.floor(gdays(p) / 7) + " " + t("week") : "", v.bp ? t("bpW") + " <bdi>" + esc(v.bp) + "</bdi>" + (highBp(v.bp) ? " ⚠️" : "") : "", v.weight ? t("wW") + " " + esc(v.weight) : "", since(p.waiting)].filter(Boolean).join(" · ");
+    var info = [v.type === "follow" ? t("vFollow") : "", gdays(p) >= 0 ? Math.floor(gdays(p) / 7) + " " + t("week") : "", v.bp ? t("bpW") + " <bdi>" + esc(bpShow(v.bp)) + "</bdi>" + (highBp(v.bp) ? " ⚠️" : "") : "", v.weight ? t("wW") + " " + esc(v.weight) : "", since(p.waiting)].filter(Boolean).join(" · ");
     return '<div class="it pt" onclick="openPatient(\'' + id + '\')"><i class="no">' + (i + 1) + '</i><div class="nm"><b>' + esc(p.name) + "</b><span>" + info + "</span></div>" +
       (doc ? '<button type="button" class="gob" onclick="event.stopPropagation(); startExam(\'' + id + '\')">' + t("goX") + "</button>" : "") + "</div>";
   }).join("") + "</div>";
@@ -791,7 +801,7 @@ function openEdit(id){ adding = true; editId = id; render(); scrollTo(0,0); }
 function secReading(x){
   var box = function(label, v){ return "<div><label>" + label + '</label><div class="box' + (v ? "" : " none") + '"><bdi>' + esc(v || t("notTaken")) + "</bdi></div></div>"; };
   return '<div class="secv"><h4>' + t("fromSec") + "</h4><small>" + [dmy(x.date), esc(x.maturity)].filter(Boolean).join(" · ") + '</small><div class="two">' +
-    box(t("weight") + " (" + t("kg") + ")", x.weight) + box(t("bp"), x.bp) + "</div></div>";
+    box(t("weight") + " (" + t("kg") + ")", x.weight) + box(t("bp"), bpShow(x.bp)) + "</div></div>";
 }
 function examining(){ return role === "doctor" && tab === "follow" && !!editId && items.some(function(x){ return x.id === editId && x.by === "sec"; }); }
 function addItem(){
@@ -1053,7 +1063,7 @@ function summary(p){
   var chronic = [has(p.dm) ? t("rDm") : "", has(p.htn) ? t("rHtn") : ""].filter(Boolean).join("، ");
   h += '<div class="card info"><h3>' + t("keyData") + '</h3><div class="cells">' +
     (doc ? cell("blood", [test("A.B.O Blood group"), test("R.H")].filter(Boolean).join(" ")) : "") + cell("chronicL", chronic) +
-    cell("lastBp", val("follow", "bp")) + cell("lastW", val("follow", "weight") || (p.exam || {}).weight) +
+    cell("lastBp", bpShow(val("follow", "bp"))) + cell("lastW", val("follow", "weight") || (p.exam || {}).weight) +
     (doc ? cell("lastFhr", val("follow", "fhr")) : "") + cell("drug", p.drug) + "</div></div>";
   var row = function(k, kind, f){
     var x = latest(kind, f);
