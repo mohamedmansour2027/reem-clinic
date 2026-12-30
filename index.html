@@ -221,6 +221,41 @@ html[dir=rtl] header .logo{transform:scaleX(-1)}
 .rk .tg{background:#FBE0C3;color:#8A4300;border-radius:10px;padding:1px 9px;font-size:12px;font-weight:700;white-space:nowrap}
 .rk .more{text-align:center;font-size:12px;font-weight:700;border-top:1px solid #F2D5B5;padding-top:4px}
 .dark .rk{background:#3A3020;color:#F6D9A8}.dark .rk .it,.dark .rk .more{border-color:#5A4A2E}.dark .rk .tg{background:#54421F;color:#F6D9A8}.dark .wq .no{background:#45303B;color:#FFD6E7}
+/* الرئيسية الهادية: لون قوي لقايمة الانتظار بس، والباقي أبيض */
+.home main{padding-top:14px}
+.home .hello,.home .wq,.home .rk,.home .card.ups,.home .donuts .card,.more-nums,.home .al>div{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:none}
+.home .hello,.home .rk,.home .card.ups,.more-nums,.home .al,.home .donuts{margin-bottom:14px}
+.home .hello{color:var(--ink);padding:10px 16px}
+.home .hello small{color:var(--mute);opacity:1;font-size:12px}
+.home .hello b,.home .hello .money b{font-size:20px;color:var(--ink)}
+.home .hello .eye{background:var(--bg);color:var(--mute)}
+.home .wq{margin-bottom:14px;border:2px solid var(--mag);box-shadow:0 8px 22px rgba(166,30,92,.16)}
+.home .wq .hd{background:none;color:var(--ink);padding:12px 14px 8px}
+.home .wq .hd>b{font-size:22px;min-width:40px;height:40px;border-radius:12px;background:var(--mag);color:#fff;display:flex;align-items:center;justify-content:center;flex:none}
+.home .wq .hd div{color:var(--ink)}.home .wq .hd small{color:var(--mute);opacity:1}
+.home .wq .it{padding:12px 14px}
+.home .wq .it .gob{background:none;color:var(--mag);border:1.5px solid var(--mag)}
+.home .wq .hd+.it{background:#FCE4EE}
+.home .wq .hd+.it .gob{background:var(--mag);color:#fff}
+.home .wq .hd+.it .no{background:var(--mag);color:#fff}
+.home .wq.none{border:1px solid var(--line);box-shadow:none}.home .wq.none .hd{padding:10px 14px;color:var(--mute)}.home .wq.none .hd>b{background:var(--bg);color:var(--mute)}
+.home .rk{color:var(--ink);padding:10px 16px}
+.home .rk h4{color:var(--ink);font-size:14px}
+.home .rk .it{border-color:var(--line);padding:8px 0}.home .rk .more{border-color:var(--line);color:var(--mute);padding-top:8px}
+.home .rk .tg{background:none;color:#B35C00;padding:0}
+.home .card.ups{padding:10px 16px}.home .ups h4{font-size:14px;color:var(--ink)}
+.home .ups .u i{background:var(--bg);color:var(--plum)}.home .ups .u i small{color:inherit}
+.home .ups h4+.u i{background:var(--mag);color:#fff}
+.more-nums{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:46px;padding:0 16px;color:var(--ink);font:700 14px Cairo,sans-serif}
+.more-nums i{font-style:normal;color:var(--mute)}
+.home .al>div{color:var(--mute)}
+.dark .home .hello,.dark .home .wq,.dark .home .rk,.dark .home .card.ups,.dark.home .hello{background:var(--card)}
+body.dark.home .hello,body.dark.home .rk,.dark body.home .hello,.dark body.home .rk{background:var(--card);color:var(--ink)}
+.dark .home .wq .hd{background:none}.dark .home .wq .hd+.it{background:#3D2A34}
+.dark .home .wq .it .gob,.dark .home .ups h4,.dark .home .ups .u i{color:var(--pink)}
+.dark .home .wq .it .gob{border-color:var(--pink)}.dark .home .wq .hd+.it .gob,.dark .home .ups h4+.u i{color:#fff}
+.dark .home .ups h4{color:var(--ink)}.dark .home .ups .u i{background:#45303B}.dark .home .ups h4+.u i{background:var(--mag)}
+.dark .home .rk .tg{background:none;color:#F6B96B}
 </style>
 </head>
 <body>
@@ -230,7 +265,7 @@ html[dir=rtl] header .logo{transform:scaleX(-1)}
 <script src="https://www.gstatic.com/firebasejs/13.5.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore-compat.js"></script>
 <script>
-var VERSION = 26; // زوّده مع كل تحديث
+var VERSION = 27; // زوّده مع كل تحديث
 // ضع هنا بيانات مشروع Firebase الخاص بالعيادة. طول ما هي فاضية التطبيق شغال "تجربة" على الموبايل ده بس
 var FB_CONFIG = {apiKey:"AIzaSyBAFfA6f6-CQfPLgT8Gd59ACTg3UxGAUOY", authDomain:"reem-clinic.firebaseapp.com", projectId:"reem-clinic", appId:"1:598290791626:web:8ba24b563b7d8a1c35c833"};
 
