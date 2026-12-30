@@ -108,6 +108,7 @@ html[dir=ltr] .pmenu{left:auto;right:0}
 .two.na{grid-template-columns:minmax(0,1fr) 76px}
 .btn.wa{background:#1F7A46;color:#fff;border-color:#1F7A46}#printbox{display:none}@media print{body>*{display:none!important}body>#printbox{display:block!important}#printbox img{width:100%}@page{margin:0}}
 .fold .fh{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:40px;padding:0;margin:0;background:none;border:0;font:800 16px Cairo,sans-serif;color:var(--mag);text-align:start}.fold .fh svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.5;transition:transform .2s}.fold:not(.closed) .fh{margin-bottom:8px}.fold:not(.closed) .fh svg{transform:rotate(180deg)}.card.fold.closed>:not(.fh){display:none}.dark .fold .fh{color:var(--pink)}
+.profile{display:flex;align-items:center;gap:14px;padding:18px 16px;margin-bottom:12px;border-radius:20px;background:#5B1238;color:#fff}.profile i{flex:none;width:58px;height:58px;border-radius:50%;background:#F6C9DD;color:#5B1238;display:flex;align-items:center;justify-content:center;font:800 26px Cairo,sans-serif;font-style:normal}.profile div{min-width:0}.profile b{display:block;font-size:19px;line-height:1.7;color:#F6C9DD}.profile span{display:block;font-size:13px;opacity:.75;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:start}[dir=rtl] .profile span{text-align:right}
 .acts{display:flex;gap:8px}.acts .btn{flex:1;margin-top:8px}
 .btn.alt.del,.dark .btn.alt.del{color:#D64550;border-color:#D64550}
 .btn.danger{background:#D64550}
@@ -281,7 +282,7 @@ body.dark.home .hello,body.dark.home .rk,.dark body.home .hello,.dark body.home 
 <script src="https://www.gstatic.com/firebasejs/13.5.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore-compat.js"></script>
 <script>
-var VERSION = 31; // زوّده مع كل تحديث
+var VERSION = 32; // زوّده مع كل تحديث
 // ضع هنا بيانات مشروع Firebase الخاص بالعيادة. طول ما هي فاضية التطبيق شغال "تجربة" على الموبايل ده بس
 var FB_CONFIG = {apiKey:"AIzaSyBAFfA6f6-CQfPLgT8Gd59ACTg3UxGAUOY", authDomain:"reem-clinic.firebaseapp.com", projectId:"reem-clinic", appId:"1:598290791626:web:8ba24b563b7d8a1c35c833"};
 
@@ -561,6 +562,12 @@ function toggleSet(key){
   if (document.activeElement) document.activeElement.blur();
   [].forEach.call(document.querySelectorAll(".card.fold"), function(c){ c.classList.toggle("closed", c.getAttribute("data-k") !== openSet); });
 }
+// كارت صاحب الحساب فوق الإعدادات
+function profileCard(){
+  var name = role === "doctor" ? (lang === "ar" ? "د/ ريم محمد فتحي" : "Dr. Reem Mohamed Fathi") : (user && user.displayName) || t("sec");
+  return '<div class="profile"><i>' + (lang === "ar" ? (role === "doctor" ? "ر" : "س") : (role === "doctor" ? "R" : "S")) + "</i><div><b>" + name.replace(/</g, "") + "</b>" +
+    (user ? '<span dir="ltr">' + esc(user.email) + "</span>" : "") + "</div></div>";
+}
 function langCard(){
   return '<div class="card"><h3>' + t("language") + '</h3><button class="btn alt" onclick="toggleLang()">' + t("lang") + "</button></div>";
 }
@@ -576,13 +583,14 @@ function render(){
     h += dashboard();
   } else if (view === "settings"){
     var dk = document.documentElement.classList.contains("dark");
+    h += profileCard();
     h += '<button class="card ver set" onclick="toggleDark()"><i>' + ic("moon") + '</i><div><b>' + t("darkMode") + '</b><div class="mute">' + t(dk ? "on" : "off") + '</div></div><span class="sw' + (dk ? " on" : "") + '"></span></button>';
     h += langCard();
     if (role === "doctor") h += fold("prices", priceCard()) + fold("words", '<div class="card"><h3>' + t("words") + '</h3><button class="btn alt" onclick="clearWords()">' + t("clearWords") + "</button></div>");
     if (role === "doctor") h += fold("backup", backupCard());
     if (user) h += fold("pass", passCard());
     h += '<div class="card ver"><i>' + ic("list") + "</i><div><b>" + t("build") + " " + VERSION + '</b><div class="mute">' + t("release") + " " + apk + "</div></div></div>";
-    if (user) h += '<div class="card"><h3>' + t("account") + '</h3><b dir="ltr">' + esc(user.email) + '</b><div class="mute">' + t(role) + '</div><button class="btn" onclick="askSignOut()">' + t("out") + "</button></div>";
+    if (user) h += '<button class="btn" onclick="askSignOut()">' + t("out") + "</button>";
   } else if (view === "visit" && role === "sec"){
     h += visitPage(p);
   } else if (view === "birth"){
