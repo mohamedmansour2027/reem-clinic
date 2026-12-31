@@ -273,16 +273,27 @@ body.dark.home .hello,body.dark.home .rk,.dark body.home .hello,.dark body.home 
 .home .wq .no{width:24px;height:24px;font-size:12px}
 .home .wq .nm b{font-size:14px}.home .wq .nm span{font-size:11px;line-height:1.5}
 .home .wq .it .gob{padding:4px 14px;font-size:12px;border-radius:10px}
+#bootwrap{position:fixed;inset:0;z-index:100;background:#5B1238;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:24px;text-align:center;transition:opacity .35s}
+#bootwrap.gone{opacity:0;pointer-events:none}
+#bootwrap img{width:58%;max-width:240px;aspect-ratio:1}
+#bootwrap b{color:#fff;font-size:26px;line-height:1.7}
+#bootwrap small{color:#E993B8;font-size:15px;line-height:1.8}
+#bootwrap .run{position:relative;width:50%;max-width:200px;height:26px;margin-top:22px}
+#bootwrap .run s{position:absolute;top:10px;left:0;right:0;height:6px;border-radius:3px;background:#E993B8;opacity:.3}
+#bootwrap .run i{position:absolute;top:2px;left:0;width:22px;height:22px;border-radius:50%;background:#E993B8;box-shadow:0 0 0 6px #5B1238,0 0 18px 6px rgba(233,147,184,.35);animation:glide 1.8s cubic-bezier(.45,0,.55,1) infinite alternate}
+#bootwrap p{margin:0;color:#E993B8;font-size:15px}
+@keyframes glide{from{left:0}to{left:calc(100% - 22px)}}
 </style>
 </head>
 <body>
+<div id="bootwrap"><img alt="" src="icon.png"><b>د/ ريم محمد فتحي</b><small>أخصائي النساء والتوليد وعلاج العقم</small><div class="run"><s></s><i></i></div><p>يرجى الانتظار...</p></div>
 <div id="app"></div>
 <div id="toast" role="status"></div>
 <script src="https://www.gstatic.com/firebasejs/13.5.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/13.5.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore-compat.js"></script>
 <script>
-var VERSION = 33; // زوّده مع كل تحديث
+var VERSION = 34; // زوّده مع كل تحديث
 // ضع هنا بيانات مشروع Firebase الخاص بالعيادة. طول ما هي فاضية التطبيق شغال "تجربة" على الموبايل ده بس
 var FB_CONFIG = {apiKey:"AIzaSyBAFfA6f6-CQfPLgT8Gd59ACTg3UxGAUOY", authDomain:"reem-clinic.firebaseapp.com", projectId:"reem-clinic", appId:"1:598290791626:web:8ba24b563b7d8a1c35c833"};
 
@@ -1400,6 +1411,17 @@ function changePass(){
     .then(function(){ document.activeElement.blur(); render(); toast(t("pwDone")); })
     ["catch"](function(e){ toast(t(e && /wrong-password|invalid-credential|invalid-login/.test(e.code) ? "pwBad" : "err")); });
 }
+
+// شاشة البداية: تفضل ثانيتين على الأقل، ولحد ما الحساب يجهز (٨ ثواني بالكتير)
+(function(){
+  var box = document.getElementById("bootwrap"), start = Date.now();
+  if (lang === "en"){ var e = box.querySelectorAll("b,small,p"); e[0].textContent = "Dr. Reem Mohamed Fathi"; e[1].textContent = "Obstetrician and Infertility Specialist"; e[2].textContent = "Please wait..."; }
+  var check = setInterval(function(){
+    var age = Date.now() - start;
+    if (age < 2000 || (waiting && window.firebase && age < 8000)) return;
+    clearInterval(check); box.className = "gone"; setTimeout(function(){ box.remove(); }, 400);
+  }, 150);
+})();
 
 if (demo){ load(); loadExtra(); render(); }
 else if (window.firebase){
