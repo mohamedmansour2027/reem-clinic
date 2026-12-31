@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>مسح كل البيانات</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;padding:16px;font-family:Cairo,sans-serif;background:#FAF1F5;color:#2B1420;line-height:1.8}
+.card{max-width:420px;margin:0 auto;background:#fff;border:1px solid #EBD3DE;border-radius:18px;padding:18px}
+h2{margin:0 0 8px;color:#5B1238;font-size:20px}
+input,button{box-sizing:border-box;width:100%;font:inherit;padding:10px;margin-top:10px;border-radius:12px;border:1px solid #EBD3DE}
+button{background:#A61E5C;color:#fff;font-weight:800;border:0}button:disabled{opacity:.5}
+#log{white-space:pre-line;margin-top:12px;font-weight:800}
+.warn{background:#FDE8E8;color:#8A1C1C;border-radius:12px;padding:10px;font-size:14px}
+</style>
+</head>
+<body>
+<div class="card">
+<h2>مسح كل بيانات التطبيق</h2>
+<div class="warn">هيتمسح <b>كل المرضى والمتابعات والتحاليل والعلاج والحسابات والمصاريف والأسعار واقتراحات الكتابة</b>. حسابات الدخول بس هي اللي هتفضل. قبل المسح هتنزل نسخة احتياطية.</div>
+<div id="login"><input id="em" type="email" dir="ltr" placeholder="إيميل الدكتورة"><input id="pw" type="password" dir="ltr" placeholder="كلمة السر"><button onclick="signIn()">دخول</button></div>
+<div id="work" hidden><input id="word" placeholder="اكتب كلمة: امسح"><button id="go" onclick="run()">امسح كل البيانات</button></div>
+<div id="log"></div>
+</div>
+<script src="https://www.gstatic.com/firebasejs/13.5.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/13.5.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore-compat.js"></script>
+<script>
+var FB_CONFIG = {apiKey:"AIzaSyBAFfA6f6-CQfPLgT8Gd59ACTg3UxGAUOY", authDomain:"reem-clinic.firebaseapp.com", projectId:"reem-clinic", appId:"1:598290791626:web:8ba24b563b7d8a1c35c833"};
+var fs, SERVER = {source:"server"};
+function $(id){ return document.getElementById(id); }
+function log(m){ $("log").textContent = m; }
+function today(){ var d = new Date(); return new Date(d - d.getTimezoneOffset()*60000).toISOString().slice(0,10); }
+function ago(days){ return new Date(Date.parse(today()) - days*864e5).toISOString().slice(0,10); }
+function signIn(){ firebase.auth().signInWithEmailAndPassword($("em").value.trim(), $("pw").value)["catch"](function(){ log("الإيميل أو كلمة السر غلط"); }); }
+
+function docs(q){ return q.docs.map(function(x){ return Object.assign({id:x.id}, x.data()); }); }
+// بيقرا كل حاجة من السيرفر: للنسخة الاحتياطية وعشان نعرف نمسح إيه
+function collect(){
+  var out = {app:"reem-clinic", at:Date.now(), patients:{}, money:[], settings:{}}, refs = [];
+  return fs.collection("patients").get(SERVER).then(function(q){
+    return q.docs.reduce(function(chain, doc){
+      var o = out.patients[doc.id] = {doc:doc.data()};
+      return chain.then(function(){
+        return Promise.all(["records","rx"].map(function(c){
+          return doc.ref.collection(c).get(SERVER).then(function(r){ o[c] = docs(r); r.docs.forEach(function(x){ refs.push(x.ref); }); });
+        })).then(function(){ refs.push(doc.ref); });
+      });
+    }, Promise.resolve());
+  }).then(function(){ return fs.collection("money").get(SERVER); })
+    .then(function(q){ out.money = docs(q); q.docs.forEach(function(x){ refs.push(x.ref); });
+      return Promise.all(["prices","words","docwords"].map(function(n){ return fs.collection("settings").doc(n).get(SERVER).then(function(d){ out.settings[n] = d.data() || {}; }); })); })
+    .then(function(){ return {data:out, refs:refs}; });
+}
+function save(data){
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(data)], {type:"application/json"}));
+  a.download = "reem-before-wipe-" + today() + "-" + Date.now() + ".json";
+  document.body.appendChild(a); a.click(); a.remove();
+}
+function inBatches(list, apply){
+  var jobs = Promise.resolve();
+  for (var i = 0; i < list.length; i += 400) (function(part){
+    jobs = jobs.then(function(){ var b = fs.batch(); part.forEach(function(x){ apply(b, x); }); return b.commit(); });
+  })(list.slice(i, i + 400));
+  return jobs;
+}
+
+function run(){
+  if ($("word").value.trim() !== "امسح") return log("اكتب كلمة: امسح");
+  $("go").disabled = true; log("بنقرا البيانات الحالية...");
+  collect().then(function(c){
+    save(c.data);
+    var count = Object.keys(c.data.patients).length;
+    log("النسخة الاحتياطية نزلت (" + count + " مريضة). بنمسح...");
+    return inBatches(c.refs, function(b, r){ b["delete"](r); })
+      .then(function(){ return inBatches(["prices","words","docwords"], function(b, n){ b["delete"](fs.collection("settings").doc(n)); }); })
+      .then(function(){ $("word").value = ""; $("go").disabled = false; log("تمام ✅\nاتمسح " + count + " مريضة وكل الحسابات والأسعار.\nاقفل التطبيق وافتحه، واكتب الأسعار من الإعدادات."); });
+  })["catch"](function(e){ $("go").disabled = false; log("حصلت مشكلة: " + (e.code || e.message)); });
+}
+
+firebase.initializeApp(FB_CONFIG); fs = firebase.firestore();
+firebase.auth().onAuthStateChanged(function(u){
+  $("login").hidden = !!u; $("work").hidden = true;
+  if (!u) return;
+  fs.collection("users").doc(u.uid).get().then(function(d){
+    if (d.exists && d.data().role === "doctor"){ $("work").hidden = false; log("داخل بحساب: " + u.email); }
+    else { log("الصفحة دي بحساب الدكتورة بس"); firebase.auth().signOut(); }
+  })["catch"](function(){ log("اتأكد من النت وحاول تاني"); });
+});
+</script>
+</body>
+</html>
