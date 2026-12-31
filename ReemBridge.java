@@ -42,7 +42,12 @@ public class ReemBridge {
                     } else {
                         i = new Intent(Intent.ACTION_GET_CONTENT);
                         i.addCategory(Intent.CATEGORY_OPENABLE);
-                        i.setType("image/*");
+                        // صفحة استعادة النسخة محتاجة ملف مش صورة
+                        String type = "image/*";
+                        for (String a2 : params.getAcceptTypes()) {
+                            if (a2 != null && a2.contains("json")) type = "*/*";
+                        }
+                        i.setType(type);
                     }
                     activity.startActivityForResult(i, REQ_FILE);
                     return true;
@@ -197,6 +202,11 @@ public class ReemBridge {
                 }
                 return true;
             } catch (Exception e) { return false; }
+        }
+
+        @android.webkit.JavascriptInterface
+        public boolean canPickFiles() {
+            return true;
         }
 
         @android.webkit.JavascriptInterface
