@@ -1,15 +1,36 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    function role() {
-      return request.auth != null && exists(/databases/$(database)/documents/users/$(request.auth.uid))
-        ? get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role : '';
+    function mine() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
     }
+    // الحساب الموقوف ملوش أي صلاحية
+    function myRole() {
+      return request.auth != null && exists(/databases/$(database)/documents/users/$(request.auth.uid))
+        && mine().get('blocked', false) != true ? mine().role : '';
+    }
+    // صاحب التطبيق: كل صلاحيات الدكتورة + إدارة الحسابات
+    function isOwner() { return myRole() == 'owner'; }
+    function role() { return isOwner() ? 'doctor' : myRole(); }
     function staff() { return role() in ['doctor', 'sec']; }
 
     match /users/{uid} {
-      allow read: if request.auth != null && request.auth.uid == uid;
-      allow write: if false;
+      allow read: if (request.auth != null && request.auth.uid == uid) || isOwner();
+      // صاحب التطبيق بس بيعمل ويعدل ويمسح الحسابات، ومحدش ياخد owner من التطبيق
+      allow create: if isOwner() && request.resource.data.role in ['doctor', 'sec'];
+      allow delete: if isOwner() && request.auth.uid != uid;
+      allow update: if (isOwner() && request.auth.uid != uid && request.resource.data.role in ['doctor', 'sec'])
+        // كل واحد يسجل إيميله وجهازه وآخر ظهور بس
+        || (request.auth != null && request.auth.uid == uid
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['email', 'device', 'seen'])
+            && request.resource.data.email == request.auth.token.email);
+    }
+    // كلمات السر: صاحب التطبيق بس يقراها. وصاحب الحساب يحدّثها لما يغيرها
+    match /secrets/{uid} {
+      allow read, create, delete: if isOwner();
+      allow update: if isOwner()
+        || (request.auth != null && request.auth.uid == uid && role() != ''
+            && request.resource.data.keys().hasOnly(['pass']));
     }
     // حاجات الكشف للدكتورة بس
     function doctorOnly() { return ['exam', 'delivered', 'deliveredAt', 'deliveryType', 'hospital']; }
