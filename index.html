@@ -330,7 +330,7 @@ html.ios.dark{color-scheme:dark;background:#1C1E21}
 <script src="https://www.gstatic.com/firebasejs/13.5.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore-compat.js"></script>
 <script>
-var VERSION = 47; // زوّده مع كل تحديث
+var VERSION = 48; // زوّده مع كل تحديث
 // ضع هنا بيانات مشروع Firebase الخاص بالعيادة. طول ما هي فاضية التطبيق شغال "تجربة" على الموبايل ده بس
 var FB_CONFIG = {apiKey:"AIzaSyBAFfA6f6-CQfPLgT8Gd59ACTg3UxGAUOY", authDomain:"reem-clinic.firebaseapp.com", projectId:"reem-clinic", appId:"1:598290791626:web:8ba24b563b7d8a1c35c833"};
 
@@ -614,8 +614,9 @@ function toggleSet(key){
 }
 // كارت صاحب الحساب فوق الإعدادات
 function profileCard(){
-  var name = owner ? me.name || (lang === "ar" ? "محمد منصور" : "Mohamed Mansour") : role === "doctor" ? (lang === "ar" ? "د/ ريم محمد فتحي" : "Dr. Reem Mohamed Fathi") : (user && user.displayName) || t("sec");
-  return '<div class="profile"><i>' + (owner ? esc(name.charAt(0)) : lang === "ar" ? (role === "doctor" ? "ر" : "س") : (role === "doctor" ? "R" : "S")) + "</i><div><b>" + name.replace(/</g, "") + "</b>" +
+  // الاسم المكتوب للحساب من صفحة المستخدمين
+  var name = me.name || (owner ? (lang === "ar" ? "محمد منصور" : "Mohamed Mansour") : (user && (user.displayName || String(user.email || "").split("@")[0])) || (lang === "ar" ? "د/ ريم محمد فتحي" : "Dr. Reem Mohamed Fathi"));
+  return '<div class="profile"><i>' + esc(name.replace(/^(د|Dr)\s*[\/.]\s*/i, "").charAt(0).toUpperCase()) + "</i><div><b>" + esc(name) + "</b>" +
     (user ? '<span dir="ltr">' + esc(user.email) + "</span>" : "") + "</div></div>";
 }
 function langCard(){
