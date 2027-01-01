@@ -324,7 +324,7 @@ html.ios.dark{color-scheme:dark;background:#1C1E21}
 <script src="https://www.gstatic.com/firebasejs/13.5.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore-compat.js"></script>
 <script>
-var VERSION = 40; // زوّده مع كل تحديث
+var VERSION = 41; // زوّده مع كل تحديث
 // ضع هنا بيانات مشروع Firebase الخاص بالعيادة. طول ما هي فاضية التطبيق شغال "تجربة" على الموبايل ده بس
 var FB_CONFIG = {apiKey:"AIzaSyBAFfA6f6-CQfPLgT8Gd59ACTg3UxGAUOY", authDomain:"reem-clinic.firebaseapp.com", projectId:"reem-clinic", appId:"1:598290791626:web:8ba24b563b7d8a1c35c833"};
 
@@ -1297,6 +1297,7 @@ function signOut(){ firebase.auth().signOut(); }
 function askSignOut(){ ask(t("sureOut"), signOut, "out"); }
 
 // ===== الحسابات (لصاحب التطبيق بس) =====
+var OWNER_ID = "hwnGQsInsWYJo4wPCOk11tUhn6c2";
 var owner = false, me = {}, unsubMe = null, unsubAcc = [], accts = {}, secrets = {}, newAcc = false, acRole = "sec", shownPass = {}, reported = false;
 function stopAccounts(){ if (unsubMe){ unsubMe(); unsubMe = null; } unsubAcc.forEach(function(f){ f(); }); unsubAcc = []; accts = {}; secrets = {}; shownPass = {}; newAcc = false; owner = false; me = {}; reported = false; }
 function watchAccounts(){
@@ -1711,9 +1712,9 @@ else if (window.firebase){
     // متابعة مباشرة: البلوك أو الحذف بيقفل التطبيق على طول
     unsubMe = ref.onSnapshot(function(d){
       if (user !== u) return;
-      if (!d.exists && d.metadata.fromCache){ if (navigator.onLine === false) lost(); return; }
-      var x = d.data() || {}, isOwn = x.role === "owner", r = isOwn ? "doctor" : x.role;
-      if (x.blocked || (r !== "doctor" && r !== "sec")){ localStorage.removeItem("reem_role"); toast(t(x.blocked ? "blockedMsg" : "noRole")); return signOut(); }
+      if (u.uid !== OWNER_ID && !d.exists && d.metadata.fromCache){ if (navigator.onLine === false) lost(); return; }
+      var x = d.data() || {}, isOwn = u.uid === OWNER_ID || x.role === "owner", r = isOwn ? "doctor" : x.role;
+      if ((x.blocked && !isOwn) || (r !== "doctor" && r !== "sec")){ localStorage.removeItem("reem_role"); toast(t(x.blocked ? "blockedMsg" : "noRole")); return signOut(); }
       localStorage.setItem("reem_role", u.uid + ":" + r + (isOwn ? ":o" : ""));
       var first = !role, changed = role !== r, ownChanged = owner !== isOwn, waited = waiting;
       me = x; owner = isOwn; role = r; waiting = false;

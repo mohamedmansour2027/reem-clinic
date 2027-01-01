@@ -5,9 +5,13 @@ service cloud.firestore {
       return get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
     }
     // الحساب الموقوف ملوش أي صلاحية
+    // صاحب التطبيق متحدد بالـUID بتاع حسابه
+    function ownerId() { return 'hwnGQsInsWYJo4wPCOk11tUhn6c2'; }
     function myRole() {
-      return request.auth != null && exists(/databases/$(database)/documents/users/$(request.auth.uid))
-        && mine().get('blocked', false) != true ? mine().role : '';
+      return request.auth == null ? ''
+        : request.auth.uid == ownerId() ? 'owner'
+        : exists(/databases/$(database)/documents/users/$(request.auth.uid))
+          && mine().get('blocked', false) != true ? mine().role : '';
     }
     // صاحب التطبيق: كل صلاحيات الدكتورة + إدارة الحسابات
     function isOwner() { return myRole() == 'owner'; }
