@@ -111,6 +111,8 @@ html[dir=ltr] .pmenu{left:auto;right:0}
 .profile{display:flex;align-items:center;gap:10px;padding:10px 14px;margin-bottom:12px;border-radius:18px;background:var(--card);border:1px solid var(--line)}.profile i{flex:none;width:42px;height:42px;border-radius:50%;background:#FCE4EE;color:var(--mag);display:flex;align-items:center;justify-content:center;font:800 19px Cairo,sans-serif;font-style:normal}.profile div{min-width:0}.profile b{display:block;font-size:15px;line-height:1.6;color:var(--ink)}.profile span{display:block;font-size:12px;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:start}[dir=rtl] .profile span{text-align:right}.dark .profile i{background:#3D2A34;color:var(--pink)}
 .tag.baby{background:#DFF3E6;color:#1F7A46}.card.row.born{border-color:#1F7A46;border-inline-start-width:6px}.dark .tag.baby{background:#20382B;color:#8FD9AE}.home .births .u i{background:#DFF3E6!important;font-size:20px}.dark .home .births .u i{background:#20382B!important}.births h4{display:flex;justify-content:space-between;align-items:center}.births .more{width:auto;min-height:0;margin:0;padding:2px 10px;font:800 12px Cairo,sans-serif;color:var(--mag);background:none;border:1px solid var(--line);border-radius:10px}
 .ptitle{margin:0 0 8px;color:var(--mag);font-size:18px}.acc .ah{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.acc .ah b{font-size:17px;flex:1;min-width:0}.acc .mute{font-size:12px;overflow-wrap:anywhere}[dir=rtl] .acc [dir=ltr].mute{text-align:right}.acc .pw{display:flex;align-items:center;gap:8px;margin-top:8px;padding:8px 10px;border-radius:10px;background:var(--bg);font-size:14px}.acc .pw b{flex:1;min-width:0}.acc .acts:empty{display:none}.acc .acts .btn{min-height:40px;padding:6px;font-size:13px}.tag.off{background:#FDE8E8;color:#B3261E}.acc .pw .chip{color:var(--mag);border:1px solid var(--mag);background:none}.dark .acc .pw .chip{color:var(--pink);border-color:var(--pink)}#modal input{width:100%;box-sizing:border-box}
+/* صفوف الإعدادات بلون التطبيق */
+button.set b{color:var(--mag)}button.set i{background:#FCE4EE!important;color:var(--mag)!important}button.set i svg{stroke:currentColor}.set .go{flex:none;min-width:46px;text-align:center;color:var(--mag);font-weight:800;font-size:14px}.dark button.set b,.dark .set .go{color:var(--pink)}.dark button.set i{background:#45303B!important;color:var(--pink)!important}
 .acts{display:flex;gap:8px}.acts .btn{flex:1;margin-top:8px}
 .btn.alt.del,.dark .btn.alt.del{color:#D64550;border-color:#D64550}
 .btn.danger{background:#D64550}
@@ -324,7 +326,7 @@ html.ios.dark{color-scheme:dark;background:#1C1E21}
 <script src="https://www.gstatic.com/firebasejs/13.5.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore-compat.js"></script>
 <script>
-var VERSION = 41; // زوّده مع كل تحديث
+var VERSION = 42; // زوّده مع كل تحديث
 // ضع هنا بيانات مشروع Firebase الخاص بالعيادة. طول ما هي فاضية التطبيق شغال "تجربة" على الموبايل ده بس
 var FB_CONFIG = {apiKey:"AIzaSyBAFfA6f6-CQfPLgT8Gd59ACTg3UxGAUOY", authDomain:"reem-clinic.firebaseapp.com", projectId:"reem-clinic", appId:"1:598290791626:web:8ba24b563b7d8a1c35c833"};
 
@@ -509,6 +511,7 @@ var ICONS = {
   users:'<circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6M16 4a4 4 0 0 1 0 8M18 15c3 .6 4 2.8 4 6"/>',
   gear:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-2.7 1.2V21a2 2 0 1 1-4 0v-.1a1.6 1.6 0 0 0-2.8-1.2l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.6 1.6 0 0 0-1.2-2.7H3a2 2 0 1 1 0-4h.1a1.6 1.6 0 0 0 1.2-2.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.6 1.6 0 0 0 2.8-1.2V3a2 2 0 1 1 4 0v.1a1.6 1.6 0 0 0 2.7 1.2l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0 1.2 2.8h.1a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1z"/>',
   list:'<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>',
+  globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',
   moon:'<path d="M20 15A8 8 0 0 1 9 4a8 8 0 1 0 11 11z"/>',
   sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M19 5l-1.5 1.5M6.5 17.5L5 19"/>',
   cal:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>'
@@ -612,7 +615,7 @@ function profileCard(){
     (user ? '<span dir="ltr">' + esc(user.email) + "</span>" : "") + "</div></div>";
 }
 function langCard(){
-  return '<div class="card"><h3>' + t("language") + '</h3><button class="btn alt" onclick="toggleLang()">' + t("lang") + "</button></div>";
+  return '<button class="card ver set" onclick="toggleLang()"><i>' + ic("globe") + '</i><div><b>' + t("language") + '</b><div class="mute">' + (lang === "ar" ? "العربية" : "English") + '</div></div><span class="go">' + t("lang") + "</span></button>";
 }
 function render(){
   document.documentElement.lang = lang; document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
@@ -629,7 +632,7 @@ function render(){
     h += profileCard();
     h += '<button class="card ver set" onclick="toggleDark()"><i>' + ic("moon") + '</i><div><b>' + t("darkMode") + '</b><div class="mute">' + t(dk ? "on" : "off") + '</div></div><span class="sw' + (dk ? " on" : "") + '"></span></button>';
     h += langCard();
-    if (owner) h += '<button class="card ver set" onclick="go(\'accounts\')"><i>' + ic("users") + '</i><div><b>' + t("acT") + '</b><div class="mute">' + t("acSub") + "</div></div></button>";
+    if (owner) h += '<button class="card ver set" onclick="go(\'accounts\')"><i>' + ic("users") + '</i><div><b>' + t("acT") + '</b><div class="mute">' + t("acSub") + '</div></div><span class="go">' + (lang === "ar" ? "‹" : "›") + "</span></button>";
     if (role === "doctor") h += fold("prices", priceCard()) + fold("words", '<div class="card"><h3>' + t("words") + '</h3><button class="btn alt" onclick="clearWords()">' + t("clearWords") + "</button></div>");
     if (role === "doctor") h += fold("backup", backupCard());
     if (user) h += fold("pass", passCard());
