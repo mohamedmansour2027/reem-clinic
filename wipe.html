@@ -4,13 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<title>مسح كل البيانات</title>
+<title>بيانات التجربة</title>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;800&display=swap" rel="stylesheet">
 <style>
 body{margin:0;padding:16px;font-family:Cairo,sans-serif;background:#FAF1F5;color:#2B1420;line-height:1.8}
 .card{max-width:420px;margin:0 auto;background:#fff;border:1px solid #EBD3DE;border-radius:18px;padding:18px}
 h2{margin:0 0 8px;color:#5B1238;font-size:20px}
 input,button{box-sizing:border-box;width:100%;font:inherit;padding:10px;margin-top:10px;border-radius:12px;border:1px solid #EBD3DE}
+hr{border:0;border-top:1px solid #EBD3DE;margin:18px 0 4px}button.add{background:#1F7A46}
 button{background:#A61E5C;color:#fff;font-weight:800;border:0}button:disabled{opacity:.5}
 #log{white-space:pre-line;margin-top:12px;font-weight:800}
 .warn{background:#FDE8E8;color:#8A1C1C;border-radius:12px;padding:10px;font-size:14px}
@@ -21,7 +22,7 @@ button{background:#A61E5C;color:#fff;font-weight:800;border:0}button:disabled{op
 <h2>مسح كل بيانات التطبيق</h2>
 <div class="warn">هيتمسح <b>كل المرضى والمتابعات والتحاليل والعلاج والحسابات والمصاريف والأسعار واقتراحات الكتابة</b>. حسابات الدخول بس هي اللي هتفضل. قبل المسح هتنزل نسخة احتياطية.</div>
 <div id="login"><input id="em" type="email" dir="ltr" placeholder="إيميل الدكتورة"><input id="pw" type="password" dir="ltr" placeholder="كلمة السر"><button onclick="signIn()">دخول</button></div>
-<div id="work" hidden><input id="word" placeholder="اكتب كلمة: امسح"><button id="go" onclick="run()">امسح كل البيانات</button></div>
+<div id="work" hidden><button id="add" class="add" onclick="addFake()">ضيف بيانات وهمية للتجربة</button><hr><input id="word" placeholder="اكتب كلمة: امسح"><button id="go" onclick="run()">امسح كل البيانات</button></div>
 <div id="log"></div>
 </div>
 <script src="https://www.gstatic.com/firebasejs/13.5.1/firebase-app-compat.js"></script>
@@ -68,6 +69,51 @@ function inBatches(list, apply){
   return jobs;
 }
 
+// ===== البيانات التجريبية (أرقام 019 مش موجودة في مصر، عشان مفيش رسالة تروح لحد بالغلط) =====
+var NAMES = ["منى السيد عبدالله","هبة محمود حسن","سارة أحمد فؤاد","نورهان مصطفى علي","أسماء إبراهيم سالم","دعاء خالد رمضان","إيمان طارق شعبان","رانيا عادل منصور","شيماء جمال الدين","ياسمين حسام فتحي",
+  "مروة سمير الشافعي","آية وليد عطية","فاطمة رجب النجار","ندى أشرف زكي","أميرة ياسر بدوي","هاجر عماد حمدي","بسمة نبيل غانم","خلود فرج الصاوي","ريهام صلاح الدسوقي","نهى مجدي قنديل"];
+var AGES = [24,31,19,27,36,29,22,38,26,33,41,23,28,17,34,25,30,21,39,32];
+// أسابيع الحمل؛ صفر يعني مش حامل
+var WEEKS = [8,38,12,39,24,0,16,37,30,20,0,10,33,14,39,27,0,36,18,22];
+var BLOOD = ["A","O","B","AB"];
+function seed(prices){
+  var writes = [], date = today(), now = Date.now();
+  var put = function(ref, data){ writes.push([ref, data]); };
+  NAMES.forEach(function(name, i){
+    var n = ("0" + (i+1)).slice(-2), id = "seed" + n, clinic = i < 10 ? "aby" : "sab", age = AGES[i], w = WEEKS[i];
+    var type = i % 3 === 2 ? "follow" : "visit", amount = +prices[clinic + "_" + type] || (type === "visit" ? 200 : 100);
+    var weight = String(56 + (i*7) % 33), bp = i === 4 || i === 14 ? "150/95" : ["110/70","120/80","115/75"][i % 3];
+    var waiting = i === 2 || i === 11 || i === 17, kids = age > 26 ? (i % 3) : 0;
+    var ref = fs.collection("patients").doc(id);
+    var p = {name:name, age:String(age), tel:"019000000" + n, clinic:clinic, address:(clinic === "aby" ? "إبيار" : "سبرباي"),
+      marriage:ago(400 + (age-17)*90), children:String(kids), living:String(kids), deliveries:String(kids), abortion:i % 7 === 0 ? "1" : "0",
+      dm:i === 8 || i === 14 ? "نعم" : "", htn:i === 4 || i === 14 ? "نعم" : "", drug:i === 7 ? "بنسلين" : "", fdm:i % 6 === 0 ? "نعم" : "", fhtn:i % 5 === 0 ? "نعم" : "",
+      lmp:w ? ago(w*7 + (i % 6)) : "", exam:{weight:weight, height:String(154 + i % 14)}, lastVisit:date, updated:now - i*60000,
+      waiting:waiting ? now - i*60000 : 0, vitals:{weight:weight, bp:bp, type:type}};
+    var born = {5:2, 10:15, 16:45}[i];
+    if (born !== undefined){ p.lmp = p.delivered = ago(280 + born); p.deliveredAt = ago(born); p.deliveryType = born === 15 ? "cs" : "normal"; p.deliveries = String(kids + 1); }
+    put(ref, p);
+    var rec = {kind:"follow", date:date, maturity:w ? w + " أسبوع + " + (i % 6) + " يوم" : "", weight:weight, bp:bp, at:now - i*60000, by:waiting ? "sec" : "doctor"};
+    if (w && !waiting) rec.fhr = String(132 + i);
+    put(ref.collection("records").doc("f" + n), rec);
+    put(ref.collection("records").doc("l" + n), {kind:"lab", date:date, test:"A.B.O Blood group", finding:BLOOD[i % 4], at:now});
+    put(fs.collection("money").doc(id + "_" + date + "_visit"), {pid:id, name:name, type:type, clinic:clinic, date:date, amount:amount, by:"doctor", at:now - i*60000});
+  });
+  [["aby",3000],["sab",5000]].forEach(function(r){
+    put(fs.collection("money").doc("cost_rent_" + r[0]), {pid:"", name:"", type:"rent", clinic:r[0], date:date, amount:r[1], by:"doctor", at:now});
+  });
+  return writes;
+}
+function addFake(){
+  $("add").disabled = true; log("ثواني...");
+  var prices;
+  fs.collection("patients").get(SERVER).then(function(q){
+    var real = q.docs.filter(function(d){ return !/^seed\d\d$/.test(d.id); }).length;
+    if (real && !confirm("فيه " + real + " مريضة متسجلة في التطبيق. البيانات الوهمية هتتخلط معاها ومعاها حسابات ومصاريف وهمية. تكمل؟")) return false;
+    return fs.collection("settings").doc("prices").get(SERVER).then(function(d){ prices = d.data() || {}; log("بنضيف البيانات..."); return inBatches(seed(prices), function(b, w){ b.set(w[0], w[1]); }); }).then(function(){ return true; });
+  }).then(function(done){ $("add").disabled = false; log(done ? "تمام ✅\nاتضاف ٢٠ حالة وهمية (١٠ إبيار و١٠ سبرباي) ومصاريف الإيجار.\nافتح التطبيق." : "متضافش حاجة"); })
+    ["catch"](function(e){ $("add").disabled = false; log("حصلت مشكلة: " + (e.code || e.message)); });
+}
 function run(){
   if ($("word").value.trim() !== "امسح") return log("اكتب كلمة: امسح");
   $("go").disabled = true; log("بنقرا البيانات الحالية...");
