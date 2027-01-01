@@ -113,6 +113,7 @@ html[dir=ltr] .pmenu{left:auto;right:0}
 .ptitle{margin:0 0 8px;color:var(--mag);font-size:18px}.acc .ah{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.acc .ah b{font-size:17px;flex:1;min-width:0}.acc .mute{font-size:12px;overflow-wrap:anywhere}[dir=rtl] .acc [dir=ltr].mute{text-align:right}.acc .pw{display:flex;align-items:center;gap:8px;margin-top:8px;padding:8px 10px;border-radius:10px;background:var(--bg);font-size:14px}.acc .pw b{flex:1;min-width:0}.acc .acts:empty{display:none}.acc .acts .btn{min-height:40px;padding:6px;font-size:13px}.tag.off{background:#FDE8E8;color:#B3261E}.acc .pw .chip{color:var(--mag);border:1px solid var(--mag);background:none}.dark .acc .pw .chip{color:var(--pink);border-color:var(--pink)}#modal input{width:100%;box-sizing:border-box}
 /* صفوف الإعدادات بلون التطبيق */
 button.set b{color:var(--mag)}button.set i{background:#FCE4EE!important;color:var(--mag)!important}button.set i svg{stroke:currentColor}.set .go{flex:none;min-width:46px;text-align:center;color:var(--mag);font-weight:800;font-size:14px}.dark button.set b,.dark .set .go{color:var(--pink)}.dark button.set i{background:#45303B!important;color:var(--pink)!important}
+.set .go svg{display:block;margin:auto;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.5}.set .go:has(svg){min-width:22px}
 .acts{display:flex;gap:8px}.acts .btn{flex:1;margin-top:8px}
 .btn.alt.del,.dark .btn.alt.del{color:#D64550;border-color:#D64550}
 .btn.danger{background:#D64550}
@@ -326,7 +327,7 @@ html.ios.dark{color-scheme:dark;background:#1C1E21}
 <script src="https://www.gstatic.com/firebasejs/13.5.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore-compat.js"></script>
 <script>
-var VERSION = 42; // زوّده مع كل تحديث
+var VERSION = 43; // زوّده مع كل تحديث
 // ضع هنا بيانات مشروع Firebase الخاص بالعيادة. طول ما هي فاضية التطبيق شغال "تجربة" على الموبايل ده بس
 var FB_CONFIG = {apiKey:"AIzaSyBAFfA6f6-CQfPLgT8Gd59ACTg3UxGAUOY", authDomain:"reem-clinic.firebaseapp.com", projectId:"reem-clinic", appId:"1:598290791626:web:8ba24b563b7d8a1c35c833"};
 
@@ -610,7 +611,7 @@ function toggleSet(key){
 }
 // كارت صاحب الحساب فوق الإعدادات
 function profileCard(){
-  var name = owner ? me.name || t("owner") : role === "doctor" ? (lang === "ar" ? "د/ ريم محمد فتحي" : "Dr. Reem Mohamed Fathi") : (user && user.displayName) || t("sec");
+  var name = owner ? me.name || (lang === "ar" ? "محمد منصور" : "Mohamed Mansour") : role === "doctor" ? (lang === "ar" ? "د/ ريم محمد فتحي" : "Dr. Reem Mohamed Fathi") : (user && user.displayName) || t("sec");
   return '<div class="profile"><i>' + (owner ? esc(name.charAt(0)) : lang === "ar" ? (role === "doctor" ? "ر" : "س") : (role === "doctor" ? "R" : "S")) + "</i><div><b>" + name.replace(/</g, "") + "</b>" +
     (user ? '<span dir="ltr">' + esc(user.email) + "</span>" : "") + "</div></div>";
 }
@@ -632,7 +633,7 @@ function render(){
     h += profileCard();
     h += '<button class="card ver set" onclick="toggleDark()"><i>' + ic("moon") + '</i><div><b>' + t("darkMode") + '</b><div class="mute">' + t(dk ? "on" : "off") + '</div></div><span class="sw' + (dk ? " on" : "") + '"></span></button>';
     h += langCard();
-    if (owner) h += '<button class="card ver set" onclick="go(\'accounts\')"><i>' + ic("users") + '</i><div><b>' + t("acT") + '</b><div class="mute">' + t("acSub") + '</div></div><span class="go">' + (lang === "ar" ? "‹" : "›") + "</span></button>";
+    if (owner) h += '<button class="card ver set" onclick="go(\'accounts\')"><i>' + ic("users") + '</i><div><b>' + t("acT") + '</b><div class="mute">' + t("acSub") + '</div></div><span class="go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></button>';
     if (role === "doctor") h += fold("prices", priceCard()) + fold("words", '<div class="card"><h3>' + t("words") + '</h3><button class="btn alt" onclick="clearWords()">' + t("clearWords") + "</button></div>");
     if (role === "doctor") h += fold("backup", backupCard());
     if (user) h += fold("pass", passCard());
